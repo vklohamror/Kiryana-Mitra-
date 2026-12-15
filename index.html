@@ -30,7 +30,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 85px;
+      padding-bottom: 88px;
       line-height: 1.45;
     }
 
@@ -52,20 +52,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
-    .brand-box { display: flex; align-items: center; gap: 11px; }
+    .brand-box { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .brand-logo {
-      width: 42px; height: 42px; border-radius: 50%; background: #ffffff; color: var(--primary);
+      width: 44px; height: 44px; border-radius: 50%; background: #ffffff; color: var(--primary);
       display: flex; align-items: center; justify-content: center; font-size: 21px;
-      border: 2.5px solid #a7f3d0;
+      border: 2.5px solid #a7f3d0; overflow: hidden; flex-shrink: 0;
     }
-    .brand-text h1 { font-size: 18px; font-weight: 800; }
-    .brand-text p { font-size: 12px; color: #d1fae5; }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-text { min-width: 0; }
+    .brand-text h1 { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-text p { font-size: 11.5px; color: #d1fae5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .header-btn {
       background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #ffffff; padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      color: #ffffff; padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
 
     .container { max-width: 640px; margin: 0 auto; padding: 16px; }
@@ -122,10 +125,26 @@
     .c-title { font-size: 16px; font-weight: 800; }
     .c-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
+    /* Shop Profile Banner */
+    .shop-banner {
+      background: #ffffff; border-radius: 16px; padding: 13px 14px; margin-bottom: 14px;
+      border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .shop-banner-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .shop-avatar {
+      width: 48px; height: 48px; border-radius: 50%; background: var(--primary-light); color: var(--primary-dark);
+      border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center;
+      font-size: 22px; overflow: hidden; flex-shrink: 0;
+    }
+    .shop-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .shop-meta { min-width: 0; }
+    .shop-meta-name { font-size: 15px; font-weight: 800; color: var(--text); }
+    .shop-meta-sub { font-size: 12px; color: var(--muted); }
+    .shop-meta-addr { font-size: 12px; color: #334155; margin-top: 2px; }
+
     .badge { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 700; }
     .b-red { background: var(--danger-light); color: var(--danger); }
     .b-green { background: var(--primary-light); color: var(--primary-dark); }
-    .b-blue { background: #e0f2fe; color: #0369a1; }
 
     .btn-row { display: flex; gap: 7px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .mini-btn { padding: 7px 11px; border-radius: 9px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -163,7 +182,21 @@
 
     .f-group { margin-bottom: 12px; }
     .f-group label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-    .f-group input, .f-group select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 15px; background: #ffffff; }
+    .f-group input, .f-group select, .f-group textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+      font-size: 15px; background: #ffffff; font-family: inherit;
+    }
+
+    .logo-upload-box {
+      display: flex; align-items: center; gap: 12px; background: #f8fafc;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .logo-preview {
+      width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--primary);
+      background: #ffffff; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; overflow: hidden; flex-shrink: 0;
+    }
+    .logo-preview img { width: 100%; height: 100%; object-fit: cover; }
 
     .item-builder { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
     .builder-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
@@ -198,7 +231,7 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-box">
-        <div class="brand-logo">📒</div>
+        <div class="brand-logo" id="headerLogoBox">📒</div>
         <div class="brand-text">
           <h1 id="headerTitle">किरयाणा मित्र</h1>
           <p id="headerSubtitle"><span class="sync-dot"></span>लाइव डिजिटल उधार खाता</p>
@@ -242,14 +275,25 @@
 
   <!-- SCREEN 2: CUSTOMER VIEW-ONLY PASSBOOK -->
   <main class="container hidden" id="screen-customer">
-    <div class="card" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5); border-color:#a7f3d0;">
+    <div class="shop-banner" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5); border-color:#a7f3d0;">
+      <div class="shop-banner-left">
+        <div class="shop-avatar" id="pbShopLogoBox">🏪</div>
+        <div class="shop-meta">
+          <div class="shop-meta-name" id="pbShopName">किरयाणा मित्र</div>
+          <div class="shop-meta-sub" id="pbShopOwnerPhone">दुकानदार • 📞 मोबाइल</div>
+          <div class="shop-meta-addr" id="pbShopAddress">📍 पता</div>
+        </div>
+      </div>
+      <span class="badge b-green">🔒 Read-Only</span>
+    </div>
+
+    <div class="card">
       <div class="card-row">
         <div>
-          <div style="font-size:12px; color:#047857; font-weight:700;">ग्राहक पासबुक (केवल देखने के लिए)</div>
-          <div style="font-size:19px; font-weight:800; color:#064e3b;" id="pbCustName">ग्राहक नाम</div>
+          <div style="font-size:12px; color:#047857; font-weight:700;">ग्राहक पासबुक</div>
+          <div style="font-size:18px; font-weight:800; color:#064e3b;" id="pbCustName">ग्राहक नाम</div>
           <div style="font-size:13px; color:#065f46;" id="pbCustPhone">📞 मोबाइल</div>
         </div>
-        <span class="badge b-green">🔒 Read-Only</span>
       </div>
     </div>
 
@@ -276,6 +320,18 @@
   <main class="container hidden" id="screen-shop">
     <!-- Footer Menu 1: होम पेज -->
     <section id="shop-tab-home">
+      <div class="shop-banner">
+        <div class="shop-banner-left">
+          <div class="shop-avatar" id="bannerShopLogo">🏪</div>
+          <div class="shop-meta">
+            <div class="shop-meta-name" id="bannerShopName">किरयाणा मित्र</div>
+            <div class="shop-meta-sub" id="bannerOwnerPhone">प्रोफ़ाइल सेट करें</div>
+            <div class="shop-meta-addr" id="bannerShopAddress"></div>
+          </div>
+        </div>
+        <button class="mini-btn m-green" onclick="openShopProfileModal()">🏪 प्रोफ़ाइल</button>
+      </div>
+
       <div class="summary-grid">
         <div class="sum-card sum-red">
           <div class="sum-label">कुल उधार बकाया</div>
@@ -294,10 +350,7 @@
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h2 style="font-size:17px; font-weight:800;">ग्राहक सूची (<span id="adminCustCount">0</span>)</h2>
-        <div style="display:flex; gap:6px;">
-          <button class="mini-btn m-gray" onclick="changeShopSettings()">⚙️ सेटिंग</button>
-          <button class="mini-btn m-green" onclick="openNewCustomerModal()">+ नया ग्राहक</button>
-        </div>
+        <button class="mini-btn m-green" onclick="openNewCustomerModal()">+ नया ग्राहक</button>
       </div>
 
       <input type="text" class="search-input" id="adminSearchCust" placeholder="ग्राहक का नाम या मोबाइल खोजें..." oninput="renderAdminCustomers()" />
@@ -365,6 +418,54 @@
     </nav>
   </main>
 
+  <!-- MODAL: SHOPKEEPER PROFILE -->
+  <div class="overlay" id="modalShopProfile">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>🏪 दुकानदार प्रोफ़ाइल</h3>
+        <button class="close-x" onclick="closeSheet('modalShopProfile')">✕</button>
+      </div>
+
+      <div class="f-group">
+        <label>दुकान या खुद का लोगो (Logo)</label>
+        <div class="logo-upload-box">
+          <div class="logo-preview" id="profileLogoPreview">📒</div>
+          <div style="flex:1;">
+            <input type="file" id="profileLogoFile" accept="image/*" onchange="handleLogoUpload(event)" style="font-size:12px; padding:6px;" />
+            <button type="button" class="mini-btn m-gray" style="margin-top:6px;" onclick="clearProfileLogo()">लोगो हटाएं</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-group">
+        <label>दुकान का नाम *</label>
+        <input type="text" id="profShopName" placeholder="जैसे: बालाजी किरयाणा स्टोर" />
+      </div>
+
+      <div class="f-group">
+        <label>दुकानदार का नाम *</label>
+        <input type="text" id="profOwnerName" placeholder="आपका पूरा नाम" />
+      </div>
+
+      <div class="f-group">
+        <label>मोबाइल नंबर *</label>
+        <input type="tel" id="profPhone" placeholder="10 अंकों का मोबाइल नंबर" maxlength="10" />
+      </div>
+
+      <div class="f-group">
+        <label>पता (Address) *</label>
+        <textarea id="profAddress" rows="2" placeholder="गाँव / मोहल्ला / शहर व पिनकोड"></textarea>
+      </div>
+
+      <div class="f-group">
+        <label>दुकानदार सुरक्षा पिन (PIN)</label>
+        <input type="text" id="profPin" placeholder="1234" maxlength="6" />
+      </div>
+
+      <button class="save-btn" onclick="saveShopProfile()">प्रोफ़ाइल सेव करें</button>
+    </div>
+  </div>
+
   <!-- MODAL: ADD CUSTOMER -->
   <div class="overlay" id="modalNewCust">
     <div class="sheet">
@@ -403,7 +504,7 @@
       <div class="item-builder">
         <label style="font-size:13px; font-weight:800; color:#047857;">किरयाणा सामान चुनें (रेट सहित)</label>
         <select id="udharProdSelect" style="width:100%; padding:10px; border-radius:9px; border:1px solid #cbd5e1; margin-top:6px; font-size:14px;" onchange="onSelectProductForBill()">
-          <option value="">-- लिस्ट से सामान चुनें --</option>
+          <option value="">-- सामान चुनें --</option>
         </select>
         <div class="builder-row">
           <div>
@@ -539,7 +640,15 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
 
-    let shopConfig = { name: 'किरयाणा मित्र', pin: '1234' };
+    let shopConfig = {
+      name: 'किरयाणा मित्र',
+      ownerName: '',
+      phone: '',
+      address: '',
+      logoUrl: '',
+      pin: '1234'
+    };
+    let tempLogoUrl = '';
     let customers = [];
     let products = [];
     let currentBillItems = [];
@@ -576,10 +685,44 @@
       return dateStr;
     }
 
+    function renderLogoHtml(logoUrl, fallbackIcon = '📒') {
+      if (logoUrl) return `<img src="${logoUrl}" alt="Logo" />`;
+      return fallbackIcon;
+    }
+
+    function applyShopProfileUI() {
+      const sName = shopConfig.name || 'किरयाणा मित्र';
+      document.getElementById('headerTitle').textContent = sName;
+      document.getElementById('headerLogoBox').innerHTML = renderLogoHtml(shopConfig.logoUrl, '📒');
+
+      document.getElementById('bannerShopName').textContent = sName;
+      document.getElementById('bannerShopLogo').innerHTML = renderLogoHtml(shopConfig.logoUrl, '🏪');
+
+      const ownerPhoneParts = [];
+      if (shopConfig.ownerName) ownerPhoneParts.push(`👤 ${shopConfig.ownerName}`);
+      if (shopConfig.phone) ownerPhoneParts.push(`📞 ${shopConfig.phone}`);
+      document.getElementById('bannerOwnerPhone').textContent = ownerPhoneParts.length
+        ? ownerPhoneParts.join(' • ')
+        : 'दुकानदार नाम व मोबाइल जोड़ें';
+
+      document.getElementById('bannerShopAddress').textContent = shopConfig.address
+        ? `📍 ${shopConfig.address}`
+        : '';
+
+      document.getElementById('pbShopName').textContent = sName;
+      document.getElementById('pbShopLogoBox').innerHTML = renderLogoHtml(shopConfig.logoUrl, '🏪');
+      document.getElementById('pbShopOwnerPhone').textContent = ownerPhoneParts.length
+        ? ownerPhoneParts.join(' • ')
+        : 'दुकानदार पासबुक';
+      document.getElementById('pbShopAddress').textContent = shopConfig.address
+        ? `📍 ${shopConfig.address}`
+        : '';
+    }
+
     db.collection('settings').doc('shop').onSnapshot(doc => {
       if (doc.exists) {
-        shopConfig = doc.data();
-        document.getElementById('headerTitle').textContent = shopConfig.name || 'किरयाणा मित्र';
+        shopConfig = { ...shopConfig, ...doc.data() };
+        applyShopProfileUI();
       } else {
         db.collection('settings').doc('shop').set(shopConfig);
       }
@@ -644,6 +787,70 @@
       document.getElementById('screen-shop').classList.add('hidden');
       document.getElementById('logoutBtn').classList.add('hidden');
       document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    function openShopProfileModal() {
+      tempLogoUrl = shopConfig.logoUrl || '';
+      document.getElementById('profileLogoPreview').innerHTML = renderLogoHtml(tempLogoUrl, '📒');
+      document.getElementById('profileLogoFile').value = '';
+      document.getElementById('profShopName').value = shopConfig.name || '';
+      document.getElementById('profOwnerName').value = shopConfig.ownerName || '';
+      document.getElementById('profPhone').value = shopConfig.phone || '';
+      document.getElementById('profAddress').value = shopConfig.address || '';
+      document.getElementById('profPin').value = shopConfig.pin || '1234';
+      document.getElementById('modalShopProfile').classList.add('show');
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const size = 180;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          tempLogoUrl = canvas.toDataURL('image/jpeg', 0.78);
+          document.getElementById('profileLogoPreview').innerHTML = renderLogoHtml(tempLogoUrl, '📒');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearProfileLogo() {
+      tempLogoUrl = '';
+      document.getElementById('profileLogoFile').value = '';
+      document.getElementById('profileLogoPreview').innerHTML = '📒';
+    }
+
+    async function saveShopProfile() {
+      const name = document.getElementById('profShopName').value.trim();
+      const ownerName = document.getElementById('profOwnerName').value.trim();
+      const phone = document.getElementById('profPhone').value.replace(/\D/g, '').slice(-10);
+      const address = document.getElementById('profAddress').value.trim();
+      const pin = document.getElementById('profPin').value.trim() || '1234';
+
+      if (!name) return alert('कृपया दुकान का नाम लिखें');
+
+      const updatedConfig = {
+        name,
+        ownerName,
+        phone,
+        address,
+        logoUrl: tempLogoUrl,
+        pin
+      };
+
+      await db.collection('settings').doc('shop').set(updatedConfig);
+      shopConfig = updatedConfig;
+      applyShopProfileUI();
+      closeSheet('modalShopProfile');
     }
 
     function buildEntriesHtml(entries, showCustName = false) {
@@ -735,17 +942,6 @@
     }
 
     function closeSheet(id) { document.getElementById(id).classList.remove('show'); }
-
-    function changeShopSettings() {
-      const newName = prompt('दुकान का नाम बदलें:', shopConfig.name);
-      if (newName && newName.trim()) {
-        const newPin = prompt('नया दुकानदार पिन (4 अंक) रखें:', shopConfig.pin || '1234');
-        db.collection('settings').doc('shop').set({
-          name: newName.trim(),
-          pin: (newPin && newPin.trim()) ? newPin.trim() : shopConfig.pin
-        });
-      }
-    }
 
     function openNewCustomerModal() {
       document.getElementById('newCustName').value = '';
@@ -923,7 +1119,13 @@
     function shareCustomerLink(phone, name) {
       const baseUrl = window.location.href.split('?')[0];
       const passbookUrl = `${baseUrl}?phone=${phone}`;
-      const msg = `नमस्ते ${name} जी, *${shopConfig.name}* पर अपना पूरा उधार खाता, दिया गया सामान, रेट और नगद/ऑनलाइन भुगतान दिनांक देखने के लिए इस लिंक पर क्लिक करें:\n${passbookUrl}`;
+      const shopInfoLine = [
+        `*${shopConfig.name}*`,
+        shopConfig.ownerName ? `दुकानदार: ${shopConfig.ownerName}` : '',
+        shopConfig.address ? `पता: ${shopConfig.address}` : ''
+      ].filter(Boolean).join('\n');
+
+      const msg = `नमस्ते ${name} जी,\n${shopInfoLine}\n\nअपना पूरा उधार खाता, दिया गया सामान, रेट और नगद/ऑनलाइन भुगतान दिनांक देखने के लिए इस लिंक पर क्लिक करें:\n${passbookUrl}`;
       window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
