@@ -175,7 +175,7 @@
       color: #ffffff; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px;
     }
 
-    /* Customer Passbook Table */
+    /* Customer Passbook & Shop History Cards */
     .passbook-item {
       background: #ffffff; border-radius: 14px; padding: 13px; margin-bottom: 10px;
       border: 1px solid var(--border);
@@ -441,6 +441,18 @@
     </div>
   </div>
 
+  <!-- MODAL: SHOPKEEPER CUSTOMER ITEMS & HISTORY -->
+  <div class="overlay" id="modalShopHist">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="shopHistTitle">दिया गया सामान व खाता</h3>
+        <button class="close-x" onclick="closeSheet('modalShopHist')">✕</button>
+      </div>
+      <div id="shopHistSummary" style="background:#f8fafc; padding:10px; border-radius:10px; margin-bottom:12px; font-size:13px; display:flex; justify-content:space-between; border:1px solid var(--border);"></div>
+      <div id="shopHistBody"></div>
+    </div>
+  </div>
+
   <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -454,7 +466,7 @@
       messagingSenderId: "273426848754",
       appId: "1:273426848754:web:80549fdaf502dd0f9ca96b",
       measurementId: "G-7BZFEFS6TB"
-    }; //[span_2](start_span)[span_2](end_span)
+    };
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
@@ -551,29 +563,11 @@
       document.getElementById('screen-login').classList.remove('hidden');
     }
 
-    function renderCustomerPassbook(phone) {
-      const c = customers.find(x => x.phone === phone);
-      if (!c) return;
-
-      document.getElementById('pbCustName').textContent = c.name;
-      document.getElementById('pbCustPhone').textContent = `📞 ${c.phone}`;
-
-      const entries = c.entries || [];
-      const totalBought = entries.filter(e => e.type === 'udhar').reduce((s, e) => s + Number(e.amount), 0);
-      const totalPaid = Number(c.paid || 0);
-      const totalDue = Number(c.due || 0);
-
-      document.getElementById('pbTotalBought').textContent = `₹${totalBought.toLocaleString('en-IN')}`;
-      document.getElementById('pbTotalPaid').textContent = `₹${totalPaid.toLocaleString('en-IN')}`;
-      document.getElementById('pbTotalDue').textContent = `₹${totalDue.toLocaleString('en-IN')}`;
-
-      const box = document.getElementById('pbTransactionsList');
+    function buildEntriesHtml(entries) {
       if (!entries.length) {
-        box.innerHTML = `<div class="empty">अभी आपके खाते में कोई खरीदारी या भुगतान दर्ज नहीं है।</div>`;
-        return;
+        return `<div class="empty">अभी इस खाते में कोई खरीदारी या भुगतान दर्ज नहीं है।</div>`;
       }
-
-      box.innerHTML = entries.map(e => {
+      return entries.map(e => {
         const itemsHtml = (e.items && e.items.length)
           ? `<div class="pb-items-list">
               ${e.items.map(it => `
@@ -590,7 +584,7 @@
             <div class="card-row">
               <div>
                 <span class="badge ${e.type === 'udhar' ? 'b-red' : 'b-green'}">
-                  ${e.type === 'udhar' ? '🛒 उधार खरीदारी' : '✅ जमा राशि'}
+                  ${e.type === 'udhar' ? '🛒 उधार दिया सामान' : '✅ जमा राशि'}
                 </span>
                 <div style="font-size:12px; color:#64748b; margin-top:4px;">📅 तारीख: ${e.date}</div>
               </div>
@@ -602,6 +596,42 @@
           </div>
         `;
       }).join('');
+    }
+
+    function renderCustomerPassbook(phone) {
+      const c = customers.find(x => x.phone === phone);
+      if (!c) return;
+
+      document.getElementById('pbCustName').textContent = c.name;
+      document.getElementById('pbCustPhone').textContent = `📞 ${c.phone}`;
+
+      const entries = c.entries || [];
+      const totalBought = entries.filter(e => e.type === 'udhar').reduce((s, e) => s + Number(e.amount), 0);
+      const totalPaid = Number(c.paid || 0);
+      const totalDue = Number(c.due || 0);
+
+      document.getElementById('pbTotalBought').textContent = `₹${totalBought.toLocaleString('en-IN')}`;
+      document.getElementById('pbTotalPaid').textContent = `₹${totalPaid.toLocaleString('en-IN')}`;
+      document.getElementById('pbTotalDue').textContent = `₹${totalDue.toLocaleString('en-IN')}`;
+
+      document.getElementById('pbTransactionsList').innerHTML = buildEntriesHtml(entries);
+    }
+
+    function openShopCustomerDetails(phone) {
+      const c = customers.find(x => x.phone === phone);
+      if (!c) return;
+
+      const entries = c.entries || [];
+      const totalGiven = entries.filter(e => e.type === 'udhar').reduce((s, e) => s + Number(e.amount), 0);
+
+      document.getElementById('shopHistTitle').textContent = `${c.name} — दिया गया सामान व हिसाब`;
+      document.getElementById('shopHistSummary').innerHTML = `
+        <span>कुल दिया: <strong style="color:#0f172a;">₹${totalGiven.toLocaleString('en-IN')}</strong></span>
+        <span>जमा: <strong style="color:#059669;">₹${Number(c.paid || 0).toLocaleString('en-IN')}</strong></span>
+        <span>बकाया: <strong style="color:#e11d48;">₹${Number(c.due || 0).toLocaleString('en-IN')}</strong></span>
+      `;
+      document.getElementById('shopHistBody').innerHTML = buildEntriesHtml(entries);
+      document.getElementById('modalShopHist').classList.add('show');
     }
 
     function switchShopTab(tab, btn) {
@@ -688,8 +718,14 @@
       const qty = parseFloat(document.getElementById('billItemQty').value) || 0;
       if (rate <= 0 || qty <= 0) return alert('सही रेट और मात्रा लिखें');
 
-      const total = Math.round(rate * qty * 100) / 100;
-      currentBillItems.push({ name: prod.name, unit: prod.unit, rate, qty, total });
+      const existing = currentBillItems.find(it => it.name === prod.name && Number(it.rate) === rate);
+      if (existing) {
+        existing.qty = Math.round((Number(existing.qty) + qty) * 100) / 100;
+        existing.total = Math.round(existing.qty * rate * 100) / 100;
+      } else {
+        const total = Math.round(rate * qty * 100) / 100;
+        currentBillItems.push({ name: prod.name, unit: prod.unit, rate, qty, total });
+      }
       renderBillCart();
     }
 
@@ -856,7 +892,8 @@
           <div class="btn-row">
             <button class="mini-btn m-red" onclick="openUdharModal('${c.phone}')">+ उधार</button>
             <button class="mini-btn m-green" onclick="openJamaModal('${c.phone}')">✓ जमा</button>
-            <button class="mini-btn m-blue" onclick="shareCustomerLink('${c.phone}', '${c.name}')">🔗 ग्राहक लिंक भेजें</button>
+            <button class="mini-btn m-gray" onclick="openShopCustomerDetails('${c.phone}')">📜 सामान/हिसाब</button>
+            <button class="mini-btn m-blue" onclick="shareCustomerLink('${c.phone}', '${c.name}')">🔗 लिंक भेजें</button>
             <button class="mini-btn m-gray" onclick="deleteCustomer('${c.phone}')">🗑️</button>
           </div>
         </div>
