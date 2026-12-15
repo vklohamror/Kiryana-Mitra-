@@ -30,7 +30,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 88px;
+      padding-bottom: 92px;
       line-height: 1.45;
     }
 
@@ -95,11 +95,13 @@
     .sum-red::before { background: var(--danger); }
     .sum-green::before { background: var(--primary); }
     .sum-blue::before { background: #0284c7; }
+    .sum-amber::before { background: #d97706; }
     .sum-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .sum-val { font-size: 21px; font-weight: 800; }
+    .sum-val { font-size: 20px; font-weight: 800; }
     .txt-red { color: var(--danger); }
     .txt-green { color: var(--primary); }
     .txt-blue { color: #0284c7; }
+    .txt-amber { color: #b45309; }
 
     /* Quick Bar */
     .quick-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
@@ -121,9 +123,10 @@
       background: var(--card); border-radius: 15px; padding: 14px; margin-bottom: 12px;
       border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
+    .clickable-name { cursor: pointer; color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; }
     .card-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .c-title { font-size: 16px; font-weight: 800; }
-    .c-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .c-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
     /* Shop Profile Banner */
     .shop-banner {
@@ -147,7 +150,7 @@
     .b-green { background: var(--primary-light); color: var(--primary-dark); }
 
     .btn-row { display: flex; gap: 7px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap; }
-    .mini-btn { padding: 7px 11px; border-radius: 9px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .mini-btn { padding: 7px 10px; border-radius: 9px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; }
     .m-red { background: var(--danger-light); color: var(--danger); }
     .m-green { background: var(--primary-light); color: var(--primary-dark); }
     .m-blue { background: #e0f2fe; color: #0369a1; }
@@ -156,14 +159,14 @@
     /* Footer Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; padding: 8px 4px 10px; z-index: 40;
+      display: flex; justify-content: space-around; padding: 8px 2px 10px; z-index: 40;
       box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
     }
     .nav-item {
       background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px;
-      color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; flex: 1; text-align: center;
+      color: var(--muted); font-size: 10.5px; font-weight: 700; cursor: pointer; flex: 1; text-align: center;
     }
-    .nav-item .ico { font-size: 18px; }
+    .nav-item .ico { font-size: 17px; }
     .nav-item.active { color: var(--primary); }
 
     /* Modals */
@@ -219,6 +222,12 @@
       font-size: 13px; color: #334155;
     }
     .pb-line { display: flex; justify-content: space-between; padding: 3px 0; }
+
+    .cust-profile-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 12px; font-size: 13px;
+    }
+    .cust-profile-box p { margin-bottom: 4px; color: #1e293b; }
 
     .hidden { display: none !important; }
     .empty { text-align: center; padding: 30px 16px; color: var(--muted); font-size: 14px; }
@@ -288,13 +297,11 @@
     </div>
 
     <div class="card">
-      <div class="card-row">
-        <div>
-          <div style="font-size:12px; color:#047857; font-weight:700;">ग्राहक पासबुक</div>
-          <div style="font-size:18px; font-weight:800; color:#064e3b;" id="pbCustName">ग्राहक नाम</div>
-          <div style="font-size:13px; color:#065f46;" id="pbCustPhone">📞 मोबाइल</div>
-        </div>
-      </div>
+      <div style="font-size:12px; color:#047857; font-weight:700;">ग्राहक पासबुक</div>
+      <div style="font-size:18px; font-weight:800; color:#064e3b;" id="pbCustName">ग्राहक नाम</div>
+      <div style="font-size:13px; color:#065f46;" id="pbCustFather">पिता का नाम: -</div>
+      <div style="font-size:13px; color:#065f46;" id="pbCustPhone">📞 मोबाइल</div>
+      <div style="font-size:13px; color:#065f46;" id="pbCustAddress">📍 पता: -</div>
     </div>
 
     <div class="summary-grid" style="grid-template-columns: repeat(3, 1fr); gap:8px;">
@@ -353,11 +360,24 @@
         <button class="mini-btn m-green" onclick="openNewCustomerModal()">+ नया ग्राहक</button>
       </div>
 
-      <input type="text" class="search-input" id="adminSearchCust" placeholder="ग्राहक का नाम या मोबाइल खोजें..." oninput="renderAdminCustomers()" />
+      <input type="text" class="search-input" id="adminSearchCust" placeholder="ग्राहक का नाम, पिता का नाम या मोबाइल खोजें..." oninput="renderAdminCustomers()" />
       <div id="adminCustomersList"></div>
     </section>
 
-    <!-- Footer Menu 2: दिया गया समान -->
+    <!-- Footer Menu 2: ग्राहक प्रोफाइल (नाम पर क्लिक करते ही पूरा हिसाब) -->
+    <section id="shop-tab-profiles" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="font-size:17px; font-weight:800;">👥 सभी ग्राहक प्रोफाइल</h2>
+        <button class="mini-btn m-green" onclick="openNewCustomerModal()">+ नया ग्राहक</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+        किसी भी ग्राहक के <strong>नाम</strong> पर क्लिक करके उसका लिया गया सामान, उधार, नगद और बकाया देखें:
+      </p>
+      <input type="text" class="search-input" id="searchCustProfiles" placeholder="ग्राहक का नाम, पिता का नाम, पता या नंबर खोजें..." oninput="renderCustomerProfilesTab()" />
+      <div id="customerProfilesList"></div>
+    </section>
+
+    <!-- Footer Menu 3: दिया गया समान -->
     <section id="shop-tab-given" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 style="font-size:17px; font-weight:800;">🛒 दिया गया सामान रजिस्टर</h2>
@@ -367,11 +387,11 @@
         <div class="sum-label">कुल दिया गया उधार सामान</div>
         <div class="sum-val txt-blue" id="totalGivenGoodsVal">₹0</div>
       </div>
-      <input type="text" class="search-input" id="searchGivenItems" placeholder="ग्राहक या सामान का नाम खोजें (जैसे चीनी, तेल, साबुन)..." oninput="renderGivenItemsTab()" />
+      <input type="text" class="search-input" id="searchGivenItems" placeholder="ग्राहक या सामान का नाम खोजें..." oninput="renderGivenItemsTab()" />
       <div id="givenItemsList"></div>
     </section>
 
-    <!-- Footer Menu 3: नगद व ऑनलाइन भुगतान दिनांक -->
+    <!-- Footer Menu 4: नगद व ऑनलाइन भुगतान दिनांक -->
     <section id="shop-tab-payments" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 style="font-size:17px; font-weight:800;">💳 नगद व ऑनलाइन भुगतान दिनांक</h2>
@@ -391,7 +411,7 @@
       <div id="paymentsList"></div>
     </section>
 
-    <!-- Footer Menu 4: रेट लिस्ट -->
+    <!-- Footer Menu 5: रेट लिस्ट -->
     <section id="shop-tab-rates" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 style="font-size:17px; font-weight:800;">🏷️ किरयाणा रेट लिस्ट</h2>
@@ -406,11 +426,14 @@
       <button class="nav-item active" onclick="switchShopTab('home', this)">
         <span class="ico">🏠</span><span>होम पेज</span>
       </button>
+      <button class="nav-item" onclick="switchShopTab('profiles', this)">
+        <span class="ico">👥</span><span>ग्राहक प्रोफाइल</span>
+      </button>
       <button class="nav-item" onclick="switchShopTab('given', this)">
         <span class="ico">🛒</span><span>दिया गया समान</span>
       </button>
       <button class="nav-item" onclick="switchShopTab('payments', this)">
-        <span class="ico">💳</span><span>नगद व ऑनलाइन</span>
+        <span class="ico">💳</span><span>नगद/ऑनलाइन</span>
       </button>
       <button class="nav-item" onclick="switchShopTab('rates', this)">
         <span class="ico">🏷️</span><span>रेट लिस्ट</span>
@@ -466,26 +489,35 @@
     </div>
   </div>
 
-  <!-- MODAL: ADD CUSTOMER -->
+  <!-- MODAL: ADD / EDIT CUSTOMER PROFILE -->
   <div class="overlay" id="modalNewCust">
     <div class="sheet">
       <div class="sheet-head">
-        <h3>नया ग्राहक जोड़ें</h3>
+        <h3 id="custModalTitle">नया ग्राहक जोड़ें</h3>
         <button class="close-x" onclick="closeSheet('modalNewCust')">✕</button>
       </div>
+      <input type="hidden" id="editCustOriginalPhone" />
       <div class="f-group">
         <label>ग्राहक का नाम *</label>
         <input type="text" id="newCustName" placeholder="जैसे: रमेश कुमार" />
+      </div>
+      <div class="f-group">
+        <label>पिता का नाम (बाप का नाम) *</label>
+        <input type="text" id="newCustFather" placeholder="जैसे: श्री सुरेश कुमार" />
       </div>
       <div class="f-group">
         <label>मोबाइल नंबर (ग्राहक इसी नंबर से अपना खाता देखेगा) *</label>
         <input type="tel" id="newCustPhone" placeholder="10 अंकों का मोबाइल नंबर" maxlength="10" />
       </div>
       <div class="f-group">
+        <label>पता (Address) *</label>
+        <textarea id="newCustAddress" rows="2" placeholder="गाँव / वार्ड / मोहल्ला / पता"></textarea>
+      </div>
+      <div class="f-group" id="openingDueGroup">
         <label>पुराना बकाया (यदि कोई हो - ₹)</label>
         <input type="number" id="newCustOpening" placeholder="0" />
       </div>
-      <button class="save-btn" onclick="saveNewCustomer()">ग्राहक सेव करें</button>
+      <button class="save-btn" onclick="saveNewCustomer()">ग्राहक प्रोफ़ाइल सेव करें</button>
     </div>
   </div>
 
@@ -504,7 +536,7 @@
       <div class="item-builder">
         <label style="font-size:13px; font-weight:800; color:#047857;">किरयाणा सामान चुनें (रेट सहित)</label>
         <select id="udharProdSelect" style="width:100%; padding:10px; border-radius:9px; border:1px solid #cbd5e1; margin-top:6px; font-size:14px;" onchange="onSelectProductForBill()">
-          <option value="">-- सामान चुनें --</option>
+          <option value="">-- लिस्ट से सामान चुनें --</option>
         </select>
         <div class="builder-row">
           <div>
@@ -610,14 +642,16 @@
     </div>
   </div>
 
-  <!-- MODAL: SHOPKEEPER CUSTOMER ITEMS & HISTORY -->
+  <!-- MODAL: COMPLETE CUSTOMER PROFILE + GOODS + UDHAR + CASH + DUE -->
   <div class="overlay" id="modalShopHist">
     <div class="sheet">
       <div class="sheet-head">
-        <h3 id="shopHistTitle">दिया गया सामान व भुगतान</h3>
+        <h3 id="shopHistTitle">ग्राहक प्रोफ़ाइल व पूरा हिसाब</h3>
         <button class="close-x" onclick="closeSheet('modalShopHist')">✕</button>
       </div>
-      <div id="shopHistSummary" style="background:#f8fafc; padding:10px; border-radius:10px; margin-bottom:12px; font-size:13px; display:flex; justify-content:space-between; border:1px solid var(--border);"></div>
+      <div class="cust-profile-box" id="shopCustProfileCard"></div>
+      <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr); gap:8px; margin-bottom:12px;" id="shopHistSummaryCards"></div>
+      <h4 style="font-size:14px; font-weight:800; margin-bottom:8px;">🧾 लिया गया सामान, उधार व नगद/ऑनलाइन जमा विवरण</h4>
       <div id="shopHistBody"></div>
     </div>
   </div>
@@ -740,6 +774,7 @@
     db.collection('customers').onSnapshot(snap => {
       customers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAdminCustomers();
+      renderCustomerProfilesTab();
       renderGivenItemsTab();
       renderPaymentsTab();
       if (activeCustomerPhone) renderCustomerPassbook(activeCustomerPhone);
@@ -882,7 +917,7 @@
               <div>
                 ${showCustName ? `<div style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:3px;">👤 ${e.custName} (${e.custPhone})</div>` : ''}
                 <span class="badge ${isUdhar ? 'b-red' : 'b-green'}">
-                  ${isUdhar ? '🛒 दिया गया सामान' : '✅ ' + modeLabel}
+                  ${isUdhar ? '🛒 लिया गया सामान / उधार' : '✅ ' + modeLabel}
                 </span>
                 <div style="font-size:12px; color:#64748b; margin-top:4px;">📅 दिनांक: ${formatDisplayDate(e.date)}</div>
               </div>
@@ -901,7 +936,9 @@
       if (!c) return;
 
       document.getElementById('pbCustName').textContent = c.name;
+      document.getElementById('pbCustFather').textContent = `पिता का नाम: ${c.fatherName || '-'}`;
       document.getElementById('pbCustPhone').textContent = `📞 ${c.phone}`;
+      document.getElementById('pbCustAddress').textContent = `📍 पता: ${c.address || '-'}`;
 
       const entries = c.entries || [];
       const totalBought = entries.filter(e => e.type === 'udhar').reduce((s, e) => s + Number(e.amount), 0);
@@ -920,20 +957,49 @@
       if (!c) return;
 
       const entries = c.entries || [];
-      const totalGiven = entries.filter(e => e.type === 'udhar').reduce((s, e) => s + Number(e.amount), 0);
+      const totalUdhar = entries.filter(e => e.type === 'udhar').reduce((s, e) => s + Number(e.amount), 0);
+      const cashTotal = entries
+        .filter(e => e.type === 'jama' && e.modeType !== 'ऑनलाइन')
+        .reduce((s, e) => s + Number(e.amount), 0);
+      const onlineTotal = entries
+        .filter(e => e.type === 'jama' && e.modeType === 'ऑनलाइन')
+        .reduce((s, e) => s + Number(e.amount), 0);
+      const totalDue = Number(c.due || 0);
 
-      document.getElementById('shopHistTitle').textContent = `${c.name} — दिया गया सामान व भुगतान`;
-      document.getElementById('shopHistSummary').innerHTML = `
-        <span>दिया गया: <strong>₹${totalGiven.toLocaleString('en-IN')}</strong></span>
-        <span>जमा: <strong style="color:#059669;">₹${Number(c.paid || 0).toLocaleString('en-IN')}</strong></span>
-        <span>बकाया: <strong style="color:#e11d48;">₹${Number(c.due || 0).toLocaleString('en-IN')}</strong></span>
+      document.getElementById('shopHistTitle').textContent = `${c.name} — पूरा विवरण`;
+      document.getElementById('shopCustProfileCard').innerHTML = `
+        <p><strong>👤 ग्राहक का नाम:</strong> ${c.name}</p>
+        <p><strong>👨 पिता का नाम:</strong> ${c.fatherName || '-'}</p>
+        <p><strong>📞 मोबाइल नंबर:</strong> ${c.phone}</p>
+        <p><strong>📍 पता:</strong> ${c.address || '-'}</p>
       `;
+
+      document.getElementById('shopHistSummaryCards').innerHTML = `
+        <div class="sum-card sum-blue" style="padding:10px; margin-bottom:0;">
+          <div class="sum-label">कुल उधार / सामान</div>
+          <div class="sum-val txt-blue" style="font-size:16px;">₹${totalUdhar.toLocaleString('en-IN')}</div>
+        </div>
+        <div class="sum-card sum-green" style="padding:10px; margin-bottom:0;">
+          <div class="sum-label">नगद जमा</div>
+          <div class="sum-val txt-green" style="font-size:16px;">₹${cashTotal.toLocaleString('en-IN')}</div>
+        </div>
+        <div class="sum-card sum-amber" style="padding:10px; margin-bottom:0;">
+          <div class="sum-label">ऑनलाइन जमा</div>
+          <div class="sum-val txt-amber" style="font-size:16px;">₹${onlineTotal.toLocaleString('en-IN')}</div>
+        </div>
+        <div class="sum-card sum-red" style="padding:10px; margin-bottom:0;">
+          <div class="sum-label">शेष बकाया</div>
+          <div class="sum-val txt-red" style="font-size:16px;">₹${totalDue.toLocaleString('en-IN')}</div>
+        </div>
+      `;
+
       document.getElementById('shopHistBody').innerHTML = buildEntriesHtml(entries, false);
       document.getElementById('modalShopHist').classList.add('show');
     }
 
     function switchShopTab(tab, btn) {
       document.getElementById('shop-tab-home').classList.toggle('hidden', tab !== 'home');
+      document.getElementById('shop-tab-profiles').classList.toggle('hidden', tab !== 'profiles');
       document.getElementById('shop-tab-given').classList.toggle('hidden', tab !== 'given');
       document.getElementById('shop-tab-payments').classList.toggle('hidden', tab !== 'payments');
       document.getElementById('shop-tab-rates').classList.toggle('hidden', tab !== 'rates');
@@ -943,28 +1009,70 @@
 
     function closeSheet(id) { document.getElementById(id).classList.remove('show'); }
 
-    function openNewCustomerModal() {
-      document.getElementById('newCustName').value = '';
-      document.getElementById('newCustPhone').value = '';
-      document.getElementById('newCustOpening').value = '';
+    function openNewCustomerModal(editPhone = null) {
+      if (editPhone) {
+        const c = customers.find(x => x.phone === editPhone);
+        if (!c) return;
+        document.getElementById('custModalTitle').textContent = 'ग्राहक प्रोफ़ाइल बदलें';
+        document.getElementById('editCustOriginalPhone').value = c.phone;
+        document.getElementById('newCustName').value = c.name || '';
+        document.getElementById('newCustFather').value = c.fatherName || '';
+        document.getElementById('newCustPhone').value = c.phone || '';
+        document.getElementById('newCustAddress').value = c.address || '';
+        document.getElementById('newCustOpening').value = '';
+        document.getElementById('openingDueGroup').classList.add('hidden');
+      } else {
+        document.getElementById('custModalTitle').textContent = 'नया ग्राहक जोड़ें';
+        document.getElementById('editCustOriginalPhone').value = '';
+        document.getElementById('newCustName').value = '';
+        document.getElementById('newCustFather').value = '';
+        document.getElementById('newCustPhone').value = '';
+        document.getElementById('newCustAddress').value = '';
+        document.getElementById('newCustOpening').value = '';
+        document.getElementById('openingDueGroup').classList.remove('hidden');
+      }
       document.getElementById('modalNewCust').classList.add('show');
     }
 
     async function saveNewCustomer() {
+      const editOrigPhone = document.getElementById('editCustOriginalPhone').value;
       const name = document.getElementById('newCustName').value.trim();
+      const fatherName = document.getElementById('newCustFather').value.trim();
       const phone = document.getElementById('newCustPhone').value.replace(/\D/g, '').slice(-10);
+      const address = document.getElementById('newCustAddress').value.trim();
       const opening = parseFloat(document.getElementById('newCustOpening').value) || 0;
 
       if (!name || phone.length < 10) return alert('कृपया ग्राहक का नाम और 10 अंकों का मोबाइल नंबर भरें');
-      if (customers.some(c => c.phone === phone)) return alert('यह मोबाइल नंबर पहले से जुड़ा हुआ है');
 
-      await db.collection('customers').doc(phone).set({
-        name,
-        phone,
-        due: opening,
-        paid: 0,
-        entries: opening > 0 ? [{ type: 'udhar', amount: opening, note: 'पुराना बकाया', items: [], date: todayISO() }] : []
-      });
+      if (editOrigPhone) {
+        const existing = customers.find(c => c.phone === editOrigPhone);
+        if (!existing) return;
+        const updatedData = {
+          ...existing,
+          name,
+          fatherName,
+          phone,
+          address
+        };
+        delete updatedData.id;
+        await db.collection('customers').doc(phone).set(updatedData);
+        if (editOrigPhone !== phone) {
+          await db.collection('customers').doc(editOrigPhone).delete();
+        }
+      } else {
+        if (customers.some(c => c.phone === phone)) return alert('यह मोबाइल नंबर पहले से जुड़ा हुआ है');
+        await db.collection('customers').doc(phone).set({
+          name,
+          fatherName,
+          phone,
+          address,
+          due: opening,
+          paid: 0,
+          entries: opening > 0
+            ? [{ type: 'udhar', amount: opening, note: 'पुराना बकाया', items: [], date: todayISO() }]
+            : []
+        });
+      }
       closeSheet('modalNewCust');
     }
 
@@ -1174,7 +1282,11 @@
 
     function renderAdminCustomers() {
       const q = (document.getElementById('adminSearchCust').value || '').toLowerCase();
-      const filtered = customers.filter(c => c.name.toLowerCase().includes(q) || c.phone.includes(q));
+      const filtered = customers.filter(c =>
+        c.name.toLowerCase().includes(q) ||
+        (c.fatherName || '').toLowerCase().includes(q) ||
+        c.phone.includes(q)
+      );
 
       const totalDue = customers.reduce((s, c) => s + Number(c.due || 0), 0);
       const totalPaid = customers.reduce((s, c) => s + Number(c.paid || 0), 0);
@@ -1193,8 +1305,9 @@
         <div class="card">
           <div class="card-row">
             <div>
-              <div class="c-title">${c.name}</div>
-              <div class="c-sub">📞 ${c.phone} • कुल जमा: ₹${c.paid || 0}</div>
+              <div class="c-title clickable-name" onclick="openShopCustomerDetails('${c.phone}')">${c.name}</div>
+              <div class="c-sub">${c.fatherName ? `👨 पिता: ${c.fatherName} • ` : ''}📞 ${c.phone}</div>
+              ${c.address ? `<div class="c-sub">📍 ${c.address}</div>` : ''}
             </div>
             <div style="text-align:right;">
               <div style="font-size:18px; font-weight:800; color:${c.due > 0 ? '#e11d48' : '#059669'};">₹${c.due || 0}</div>
@@ -1204,12 +1317,55 @@
           <div class="btn-row">
             <button class="mini-btn m-red" onclick="openUdharModal('${c.phone}')">+ उधार</button>
             <button class="mini-btn m-green" onclick="openJamaModal('${c.phone}')">✓ जमा</button>
-            <button class="mini-btn m-gray" onclick="openShopCustomerDetails('${c.phone}')">📜 सामान/भुगतान</button>
+            <button class="mini-btn m-gray" onclick="openShopCustomerDetails('${c.phone}')">📜 पूरा हिसाब</button>
             <button class="mini-btn m-blue" onclick="shareCustomerLink('${c.phone}', '${c.name}')">🔗 लिंक भेजें</button>
             <button class="mini-btn m-gray" onclick="deleteCustomer('${c.phone}')">🗑️</button>
           </div>
         </div>
       `).join('');
+    }
+
+    function renderCustomerProfilesTab() {
+      const q = (document.getElementById('searchCustProfiles').value || '').toLowerCase();
+      const filtered = customers.filter(c =>
+        c.name.toLowerCase().includes(q) ||
+        (c.fatherName || '').toLowerCase().includes(q) ||
+        (c.address || '').toLowerCase().includes(q) ||
+        c.phone.includes(q)
+      );
+
+      const box = document.getElementById('customerProfilesList');
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty">कोई ग्राहक प्रोफ़ाइल नहीं मिली।</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(c => {
+        const entries = c.entries || [];
+        const totalBought = entries.filter(e => e.type === 'udhar').reduce((s, e) => s + Number(e.amount), 0);
+        return `
+          <div class="card">
+            <div class="card-row">
+              <div>
+                <div class="c-title clickable-name" onclick="openShopCustomerDetails('${c.phone}')">👤 ${c.name}</div>
+                <div class="c-sub">👨 पिता का नाम: <strong>${c.fatherName || '-'}</strong></div>
+                <div class="c-sub">📞 मोबाइल: <strong>${c.phone}</strong></div>
+                <div class="c-sub">📍 पता: ${c.address || '-'}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px; color:var(--muted);">बकाया</div>
+                <div style="font-size:18px; font-weight:800; color:${c.due > 0 ? '#e11d48' : '#059669'};">₹${c.due || 0}</div>
+                <div style="font-size:11.5px; color:var(--muted);">सामान: ₹${totalBought} | जमा: ₹${c.paid || 0}</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="mini-btn m-green" onclick="openShopCustomerDetails('${c.phone}')">📋 सामान, उधार व नगद देखें</button>
+              <button class="mini-btn m-gray" onclick="openNewCustomerModal('${c.phone}')">✏️ प्रोफ़ाइल बदलें</button>
+              <button class="mini-btn m-blue" onclick="shareCustomerLink('${c.phone}', '${c.name}')">🔗 लिंक</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderGivenItemsTab() {
