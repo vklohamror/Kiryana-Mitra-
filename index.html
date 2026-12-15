@@ -128,7 +128,7 @@
     .c-title { font-size: 16px; font-weight: 800; }
     .c-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
-    /* Shop Profile Banner */
+    /* Shop & Customer Avatars */
     .shop-banner {
       background: #ffffff; border-radius: 16px; padding: 13px 14px; margin-bottom: 14px;
       border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -137,13 +137,57 @@
     .shop-avatar {
       width: 48px; height: 48px; border-radius: 50%; background: var(--primary-light); color: var(--primary-dark);
       border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center;
-      font-size: 22px; overflow: hidden; flex-shrink: 0;
+      font-size: 20px; font-weight: 800; overflow: hidden; flex-shrink: 0;
     }
     .shop-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .shop-meta { min-width: 0; }
     .shop-meta-name { font-size: 15px; font-weight: 800; color: var(--text); }
     .shop-meta-sub { font-size: 12px; color: var(--muted); }
     .shop-meta-addr { font-size: 12px; color: #334155; margin-top: 2px; }
+
+    /* Editable Logo / Photo with SVG Camera Icon on Edit */
+    .avatar-edit-wrap {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .avatar-edit-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2.5px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      overflow: hidden;
+    }
+    .avatar-edit-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .svg-camera-badge {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-dark);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
 
     .badge { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 700; }
     .b-red { background: var(--danger-light); color: var(--danger); }
@@ -191,15 +235,37 @@
     }
 
     .logo-upload-box {
-      display: flex; align-items: center; gap: 12px; background: #f8fafc;
-      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 14px; background: #f8fafc;
+      padding: 12px; border-radius: 14px; border: 1px solid var(--border);
     }
-    .logo-preview {
-      width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--primary);
-      background: #ffffff; display: flex; align-items: center; justify-content: center;
-      font-size: 26px; overflow: hidden; flex-shrink: 0;
+
+    /* Cropper Modal */
+    .crop-stage-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 14px;
     }
-    .logo-preview img { width: 100%; height: 100%; object-fit: cover; }
+    #cropCanvas {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      background: #0f172a;
+      touch-action: none;
+      cursor: grab;
+    }
+    .zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .zoom-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+    }
 
     .item-builder { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
     .builder-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
@@ -235,6 +301,14 @@
   </style>
 </head>
 <body>
+
+  <!-- Shared SVG Camera Icon Template -->
+  <svg style="display:none;" aria-hidden="true">
+    <symbol id="svg-camera-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </symbol>
+  </svg>
 
   <!-- Header -->
   <header class="app-header">
@@ -297,11 +371,16 @@
     </div>
 
     <div class="card">
-      <div style="font-size:12px; color:#047857; font-weight:700;">ग्राहक पासबुक</div>
-      <div style="font-size:18px; font-weight:800; color:#064e3b;" id="pbCustName">ग्राहक नाम</div>
-      <div style="font-size:13px; color:#065f46;" id="pbCustFather">पिता का नाम: -</div>
-      <div style="font-size:13px; color:#065f46;" id="pbCustPhone">📞 मोबाइल</div>
-      <div style="font-size:13px; color:#065f46;" id="pbCustAddress">📍 पता: -</div>
+      <div class="card-row" style="justify-content:flex-start; gap:12px;">
+        <div class="shop-avatar" id="pbCustPhotoBox" style="width:54px; height:54px;">👤</div>
+        <div>
+          <div style="font-size:11.5px; color:#047857; font-weight:700;">ग्राहक पासबुक</div>
+          <div style="font-size:18px; font-weight:800; color:#064e3b;" id="pbCustName">ग्राहक नाम</div>
+          <div style="font-size:13px; color:#065f46;" id="pbCustFather">पिता का नाम: -</div>
+          <div style="font-size:13px; color:#065f46;" id="pbCustPhone">📞 मोबाइल</div>
+          <div style="font-size:13px; color:#065f46;" id="pbCustAddress">📍 पता: -</div>
+        </div>
+      </div>
     </div>
 
     <div class="summary-grid" style="grid-template-columns: repeat(3, 1fr); gap:8px;">
@@ -336,7 +415,7 @@
             <div class="shop-meta-addr" id="bannerShopAddress"></div>
           </div>
         </div>
-        <button class="mini-btn m-green" onclick="openShopProfileModal()">🏪 प्रोफ़ाइल</button>
+        <button class="mini-btn m-green" onclick="openShopProfileModal()">✏️ प्रोफ़ाइल एडिट</button>
       </div>
 
       <div class="summary-grid">
@@ -364,14 +443,14 @@
       <div id="adminCustomersList"></div>
     </section>
 
-    <!-- Footer Menu 2: ग्राहक प्रोफाइल (नाम पर क्लिक करते ही पूरा हिसाब) -->
+    <!-- Footer Menu 2: ग्राहक प्रोफाइल (नाम पर क्लिक करते ही पूरा हिसाब + एडिट) -->
     <section id="shop-tab-profiles" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 style="font-size:17px; font-weight:800;">👥 सभी ग्राहक प्रोफाइल</h2>
         <button class="mini-btn m-green" onclick="openNewCustomerModal()">+ नया ग्राहक</button>
       </div>
       <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
-        किसी भी ग्राहक के <strong>नाम</strong> पर क्लिक करके उसका लिया गया सामान, उधार, नगद और बकाया देखें:
+        किसी भी ग्राहक के <strong>नाम</strong> पर क्लिक करके उसका लिया गया सामान, उधार, नगद और बकाया देखें, या <strong>एडिट</strong> से प्रोफ़ाइल व फोटो बदलें:
       </p>
       <input type="text" class="search-input" id="searchCustProfiles" placeholder="ग्राहक का नाम, पिता का नाम, पता या नंबर खोजें..." oninput="renderCustomerProfilesTab()" />
       <div id="customerProfilesList"></div>
@@ -441,20 +520,25 @@
     </nav>
   </main>
 
-  <!-- MODAL: SHOPKEEPER PROFILE -->
+  <!-- MODAL: SHOPKEEPER PROFILE (EDIT WITH SVG CAMERA ICON + CROP) -->
   <div class="overlay" id="modalShopProfile">
     <div class="sheet">
       <div class="sheet-head">
-        <h3>🏪 दुकानदार प्रोफ़ाइल</h3>
+        <h3>✏️ दुकानदार प्रोफ़ाइल एडिट</h3>
         <button class="close-x" onclick="closeSheet('modalShopProfile')">✕</button>
       </div>
 
       <div class="f-group">
-        <label>दुकान या खुद का लोगो (Logo)</label>
+        <label>दुकान या खुद का लोगो (कैमरा आइकन दबाकर फोटो बदलें व क्रॉप करें)</label>
         <div class="logo-upload-box">
-          <div class="logo-preview" id="profileLogoPreview">📒</div>
+          <div class="avatar-edit-wrap" onclick="triggerCropFilePicker('shop')">
+            <div class="avatar-edit-circle" id="profileLogoPreview">📒</div>
+            <div class="svg-camera-badge" title="लोगो बदलें">
+              <svg width="15" height="15"><use href="#svg-camera-icon"></use></svg>
+            </div>
+          </div>
           <div style="flex:1;">
-            <input type="file" id="profileLogoFile" accept="image/*" onchange="handleLogoUpload(event)" style="font-size:12px; padding:6px;" />
+            <button type="button" class="mini-btn m-green" onclick="triggerCropFilePicker('shop')">📷 लोगो चुनें व क्रॉप करें</button>
             <button type="button" class="mini-btn m-gray" style="margin-top:6px;" onclick="clearProfileLogo()">लोगो हटाएं</button>
           </div>
         </div>
@@ -489,7 +573,7 @@
     </div>
   </div>
 
-  <!-- MODAL: ADD / EDIT CUSTOMER PROFILE -->
+  <!-- MODAL: ADD / EDIT CUSTOMER PROFILE (WITH SVG CAMERA ICON + CROP) -->
   <div class="overlay" id="modalNewCust">
     <div class="sheet">
       <div class="sheet-head">
@@ -497,6 +581,23 @@
         <button class="close-x" onclick="closeSheet('modalNewCust')">✕</button>
       </div>
       <input type="hidden" id="editCustOriginalPhone" />
+
+      <div class="f-group">
+        <label>ग्राहक की फोटो / लोगो (कैमरा आइकन दबाकर फोटो क्रॉप करें)</label>
+        <div class="logo-upload-box">
+          <div class="avatar-edit-wrap" onclick="triggerCropFilePicker('customer')">
+            <div class="avatar-edit-circle" id="custPhotoPreview">👤</div>
+            <div class="svg-camera-badge" title="ग्राहक फोटो बदलें">
+              <svg width="15" height="15"><use href="#svg-camera-icon"></use></svg>
+            </div>
+          </div>
+          <div style="flex:1;">
+            <button type="button" class="mini-btn m-green" onclick="triggerCropFilePicker('customer')">📷 फोटो चुनें व क्रॉप करें</button>
+            <button type="button" class="mini-btn m-gray" style="margin-top:6px;" onclick="clearCustomerPhoto()">फोटो हटाएं</button>
+          </div>
+        </div>
+      </div>
+
       <div class="f-group">
         <label>ग्राहक का नाम *</label>
         <input type="text" id="newCustName" placeholder="जैसे: रमेश कुमार" />
@@ -518,6 +619,30 @@
         <input type="number" id="newCustOpening" placeholder="0" />
       </div>
       <button class="save-btn" onclick="saveNewCustomer()">ग्राहक प्रोफ़ाइल सेव करें</button>
+    </div>
+  </div>
+
+  <!-- HIDDEN FILE INPUT FOR PHOTO CROPPER -->
+  <input type="file" id="sharedCropFileInput" accept="image/*" class="hidden" onchange="onCropFileSelected(event)" />
+
+  <!-- MODAL: PHOTO CROPPER -->
+  <div class="overlay" id="modalPhotoCrop" style="z-index: 80;">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>✂️ फोटो क्रॉप करें</h3>
+        <button class="close-x" onclick="closeSheet('modalPhotoCrop')">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); text-align:center;">
+        फोटो को उंगली/माउस से खींचें और ज़ूम स्लाइडर से सही सेट करें
+      </p>
+      <div class="crop-stage-wrap">
+        <canvas id="cropCanvas" width="260" height="260"></canvas>
+      </div>
+      <div class="zoom-row">
+        <span>🔍 ज़ूम</span>
+        <input type="range" id="cropZoomSlider" min="1" max="3" step="0.05" value="1" oninput="onCropZoomChange()" />
+      </div>
+      <button class="save-btn" onclick="applyCroppedPhoto()">क्रॉप करके सेव करें</button>
     </div>
   </div>
 
@@ -683,6 +808,16 @@
       pin: '1234'
     };
     let tempLogoUrl = '';
+    let tempCustPhotoUrl = '';
+    let cropTargetType = 'shop';
+    let cropImgObj = new Image();
+    let cropScale = 1;
+    let cropOffsetX = 0;
+    let cropOffsetY = 0;
+    let isDraggingCrop = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
     let customers = [];
     let products = [];
     let currentBillItems = [];
@@ -719,18 +854,18 @@
       return dateStr;
     }
 
-    function renderLogoHtml(logoUrl, fallbackIcon = '📒') {
-      if (logoUrl) return `<img src="${logoUrl}" alt="Logo" />`;
+    function renderAvatarHtml(photoUrl, fallbackIcon = '📒') {
+      if (photoUrl) return `<img src="${photoUrl}" alt="Photo" />`;
       return fallbackIcon;
     }
 
     function applyShopProfileUI() {
       const sName = shopConfig.name || 'किरयाणा मित्र';
       document.getElementById('headerTitle').textContent = sName;
-      document.getElementById('headerLogoBox').innerHTML = renderLogoHtml(shopConfig.logoUrl, '📒');
+      document.getElementById('headerLogoBox').innerHTML = renderAvatarHtml(shopConfig.logoUrl, '📒');
 
       document.getElementById('bannerShopName').textContent = sName;
-      document.getElementById('bannerShopLogo').innerHTML = renderLogoHtml(shopConfig.logoUrl, '🏪');
+      document.getElementById('bannerShopLogo').innerHTML = renderAvatarHtml(shopConfig.logoUrl, '🏪');
 
       const ownerPhoneParts = [];
       if (shopConfig.ownerName) ownerPhoneParts.push(`👤 ${shopConfig.ownerName}`);
@@ -744,7 +879,7 @@
         : '';
 
       document.getElementById('pbShopName').textContent = sName;
-      document.getElementById('pbShopLogoBox').innerHTML = renderLogoHtml(shopConfig.logoUrl, '🏪');
+      document.getElementById('pbShopLogoBox').innerHTML = renderAvatarHtml(shopConfig.logoUrl, '🏪');
       document.getElementById('pbShopOwnerPhone').textContent = ownerPhoneParts.length
         ? ownerPhoneParts.join(' • ')
         : 'दुकानदार पासबुक';
@@ -824,10 +959,116 @@
       document.getElementById('screen-login').classList.remove('hidden');
     }
 
+    /* Interactive Photo Cropper Logic */
+    function triggerCropFilePicker(target) {
+      cropTargetType = target;
+      const input = document.getElementById('sharedCropFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    function onCropFileSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        cropImgObj = new Image();
+        cropImgObj.onload = function() {
+          cropScale = 1;
+          cropOffsetX = 0;
+          cropOffsetY = 0;
+          document.getElementById('cropZoomSlider').value = '1';
+          document.getElementById('modalPhotoCrop').classList.add('show');
+          drawCropCanvas();
+        };
+        cropImgObj.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function onCropZoomChange() {
+      cropScale = parseFloat(document.getElementById('cropZoomSlider').value) || 1;
+      drawCropCanvas();
+    }
+
+    function drawCropCanvas() {
+      const canvas = document.getElementById('cropCanvas');
+      if (!canvas || !cropImgObj.width) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      ctx.clearRect(0, 0, size, size);
+
+      const aspect = cropImgObj.width / cropImgObj.height;
+      let drawW, drawH;
+      if (aspect > 1) {
+        drawH = size * cropScale;
+        drawW = drawH * aspect;
+      } else {
+        drawW = size * cropScale;
+        drawH = drawW / aspect;
+      }
+
+      const x = (size - drawW) / 2 + cropOffsetX;
+      const y = (size - drawH) / 2 + cropOffsetY;
+      ctx.drawImage(cropImgObj, x, y, drawW, drawH);
+    }
+
+    (function bindCropEvents() {
+      const canvas = document.getElementById('cropCanvas');
+      if (!canvas) return;
+
+      const startDrag = (clientX, clientY) => {
+        isDraggingCrop = true;
+        dragStartX = clientX - cropOffsetX;
+        dragStartY = clientY - cropOffsetY;
+      };
+
+      const moveDrag = (clientX, clientY) => {
+        if (!isDraggingCrop) return;
+        cropOffsetX = clientX - dragStartX;
+        cropOffsetY = clientY - dragStartY;
+        drawCropCanvas();
+      };
+
+      const endDrag = () => {
+        isDraggingCrop = false;
+      };
+
+      canvas.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      canvas.addEventListener('touchstart', e => {
+        if (e.touches.length) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchmove', e => {
+        if (e.touches.length) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchend', endDrag);
+    })();
+
+    function applyCroppedPhoto() {
+      const canvas = document.getElementById('cropCanvas');
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = 180;
+      outCanvas.height = 180;
+      const outCtx = outCanvas.getContext('2d');
+      outCtx.drawImage(canvas, 0, 0, 180, 180);
+      const croppedDataUrl = outCanvas.toDataURL('image/jpeg', 0.8);
+
+      if (cropTargetType === 'shop') {
+        tempLogoUrl = croppedDataUrl;
+        document.getElementById('profileLogoPreview').innerHTML = renderAvatarHtml(tempLogoUrl, '📒');
+      } else {
+        tempCustPhotoUrl = croppedDataUrl;
+        document.getElementById('custPhotoPreview').innerHTML = renderAvatarHtml(tempCustPhotoUrl, '👤');
+      }
+      closeSheet('modalPhotoCrop');
+    }
+
     function openShopProfileModal() {
       tempLogoUrl = shopConfig.logoUrl || '';
-      document.getElementById('profileLogoPreview').innerHTML = renderLogoHtml(tempLogoUrl, '📒');
-      document.getElementById('profileLogoFile').value = '';
+      document.getElementById('profileLogoPreview').innerHTML = renderAvatarHtml(tempLogoUrl, '📒');
       document.getElementById('profShopName').value = shopConfig.name || '';
       document.getElementById('profOwnerName').value = shopConfig.ownerName || '';
       document.getElementById('profPhone').value = shopConfig.phone || '';
@@ -836,32 +1077,14 @@
       document.getElementById('modalShopProfile').classList.add('show');
     }
 
-    function handleLogoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const size = 180;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, size, size);
-          tempLogoUrl = canvas.toDataURL('image/jpeg', 0.78);
-          document.getElementById('profileLogoPreview').innerHTML = renderLogoHtml(tempLogoUrl, '📒');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
     function clearProfileLogo() {
       tempLogoUrl = '';
-      document.getElementById('profileLogoFile').value = '';
       document.getElementById('profileLogoPreview').innerHTML = '📒';
+    }
+
+    function clearCustomerPhoto() {
+      tempCustPhotoUrl = '';
+      document.getElementById('custPhotoPreview').innerHTML = '👤';
     }
 
     async function saveShopProfile() {
@@ -935,6 +1158,7 @@
       const c = customers.find(x => x.phone === phone);
       if (!c) return;
 
+      document.getElementById('pbCustPhotoBox').innerHTML = renderAvatarHtml(c.photoUrl, '👤');
       document.getElementById('pbCustName').textContent = c.name;
       document.getElementById('pbCustFather').textContent = `पिता का नाम: ${c.fatherName || '-'}`;
       document.getElementById('pbCustPhone').textContent = `📞 ${c.phone}`;
@@ -968,8 +1192,13 @@
 
       document.getElementById('shopHistTitle').textContent = `${c.name} — पूरा विवरण`;
       document.getElementById('shopCustProfileCard').innerHTML = `
-        <p><strong>👤 ग्राहक का नाम:</strong> ${c.name}</p>
-        <p><strong>👨 पिता का नाम:</strong> ${c.fatherName || '-'}</p>
+        <div class="card-row" style="justify-content:flex-start; gap:10px; margin-bottom:6px;">
+          <div class="shop-avatar" style="width:46px; height:46px;">${renderAvatarHtml(c.photoUrl, '👤')}</div>
+          <div>
+            <p style="font-size:15px;"><strong>${c.name}</strong></p>
+            <p><strong>👨 पिता का नाम:</strong> ${c.fatherName || '-'}</p>
+          </div>
+        </div>
         <p><strong>📞 मोबाइल नंबर:</strong> ${c.phone}</p>
         <p><strong>📍 पता:</strong> ${c.address || '-'}</p>
       `;
@@ -1013,7 +1242,9 @@
       if (editPhone) {
         const c = customers.find(x => x.phone === editPhone);
         if (!c) return;
-        document.getElementById('custModalTitle').textContent = 'ग्राहक प्रोफ़ाइल बदलें';
+        tempCustPhotoUrl = c.photoUrl || '';
+        document.getElementById('custPhotoPreview').innerHTML = renderAvatarHtml(tempCustPhotoUrl, '👤');
+        document.getElementById('custModalTitle').textContent = '✏️ ग्राहक प्रोफ़ाइल एडिट';
         document.getElementById('editCustOriginalPhone').value = c.phone;
         document.getElementById('newCustName').value = c.name || '';
         document.getElementById('newCustFather').value = c.fatherName || '';
@@ -1022,6 +1253,8 @@
         document.getElementById('newCustOpening').value = '';
         document.getElementById('openingDueGroup').classList.add('hidden');
       } else {
+        tempCustPhotoUrl = '';
+        document.getElementById('custPhotoPreview').innerHTML = '👤';
         document.getElementById('custModalTitle').textContent = 'नया ग्राहक जोड़ें';
         document.getElementById('editCustOriginalPhone').value = '';
         document.getElementById('newCustName').value = '';
@@ -1052,7 +1285,8 @@
           name,
           fatherName,
           phone,
-          address
+          address,
+          photoUrl: tempCustPhotoUrl
         };
         delete updatedData.id;
         await db.collection('customers').doc(phone).set(updatedData);
@@ -1066,6 +1300,7 @@
           fatherName,
           phone,
           address,
+          photoUrl: tempCustPhotoUrl,
           due: opening,
           paid: 0,
           entries: opening > 0
@@ -1304,10 +1539,13 @@
       box.innerHTML = filtered.map(c => `
         <div class="card">
           <div class="card-row">
-            <div>
-              <div class="c-title clickable-name" onclick="openShopCustomerDetails('${c.phone}')">${c.name}</div>
-              <div class="c-sub">${c.fatherName ? `👨 पिता: ${c.fatherName} • ` : ''}📞 ${c.phone}</div>
-              ${c.address ? `<div class="c-sub">📍 ${c.address}</div>` : ''}
+            <div class="card-row" style="justify-content:flex-start; gap:10px;">
+              <div class="shop-avatar" style="width:44px; height:44px;">${renderAvatarHtml(c.photoUrl, '👤')}</div>
+              <div>
+                <div class="c-title clickable-name" onclick="openShopCustomerDetails('${c.phone}')">${c.name}</div>
+                <div class="c-sub">${c.fatherName ? `👨 पिता: ${c.fatherName} • ` : ''}📞 ${c.phone}</div>
+                ${c.address ? `<div class="c-sub">📍 ${c.address}</div>` : ''}
+              </div>
             </div>
             <div style="text-align:right;">
               <div style="font-size:18px; font-weight:800; color:${c.due > 0 ? '#e11d48' : '#059669'};">₹${c.due || 0}</div>
@@ -1318,7 +1556,8 @@
             <button class="mini-btn m-red" onclick="openUdharModal('${c.phone}')">+ उधार</button>
             <button class="mini-btn m-green" onclick="openJamaModal('${c.phone}')">✓ जमा</button>
             <button class="mini-btn m-gray" onclick="openShopCustomerDetails('${c.phone}')">📜 पूरा हिसाब</button>
-            <button class="mini-btn m-blue" onclick="shareCustomerLink('${c.phone}', '${c.name}')">🔗 लिंक भेजें</button>
+            <button class="mini-btn m-gray" onclick="openNewCustomerModal('${c.phone}')">✏️ एडिट</button>
+            <button class="mini-btn m-blue" onclick="shareCustomerLink('${c.phone}', '${c.name}')">🔗 लिंक</button>
             <button class="mini-btn m-gray" onclick="deleteCustomer('${c.phone}')">🗑️</button>
           </div>
         </div>
@@ -1346,11 +1585,14 @@
         return `
           <div class="card">
             <div class="card-row">
-              <div>
-                <div class="c-title clickable-name" onclick="openShopCustomerDetails('${c.phone}')">👤 ${c.name}</div>
-                <div class="c-sub">👨 पिता का नाम: <strong>${c.fatherName || '-'}</strong></div>
-                <div class="c-sub">📞 मोबाइल: <strong>${c.phone}</strong></div>
-                <div class="c-sub">📍 पता: ${c.address || '-'}</div>
+              <div class="card-row" style="justify-content:flex-start; gap:10px;">
+                <div class="shop-avatar" style="width:48px; height:48px;">${renderAvatarHtml(c.photoUrl, '👤')}</div>
+                <div>
+                  <div class="c-title clickable-name" onclick="openShopCustomerDetails('${c.phone}')">${c.name}</div>
+                  <div class="c-sub">👨 पिता का नाम: <strong>${c.fatherName || '-'}</strong></div>
+                  <div class="c-sub">📞 मोबाइल: <strong>${c.phone}</strong></div>
+                  <div class="c-sub">📍 पता: ${c.address || '-'}</div>
+                </div>
               </div>
               <div style="text-align:right;">
                 <div style="font-size:12px; color:var(--muted);">बकाया</div>
@@ -1360,7 +1602,7 @@
             </div>
             <div class="btn-row">
               <button class="mini-btn m-green" onclick="openShopCustomerDetails('${c.phone}')">📋 सामान, उधार व नगद देखें</button>
-              <button class="mini-btn m-gray" onclick="openNewCustomerModal('${c.phone}')">✏️ प्रोफ़ाइल बदलें</button>
+              <button class="mini-btn m-gray" onclick="openNewCustomerModal('${c.phone}')">✏️ एडिट</button>
               <button class="mini-btn m-blue" onclick="shareCustomerLink('${c.phone}', '${c.name}')">🔗 लिंक</button>
             </div>
           </div>
