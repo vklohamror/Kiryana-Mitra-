@@ -1,116 +1,627 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<title>ऊधार खाता</title>
-<meta name="claude:search" content="किरयाणा दुकान के लिए ऊधार खाता ऐप। ग्राहक जोड़ें, ऊधार और जमा लिखें, रेट लिस्ट से सामान चुनें, कुल बकाया देखें और WhatsApp पर याद दिलाएँ। Udhar khata, credit ledger, digital bahi khata जैसा।">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
-:root{--bg:#f6f5f0;--card:#fff;--tx:#1c1b18;--mu:#6b6860;--pr:#0f7b4f;--pr2:#e3f3eb;--rd:#c0392b;--rd2:#fbe9e7;--bd:#e4e1d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141412;--card:#1f1e1b;--tx:#f1efe8;--mu:#a09d93;--pr:#3ecf8e;--pr2:#16301f;--rd:#ff7a6b;--rd2:#3a1e1b;--bd:#33312c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141412;--card:#1f1e1b;--tx:#f1efe8;--mu:#a09d93;--pr:#3ecf8e;--pr2:#16301f;--rd:#ff7a6b;--rd2:#3a1e1b;--bd:#33312c;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;max-width:520px;margin:0 auto;padding:0 14px 90px}
-h1{font-size:20px;margin:16px 0 4px}
-.sum{background:var(--rd2);color:var(--rd);border-radius:16px;padding:14px 16px;margin:10px 0}
-.sum b{display:block;font-size:28px}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:inherit;font-weight:600}
-.tabs button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
-input,select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;margin:6px 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:8px 0}
-.row small{color:var(--mu);display:block}
-.due{color:var(--rd);font-weight:700}.adv{color:var(--pr);font-weight:700}
-.btn{padding:12px 16px;border:0;border-radius:12px;background:var(--pr);color:#fff;font:inherit;font-weight:600;text-align:center;text-decoration:none;display:inline-block}
-.btn.red{background:var(--rd)}.btn.ghost{background:var(--pr2);color:var(--pr)}
-.bar{display:flex;gap:8px;margin:10px 0}.bar .btn{flex:1}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px rgba(0,0,0,.25);border-radius:28px}
-.x{background:none;border:0;color:var(--mu);font-size:20px;padding:4px 8px}
-#sh{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
-#sh>div{background:var(--bg);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
-.back{background:none;border:0;color:var(--pr);font:inherit;font-weight:600;padding:12px 0}
-.em{color:var(--mu);text-align:center;padding:30px 0}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#15803d" />
+  <title>किरयाणा मित्र - उधार खाता व स्टॉक</title>
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-light: #dcfce7;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 16px; position: sticky; top: 0; z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-circle {
+      width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold;
+      border: 2px solid #86efac;
+    }
+    .brand h1 { font-size: 19px; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 12px; color: #dcfce7; }
+    .edit-shop-btn {
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+      color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    }
+
+    /* Container */
+    .container { max-width: 600px; margin: 0 auto; padding: 14px; }
+
+    /* Dashboard Cards */
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-card {
+      background: var(--card); padding: 14px; border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid var(--border);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .stat-value { font-size: 22px; font-weight: 800; }
+    .text-red { color: var(--danger); }
+    .text-green { color: var(--primary); }
+
+    /* Quick Actions */
+    .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .btn {
+      border: none; padding: 12px 14px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+
+    /* Search & Filter */
+    .search-box {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      font-size: 15px; margin-bottom: 12px; background: #fff; outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+
+    /* List Cards */
+    .list-item {
+      background: var(--card); padding: 14px; border-radius: 14px; margin-bottom: 10px;
+      border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .item-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .item-title { font-size: 16px; font-weight: 700; color: var(--text); }
+    .item-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    }
+    .badge-red { background: var(--danger-light); color: var(--danger); }
+    .badge-green { background: var(--primary-light); color: var(--primary-dark); }
+
+    /* Stock Controls */
+    .stock-controls { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); justify-content: space-between; }
+    .qty-btns { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f9fafb; font-size: 18px; font-weight: bold; cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 8px 0; z-index: 30; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; flex: 1;
+    }
+    .nav-btn span.icon { font-size: 20px; }
+    .nav-btn.active { color: var(--primary); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+      align-items: flex-end; justify-content: center; z-index: 50;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 600px; border-radius: 20px 20px 0 0;
+      padding: 20px; max-height: 90vh; overflow-y: auto; animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-header h3 { font-size: 18px; font-weight: 800; }
+    .close-btn { background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+    
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #374151; }
+    .form-control {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 15px; background: #fff;
+    }
+    .live-calc {
+      background: var(--primary-light); color: var(--primary-dark); padding: 10px 12px;
+      border-radius: 10px; font-size: 14px; font-weight: 700; margin-bottom: 12px;
+    }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 14px; }
+    .section { display: none; }
+    .section.active { display: block; }
+  </style>
 </head>
 <body>
-<div id="app"></div>
-<div id="sh"><div id="shc"></div></div>
-<script>
-var K='udhar-khata-v1',S=null;
-try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!S||!S.cust){S={cust:[],items:[
-{id:1,name:'चावल',rate:50,unit:'किलो'},{id:2,name:'आटा',rate:40,unit:'किलो'},{id:3,name:'चीनी',rate:45,unit:'किलो'},{id:4,name:'तेल',rate:140,unit:'लीटर'},{id:5,name:'अरहर दाल',rate:120,unit:'किलो'}]}}
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-var V={tab:'c',cid:null,q:''};
-var $=function(s){return document.querySelector(s)};
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function bal(c){return c.tx.reduce(function(a,t){return a+(t.t==='u'?t.amt:-t.amt)},0)}
-function rs(n){return '₹'+Math.abs(Math.round(n*100)/100).toLocaleString('en-IN')}
-function nid(){return Date.now()+Math.floor(Math.random()*1000)}
-function dt(t){var d=new Date(t);return d.toLocaleDateString('hi-IN',{day:'numeric',month:'short'})}
-function openSh(h){$('#shc').innerHTML=h;$('#sh').style.display='flex'}
-function closeSh(){$('#sh').style.display='none'}
-$('#sh').addEventListener('click',function(e){if(e.target.id==='sh')closeSh()});
-function ask(msg,fn){window._fn=fn;openSh('<p><b>'+esc(msg)+'</b></p><div class="bar"><button class="btn ghost" onclick="closeSh()">नहीं</button><button class="btn red" onclick="closeSh();_fn()">हाँ, हटाएँ</button></div>')}
 
-function render(){
- var h='';
- if(V.cid){var c=S.cust.find(function(x){return x.id===V.cid});if(!c){V.cid=null;return render()}
-  var b=bal(c);
-  h+='<button class="back" onclick="V.cid=null;render()">← वापस</button><h1>'+esc(c.name)+'</h1>';
-  if(c.phone)h+='<small style="color:var(--mu)">'+esc(c.phone)+'</small>';
-  h+='<div class="sum" style="'+(b<=0?'background:var(--pr2);color:var(--pr)':'')+'">'+(b>0?'बकाया':b<0?'एडवांस जमा':'हिसाब बराबर')+'<b>'+rs(b)+'</b></div>';
-  h+='<div class="bar"><button class="btn red" onclick="txForm(\'u\')">+ ऊधार</button><button class="btn" onclick="txForm(\'j\')">+ जमा</button></div>';
-  if(b>0&&c.phone){var ph=c.phone.replace(/\D/g,'');if(ph.length===10)ph='91'+ph;
-   var m='नमस्ते '+c.name+' जी, आपका '+rs(b)+' बकाया है। कृपया जल्दी जमा करें। धन्यवाद!';
-   h+='<a class="btn ghost" style="display:block;margin-bottom:8px" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent(m)+'">WhatsApp पर याद दिलाएँ</a>'}
-  if(!c.tx.length)h+='<div class="em">अभी कोई हिसाब नहीं</div>';
-  c.tx.slice().reverse().forEach(function(t){
-   h+='<div class="row"><div>'+(t.t==='u'?'ऊधार':'जमा')+'<small>'+dt(t.d)+(t.note?' · '+esc(t.note):'')+'</small></div><div style="display:flex;align-items:center"><span class="'+(t.t==='u'?'due':'adv')+'">'+(t.t==='u'?'+':'−')+rs(t.amt)+'</span><button class="x" onclick="delTx('+t.id+')">✕</button></div></div>'});
-  h+='<div style="margin-top:24px"><button class="x" style="color:var(--rd);font-size:14px" onclick="delCust()">इस ग्राहक को हटाएँ</button></div>';
- }else{
-  var tot=S.cust.reduce(function(a,c){return a+Math.max(bal(c),0)},0);
-  h+='<h1>ऊधार खाता</h1><div class="sum">कुल बकाया<b>'+rs(tot)+'</b></div>';
-  h+='<div class="tabs"><button class="'+(V.tab==='c'?'on':'')+'" onclick="V.tab=\'c\';render()">ग्राहक</button><button class="'+(V.tab==='r'?'on':'')+'" onclick="V.tab=\'r\';render()">रेट लिस्ट</button></div>';
-  if(V.tab==='c'){
-   h+='<input id="q" placeholder="नाम से खोजें" value="'+esc(V.q)+'" oninput="V.q=this.value;list()"><div id="lst"></div>';
-  }else{
-   S.items.forEach(function(i){h+='<div class="row"><div>'+esc(i.name)+'<small>प्रति '+esc(i.unit)+'</small></div><div style="display:flex;align-items:center"><b>'+rs(i.rate)+'</b><button class="x" onclick="itemForm('+i.id+')">✎</button></div></div>'});
-   if(!S.items.length)h+='<div class="em">रेट लिस्ट खाली है</div>';
-  }
-  h+='<button class="btn fab" onclick="'+(V.tab==='c'?'custForm()':'itemForm()')+'">+ '+(V.tab==='c'?'नया ग्राहक':'नया सामान')+'</button>';
- }
- $('#app').innerHTML=h;if(!V.cid&&V.tab==='c')list();
-}
-function list(){
- var q=V.q.trim().toLowerCase(),h='';
- var a=S.cust.filter(function(c){return c.name.toLowerCase().indexOf(q)>-1}).sort(function(x,y){return bal(y)-bal(x)});
- a.forEach(function(c){var b=bal(c);h+='<div class="row" onclick="V.cid='+c.id+';render()"><div>'+esc(c.name)+'<small>'+esc(c.phone||'')+'</small></div><b class="'+(b>0?'due':'adv')+'">'+(b===0?'—':rs(b))+'</b></div>'});
- if(!a.length)h='<div class="em">'+(S.cust.length?'कोई ग्राहक नहीं मिला':'नीचे "नया ग्राहक" दबाकर पहला ग्राहक जोड़ें')+'</div>';
- $('#lst').innerHTML=h;
-}
-function custForm(){openSh('<h3>नया ग्राहक</h3><input id="n" placeholder="नाम"><input id="p" type="tel" placeholder="मोबाइल नंबर (ज़रूरी नहीं)"><button class="btn" style="width:100%" onclick="addCust()">सेव करें</button>')}
-function addCust(){var n=$('#n').value.trim();if(!n)return;S.cust.push({id:nid(),name:n,phone:$('#p').value.trim(),tx:[]});save();closeSh();render()}
-function txForm(t){
- var h='<h3>'+(t==='u'?'ऊधार लिखें':'जमा लिखें')+'</h3>';
- if(t==='u'&&S.items.length){h+='<select id="it" onchange="calc()"><option value="">सामान चुनें (ज़रूरी नहीं)</option>'+S.items.map(function(i){return'<option value="'+i.id+'">'+esc(i.name)+' – '+rs(i.rate)+'/'+esc(i.unit)+'</option>'}).join('')+'</select><input id="qt" type="number" step="any" placeholder="मात्रा" oninput="calc()">'}
- h+='<input id="am" type="number" step="any" inputmode="decimal" placeholder="रकम ₹"><input id="nt" placeholder="नोट (ज़रूरी नहीं)"><button class="btn'+(t==='u'?' red':'')+'" style="width:100%" onclick="addTx(\''+t+'\')">सेव करें</button>';
- openSh(h);
-}
-function calc(){var i=S.items.find(function(x){return x.id==$('#it').value}),q=parseFloat($('#qt').value);if(i&&q>0){$('#am').value=Math.round(i.rate*q*100)/100;$('#nt').value=i.name+' '+q+' '+i.unit}}
-function addTx(t){var a=parseFloat($('#am').value);if(!(a>0))return;var c=S.cust.find(function(x){return x.id===V.cid});c.tx.push({id:nid(),t:t,amt:a,note:$('#nt').value.trim(),d:Date.now()});save();closeSh();render()}
-function delTx(id){ask('यह एंट्री हटाएँ?',function(){var c=S.cust.find(function(x){return x.id===V.cid});c.tx=c.tx.filter(function(t){return t.id!==id});save();render()})}
-function delCust(){ask('इस ग्राहक का पूरा हिसाब हटाएँ?',function(){S.cust=S.cust.filter(function(x){return x.id!==V.cid});V.cid=null;save();render()})}
-function itemForm(id){
- var i=id?S.items.find(function(x){return x.id===id}):{name:'',rate:'',unit:'किलो'};window._iid=id||0;
- openSh('<h3>'+(id?'सामान बदलें':'नया सामान')+'</h3><input id="in" placeholder="सामान का नाम" value="'+esc(i.name)+'"><input id="ir" type="number" step="any" inputmode="decimal" placeholder="रेट ₹" value="'+esc(i.rate)+'"><input id="iu" placeholder="इकाई (किलो, पैकेट...)" value="'+esc(i.unit)+'"><div class="bar"><button class="btn" onclick="saveItem()">सेव करें</button>'+(id?'<button class="btn red" onclick="closeSh();delItem('+id+')">हटाएँ</button>':'')+'</div>');
-}
-function saveItem(){var n=$('#in').value.trim(),r=parseFloat($('#ir').value);if(!n||!(r>=0))return;var u=$('#iu').value.trim()||'नग';
- if(_iid){var i=S.items.find(function(x){return x.id===_iid});i.name=n;i.rate=r;i.unit=u}else S.items.push({id:nid(),name:n,rate:r,unit:u});
- save();closeSh();render()}
-function delItem(id){ask('यह सामान हटाएँ?',function(){S.items=S.items.filter(function(x){return x.id!==id});save();render()})}
-render();
-</script>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="logo-circle">🛒</div>
+        <div>
+          <h1 id="shopTitle">किरयाणा मित्र</h1>
+          <p>उधार खाता व लाइव स्टॉक बही</p>
+        </div>
+      </div>
+      <button class="edit-shop-btn" onclick="editShopName()">✏️ दुकान नाम</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- TAB 1: HOME / DASHBOARD -->
+    <div id="tab-home" class="section active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">कुल उधार बकाया</div>
+          <div class="stat-value text-red" id="statTotalUdhar">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">कुल स्टॉक मूल्य</div>
+          <div class="stat-value text-green" id="statStockValue">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">कुल ग्राहक</div>
+          <div class="stat-value" id="statCustomers">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">कम स्टॉक अलर्ट</div>
+          <div class="stat-value text-red" id="statLowStock">0</div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="btn btn-primary" onclick="openCustomerModal()">➕ नया ग्राहक / उधार</button>
+        <button class="btn btn-outline" onclick="openStockModal()">📦 सामान जोड़ें</button>
+      </div>
+
+      <h3 style="font-size:15px; margin-bottom:10px; color:#374151;">⚠️ कम स्टॉक वाले सामान (5 से कम)</h3>
+      <div id="homeLowStockList"></div>
+    </div>
+
+    <!-- TAB 2: UDHAR KHATA -->
+    <div id="tab-udhar" class="section">
+      <div class="item-row" style="margin-bottom:12px;">
+        <h2 style="font-size:18px;">📒 ग्राहक उधार खाता</h2>
+        <button class="btn btn-primary btn-sm" onclick="openCustomerModal()">+ नया ग्राहक</button>
+      </div>
+      <input type="text" class="search-box" id="searchCustomer" placeholder="ग्राहक का नाम या मोबाइल खोजें..." oninput="renderCustomers()" />
+      <div id="customerList"></div>
+    </div>
+
+    <!-- TAB 3: STOCK INVENTORY -->
+    <div id="tab-stock" class="section">
+      <div class="item-row" style="margin-bottom:12px;">
+        <h2 style="font-size:18px;">📦 दुकान का बचा स्टॉक</h2>
+        <button class="btn btn-primary btn-sm" onclick="openStockModal()">+ सामान जोड़ें</button>
+      </div>
+      <input type="text" class="search-box" id="searchStock" placeholder="सामान का नाम खोजें (जैसे चीनी, तेल)..." oninput="renderStock()" />
+      <div id="stockList"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('home', this)">
+      <span class="icon">🏠</span><span>होम</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('udhar', this)">
+      <span class="icon">📒</span><span>उधार खाता</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('stock', this)">
+      <span class="icon">📦</span><span>स्टॉक</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: ADD CUSTOMER -->
+  <div class="modal-backdrop" id="customerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>नया ग्राहक जोड़ें</h3>
+        <button class="close-btn" onclick="closeModal('customerModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>ग्राहक का नाम *</label>
+        <input type="text" id="custName" class="form-control" placeholder="जैसे: रमेश कुमार" />
+      </div>
+      <div class="form-group">
+        <label>मोबाइल नंबर (WhatsApp के लिए)</label>
+        <input type="tel" id="custPhone" class="form-control" placeholder="जैसे: 9876543210" />
+      </div>
+      <div class="form-group">
+        <label>शुरुआती उधार राशि (₹)</label>
+        <input type="number" id="custAmount" class="form-control" placeholder="0" />
+      </div>
+      <div class="form-group">
+        <label>सामान का विवरण (वैकल्पिक)</label>
+        <input type="text" id="custNote" class="form-control" placeholder="जैसे: आटा, चीनी, तेल" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveCustomer()">सेव करें</button>
+    </div>
+  </div>
+
+  <!-- MODAL: TRANSACTION (UDHAR / JAMA) -->
+  <div class="modal-backdrop" id="txModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="txModalTitle">लेन-देन जोड़ें</h3>
+        <button class="close-btn" onclick="closeModal('txModal')">✕</button>
+      </div>
+      <input type="hidden" id="txCustId" />
+      <input type="hidden" id="txType" />
+      <div class="form-group">
+        <label>राशि (₹) *</label>
+        <input type="number" id="txAmount" class="form-control" placeholder="रकम लिखें" />
+      </div>
+      <div class="form-group">
+        <label>विवरण / सामान</label>
+        <input type="text" id="txNote" class="form-control" placeholder="जैसे: नकद जमा या राशन सामान" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveTransaction()">पुष्टि करें</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / UPDATE STOCK -->
+  <div class="modal-backdrop" id="stockModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>सामान व स्टॉक जोड़ें</h3>
+        <button class="close-btn" onclick="closeModal('stockModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>किरयाणा सामान चुनें</label>
+        <select id="itemPreset" class="form-control" onchange="handleItemSelect()">
+          <option value="">-- लिस्ट से सामान चुनें या नीचे लिखें --</option>
+          <optgroup label="अनाज, दालें व चीनी">
+            <option value="चीनी|किग्रा">चीनी (किग्रा)</option>
+            <option value="गेहूँ का आटा|किग्रा">गेहूँ का आटा (किग्रा)</option>
+            <option value="चावल (बासमती)|किग्रा">चावल - बासमती (किग्रा)</option>
+            <option value="चावल (सामान्य)|किग्रा">चावल - सामान्य (किग्रा)</option>
+            <option value="तूर / अरहर दाल|किग्रा">तूर / अरहर दाल (किग्रा)</option>
+            <option value="मूंग दाल|किग्रा">मूंग दाल (किग्रा)</option>
+            <option value="चना दाल|किग्रा">चना दाल (किग्रा)</option>
+            <option value="बेसन|किग्रा">बेसन (किग्रा)</option>
+            <option value="सूजी|किग्रा">सूजी (किग्रा)</option>
+            <option value="पोहा|किग्रा">पोहा (किग्रा)</option>
+          </optgroup>
+          <optgroup label="तेल व घी">
+            <option value="सरसों तेल|लीटर">सरसों तेल (लीटर)</option>
+            <option value="रिफाइंड तेल|लीटर">रिफाइंड तेल (लीटर)</option>
+            <option value="देसी घी|लीटर">देसी घी (लीटर)</option>
+            <option value="वनस्पति घी|पैकेट">वनस्पति घी (पैकेट)</option>
+          </optgroup>
+          <optgroup label="चाय, नमक व मसाले">
+            <option value="चाय पत्ती|पैकेट">चाय पत्ती (पैकेट)</option>
+            <option value="नमक|पैकेट">नमक (पैकेट)</option>
+            <option value="हल्दी पाउडर|पैकेट">हल्दी पाउडर (पैकेट)</option>
+            <option value="लाल मिर्च पाउडर|पैकेट">लाल मिर्च पाउडर (पैकेट)</option>
+            <option value="धनिया पाउडर|पैकेट">धनिया पाउडर (पैकेट)</option>
+            <option value="गरम मसाला|पैकेट">गरम मसाला (पैकेट)</option>
+            <option value="जीरा|किग्रा">जीरा (किग्रा)</option>
+          </optgroup>
+          <optgroup label="साबुन, सर्फ व अन्य">
+            <option value="नहाने का साबुन|पीस">नहाने का साबुन (पीस)</option>
+            <option value="कपड़े धोने का साबुन|पीस">कपड़े धोने का साबुन (पीस)</option>
+            <option value="डिटर्जेंट पाउडर (सर्फ)|पैकेट">डिटर्जेंट पाउडर / सर्फ (पैकेट)</option>
+            <option value="टूथपेस्ट|पीस">टूथपेस्ट (पीस)</option>
+            <option value="बिस्किट|पैकेट">बिस्किट (पैकेट)</option>
+            <option value="मैगी / नूडल्स|पैकेट">मैगी / नूडल्स (पैकेट)</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>सामान का नाम *</label>
+        <input type="text" id="stockName" class="form-control" placeholder="जैसे: चीनी" oninput="updateDynamicLabels()" />
+      </div>
+      <div class="form-group">
+        <label>इकाई (Unit)</label>
+        <select id="stockUnit" class="form-control" onchange="updateDynamicLabels()">
+          <option value="किग्रा">किग्रा (Kg)</option>
+          <option value="लीटर">लीटर (Litre)</option>
+          <option value="पैकेट">पैकेट (Packet)</option>
+          <option value="पीस">पीस (Piece)</option>
+          <option value="बोरी">बोरी (Bag)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label id="rateLabel">सामान का रेट (₹ प्रति इकाई) *</label>
+        <input type="number" id="stockRate" class="form-control" placeholder="जैसे: 42" oninput="calcStockTotal()" />
+      </div>
+      <div class="form-group">
+        <label id="qtyLabel">कुल स्टॉक मात्रा *</label>
+        <input type="number" id="stockQty" class="form-control" placeholder="जैसे: 50" oninput="calcStockTotal()" />
+      </div>
+      <div class="live-calc" id="liveStockCalc">कुल स्टॉक कीमत: ₹0</div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveStock()">स्टॉक में जोड़ें</button>
+    </div>
+  </div>
+
+  <script>
+    // State Management
+    let shopName = localStorage.getItem('km_shop_name') || 'किरयाणा मित्र';
+    let customers = JSON.parse(localStorage.getItem('km_customers') || '[]');
+    let stocks = JSON.parse(localStorage.getItem('km_stocks') || '[]');
+
+    document.getElementById('shopTitle').textContent = shopName;
+
+    function saveData() {
+      localStorage.setItem('km_customers', JSON.stringify(customers));
+      localStorage.setItem('km_stocks', JSON.stringify(stocks));
+      renderAll();
+    }
+
+    function editShopName() {
+      const name = prompt('अपनी दुकान का नाम लिखें:', shopName);
+      if (name && name.trim()) {
+        shopName = name.trim();
+        localStorage.setItem('km_shop_name', shopName);
+        document.getElementById('shopTitle').textContent = shopName;
+      }
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function openCustomerModal() {
+      document.getElementById('custName').value = '';
+      document.getElementById('custPhone').value = '';
+      document.getElementById('custAmount').value = '';
+      document.getElementById('custNote').value = '';
+      document.getElementById('customerModal').classList.add('show');
+    }
+
+    function openStockModal() {
+      document.getElementById('itemPreset').value = '';
+      document.getElementById('stockName').value = '';
+      document.getElementById('stockRate').value = '';
+      document.getElementById('stockQty').value = '';
+      updateDynamicLabels();
+      calcStockTotal();
+      document.getElementById('stockModal').classList.add('show');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    // Dynamic Labels for Stock Form
+    function handleItemSelect() {
+      const val = document.getElementById('itemPreset').value;
+      if (!val) return;
+      const [name, unit] = val.split('|');
+      document.getElementById('stockName').value = name;
+      document.getElementById('stockUnit').value = unit;
+      updateDynamicLabels();
+    }
+
+    function updateDynamicLabels() {
+      const name = document.getElementById('stockName').value.trim() || 'सामान';
+      const unit = document.getElementById('stockUnit').value;
+      document.getElementById('rateLabel').textContent = `${name} का रेट (₹ प्रति ${unit}) *`;
+      document.getElementById('qtyLabel').textContent = `कुल ${name} स्टॉक (${unit} में) *`;
+    }
+
+    function calcStockTotal() {
+      const rate = parseFloat(document.getElementById('stockRate').value) || 0;
+      const qty = parseFloat(document.getElementById('stockQty').value) || 0;
+      document.getElementById('liveStockCalc').textContent = `कुल स्टॉक कीमत: ₹${(rate * qty).toLocaleString('en-IN')}`;
+    }
+
+    // Save Customer
+    function saveCustomer() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const amount = parseFloat(document.getElementById('custAmount').value) || 0;
+      const note = document.getElementById('custNote').value.trim() || 'शुरुआती उधार';
+
+      if (!name) return alert('कृपया ग्राहक का नाम लिखें');
+
+      customers.unshift({
+        id: Date.now(),
+        name,
+        phone,
+        balance: amount,
+        history: amount > 0 ? [{ type: 'udhar', amount, note, date: new Date().toLocaleDateString('hi-IN') }] : []
+      });
+      closeModal('customerModal');
+      saveData();
+    }
+
+    // Open Transaction Modal
+    function openTxModal(id, type) {
+      const c = customers.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('txCustId').value = id;
+      document.getElementById('txType').value = type;
+      document.getElementById('txModalTitle').textContent = type === 'udhar' ? `${c.name} - नया उधार लिखें` : `${c.name} - पैसे जमा करें`;
+      document.getElementById('txAmount').value = '';
+      document.getElementById('txNote').value = '';
+      document.getElementById('txModal').classList.add('show');
+    }
+
+    function saveTransaction() {
+      const id = Number(document.getElementById('txCustId').value);
+      const type = document.getElementById('txType').value;
+      const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+      const note = document.getElementById('txNote').value.trim() || (type === 'udhar' ? 'उधार सामान' : 'नकद जमा');
+
+      if (amount <= 0) return alert('कृपया सही राशि लिखें');
+
+      const c = customers.find(x => x.id === id);
+      if (!c) return;
+
+      if (type === 'udhar') c.balance += amount;
+      else c.balance = Math.max(0, c.balance - amount);
+
+      c.history.unshift({ type, amount, note, date: new Date().toLocaleDateString('hi-IN') });
+      closeModal('txModal');
+      saveData();
+    }
+
+    function sendWhatsApp(id) {
+      const c = customers.find(x => x.id === id);
+      if (!c) return;
+      const msg = `नमस्ते ${c.name} जी, *${shopName}* पर आपका कुल उधार बकाया *₹${c.balance}* है। कृपया सुविधा अनुसार भुगतान करें। धन्यवाद!`;
+      const phone = c.phone.replace(/\D/g, '');
+      const url = phone ? `https://wa.me/91${phone.slice(-10)}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    function deleteCustomer(id) {
+      if (confirm('क्या आप इस ग्राहक का खाता हटाना चाहते हैं?')) {
+        customers = customers.filter(x => x.id !== id);
+        saveData();
+      }
+    }
+
+    // Save Stock
+    function saveStock() {
+      const name = document.getElementById('stockName').value.trim();
+      const unit = document.getElementById('stockUnit').value;
+      const rate = parseFloat(document.getElementById('stockRate').value) || 0;
+      const qty = parseFloat(document.getElementById('stockQty').value) || 0;
+
+      if (!name || qty <= 0) return alert('कृपया सामान का नाम और मात्रा सही भरें');
+
+      const existing = stocks.find(s => s.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.qty += qty;
+        if (rate > 0) existing.rate = rate;
+        existing.unit = unit;
+      } else {
+        stocks.unshift({ id: Date.now(), name, unit, rate, qty });
+      }
+      closeModal('stockModal');
+      saveData();
+    }
+
+    function adjustStock(id, delta) {
+      const item = stocks.find(s => s.id === id);
+      if (!item) return;
+      item.qty = Math.max(0, item.qty + delta);
+      saveData();
+    }
+
+    function deleteStock(id) {
+      if (confirm('क्या आप यह सामान स्टॉक लिस्ट से हटाना चाहते हैं?')) {
+        stocks = stocks.filter(s => s.id !== id);
+        saveData();
+      }
+    }
+
+    // Render Functions
+    function renderCustomers() {
+      const q = document.getElementById('searchCustomer').value.toLowerCase();
+      const filtered = customers.filter(c => c.name.toLowerCase().includes(q) || c.phone.includes(q));
+      const el = document.getElementById('customerList');
+
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state">कोई ग्राहक नहीं मिला। ऊपर "+ नया ग्राहक" दबाकर जोड़ें।</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map(c => `
+        <div class="list-item">
+          <div class="item-row">
+            <div>
+              <div class="item-title">${c.name}</div>
+              <div class="item-sub">${c.phone || 'मोबाइल नंबर नहीं'}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:18px; font-weight:800; color:${c.balance > 0 ? '#dc2626' : '#15803d'};">₹${c.balance}</div>
+              <span class="badge ${c.balance > 0 ? 'badge-red' : 'badge-green'}">${c.balance > 0 ? 'बकाया' : 'क्लियर'}</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;">
+            <button class="btn btn-danger btn-sm" onclick="openTxModal(${c.id}, 'udhar')">+ उधार दें</button>
+            <button class="btn btn-primary btn-sm" onclick="openTxModal(${c.id}, 'jama')">✓ जमा करें</button>
+            <button class="btn btn-outline btn-sm" onclick="sendWhatsApp(${c.id})">💬 WhatsApp</button>
+            <button class="btn btn-sm" style="background:#f3f4f6; color:#6b7280;" onclick="deleteCustomer(${c.id})">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStock() {
+      const q = document.getElementById('searchStock').value.toLowerCase();
+      const filtered = stocks.filter(s => s.name.toLowerCase().includes(q));
+      const el = document.getElementById('stockList');
+
+      if (!filtered.length) {
+        el.innerHTML = `<div class="empty-state">स्टॉक खाली है। ऊपर "+ सामान जोड़ें" दबाकर सामान डालें।</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map(s => `
+        <div class="list-item">
+          <div class="item-row">
+            <div>
+              <div class="item-title">${s.name}</div>
+              <div class="item-sub">रेट: ₹${s.rate} / ${s.unit} • कुल कीमत: ₹${(s.rate * s.qty).toLocaleString('en-IN')}</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="badge ${s.qty < 5 ? 'badge-red' : 'badge-green'}">${s.qty} ${s.unit}</span>
+            </div>
+          </div>
+          <div class="stock-controls">
+            <span style="font-size:12px; color:#6b7280;">स्टॉक घटाएं / बढ़ाएं:</span>
+            <div class="qty-btns">
+              <button class="qty-btn" onclick="adjustStock(${s.id}, -1)">−</button>
+              <strong style="min-width:28px; text-align:center;">${s.qty}</strong>
+              <button class="qty-btn" onclick="adjustStock(${s.id}, 1)">+</button>
+              <button class="btn btn-sm" style="background:#f3f4f6; color:#6b7280;" onclick="deleteStock(${s.id})">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      const totalUdhar = customers.reduce((sum, c) => sum + c.balance, 0);
+      const totalStockVal = stocks.reduce((sum, s) => sum + (s.rate * s.qty), 0);
+      const lowStocks = stocks.filter(s => s.qty < 5);
+
+      document.getElementById('statTotalUdhar').textContent = `₹${totalUdhar.toLocaleString('en-IN')}`;
+      document.getElementById('statStockValue').textContent = `₹${totalStockVal.toLocaleString('en-IN')}`;
+      document.getElementById('statCustomers').textContent = customers.length;
+      document.getElementById('statLowStock').textContent = lowStocks.length;
+
+      const lowEl = document.getElementById('homeLowStockList');
+      if (!lowStocks.length) {
+        lowEl.innerHTML = `<div class="list-item" style="text-align:center; color:#6b7280; font-size:13px;">सभी सामान पर्याप्त स्टॉक में हैं 👍</div>`;
+      } else {
+        lowEl.innerHTML = lowStocks.map(s => `
+          <div class="list-item item-row">
+            <div>
+              <div class="item-title">${s.name}</div>
+              <div class="item-sub">रेट: ₹${s.rate}/${s.unit}</div>
+            </div>
+            <span class="badge badge-red">केवल ${s.qty} ${s.unit} बचा</span>
+          </div>
+        `).join('');
+      }
+
+      renderCustomers();
+      renderStock();
+    }
+
+    // Android Back Button Support
+    window.addEventListener('popstate', () => {
+      document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('show'));
+    });
+
+    renderAll();
+  </script>
 </body>
 </html>
