@@ -6,513 +6,117 @@
   <meta name="theme-color" content="#059669" />
   <title>किरयाणा मित्र - लाइव उधार खाता व ग्राहक पासबुक</title>
   <style>
-    :root {
-      --primary: #059669;
-      --primary-dark: #047857;
-      --primary-light: #d1fae5;
-      --danger: #e11d48;
-      --danger-light: #ffe4e6;
-      --bg: #eef2f6;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #cbd5e1;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      max-width: 100vw;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background-color: var(--bg);
-      color: var(--text);
-      padding-bottom: 96px;
-      line-height: 1.45;
-    }
-
-    body.modal-open {
-      overflow: hidden;
-    }
-
-    /* Header */
-    .app-header {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
-      color: #ffffff;
-      padding: 14px 14px;
-      border-radius: 0 0 18px 18px;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      width: 100%;
-    }
-
-    .header-inner {
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-box { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
-    .brand-logo {
-      width: 46px; height: 46px; border-radius: 50%; background: #ffffff; color: var(--primary);
-      display: flex; align-items: center; justify-content: center; font-size: 22px;
-      border: 2.5px solid #a7f3d0; overflow: hidden; flex-shrink: 0;
-    }
-    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-text { min-width: 0; }
-    .brand-text h1 { font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-text p { font-size: 12px; color: #d1fae5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .header-btn {
-      background: rgba(255, 255, 255, 0.22); border: 1.5px solid rgba(255, 255, 255, 0.45);
-      color: #ffffff; padding: 10px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 800; cursor: pointer; flex-shrink: 0;
-      min-height: 42px;
-    }
-
-    .container {
-      width: 100%;
-      margin: 0 auto;
-      padding: 12px;
-    }
-
-    /* Login Card */
-    .login-card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 16px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
-      border: 1px solid var(--border);
-    }
-
-    .role-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-      background: #f1f5f9;
-      padding: 5px;
-      border-radius: 12px;
-    }
-
-    .role-tab {
-      border: none;
-      padding: 12px 10px;
-      border-radius: 9px;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      background: transparent;
-      color: var(--muted);
-      min-height: 46px;
-    }
-
-    .role-tab.active {
-      background: #ffffff;
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-
-    /* Sample Showcase */
-    .compact-showcase {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-    }
-
-    .cat-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-
-    .cat-pill {
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      padding: 9px 4px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      min-height: 38px;
-    }
-
-    .cat-pill.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .sample-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .sample-card {
-      border: 1px solid #e2e8f0;
-      border-radius: 13px;
-      overflow: hidden;
-      background: #f8fafc;
-      cursor: pointer;
-    }
-
-    .sample-img {
-      width: 100%;
-      height: 92px;
-      object-fit: cover;
-      display: block;
-      background: #e2e8f0;
-    }
-
-    .sample-info {
-      padding: 8px 10px;
-      background: #ffffff;
-    }
-
-    .sample-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sample-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 3px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .sample-rate {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    /* Quick Tiles */
-    .ledger-preview-panel {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-    }
-
-    .ledger-preview-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .quick-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .quick-tile {
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      border-radius: 13px;
-      padding: 13px 11px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-height: 64px;
-    }
-
-    .quick-tile strong {
-      font-size: 13.5px;
-      color: var(--text);
-    }
-
-    .quick-tile span {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* Summary Cards */
-    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .sum-card {
-      background: var(--card); border-radius: 14px; padding: 14px; border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); position: relative; overflow: hidden;
-    }
-    .sum-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
-    .sum-red::before { background: var(--danger); }
-    .sum-green::before { background: var(--primary); }
-    .sum-blue::before { background: #0284c7; }
-    .sum-amber::before { background: #d97706; }
-    .sum-label { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .sum-val { font-size: 20px; font-weight: 800; }
-    .txt-red { color: var(--danger); }
-    .txt-green { color: var(--primary); }
-    .txt-blue { color: #0284c7; }
-    .txt-amber { color: #b45309; }
-
-    /* Large Quick Bar Buttons */
-    .quick-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .q-btn {
-      border: none; border-radius: 14px; padding: 15px 12px; font-size: 15px; font-weight: 800;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; color: #fff;
-      min-height: 52px; box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-    }
-    .btn-red { background: linear-gradient(135deg, #e11d48, #be123c); }
-    .btn-green { background: linear-gradient(135deg, #059669, #047857); }
-
-    /* Inputs & Cards */
-    .search-input {
-      width: 100%; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--border);
-      background: #ffffff; font-size: 15px; margin-bottom: 12px; outline: none;
-    }
-    .search-input:focus { border-color: var(--primary); }
-
-    .card {
-      background: var(--card); border-radius: 15px; padding: 14px; margin-bottom: 12px;
-      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-    .clickable-name { cursor: pointer; color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; }
-    .card-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .c-title { font-size: 16.5px; font-weight: 800; }
-    .c-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-
-    /* Shop & Customer Avatars */
-    .shop-banner {
-      background: #ffffff; border-radius: 15px; padding: 13px; margin-bottom: 12px;
-      border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .shop-banner-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
-    .shop-avatar {
-      width: 48px; height: 48px; border-radius: 50%; background: var(--primary-light); color: var(--primary-dark);
-      border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 800; overflow: hidden; flex-shrink: 0;
-    }
-    .shop-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .shop-meta { min-width: 0; }
-    .shop-meta-name { font-size: 15.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .shop-meta-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .shop-meta-addr { font-size: 12px; color: #334155; margin-top: 2px; }
-
-    .avatar-edit-wrap {
-      position: relative; width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; cursor: pointer;
-    }
-    .avatar-edit-circle {
-      width: 100%; height: 100%; border-radius: 50%; border: 2.5px solid var(--primary);
-      background: var(--primary-light); color: var(--primary-dark); display: flex;
-      align-items: center; justify-content: center; font-size: 28px; font-weight: 800; overflow: hidden;
-    }
-    .avatar-edit-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .svg-camera-badge {
-      position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%;
-      background: var(--primary-dark); color: #ffffff; border: 2px solid #ffffff;
-      display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    }
-
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; }
-    .b-red { background: var(--danger-light); color: var(--danger); }
-    .b-green { background: var(--primary-light); color: var(--primary-dark); }
-
-    /* Larger Action Buttons inside cards */
-    .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; padding-top: 11px; border-top: 1px solid #e2e8f0; }
-    .mini-btn {
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: none;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-    .m-red { background: var(--danger-light); color: var(--danger); }
-    .m-green { background: var(--primary-light); color: var(--primary-dark); }
-    .m-blue { background: #e0f2fe; color: #0369a1; }
-    .m-gray { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
-
-    /* Larger Footer Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      width: 100%;
-      height: 74px;
-      background: #ffffff;
-      border-top: 2px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 2px 8px;
-      z-index: 45;
-      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.1);
-    }
-    .nav-item {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      padding: 4px 2px;
-      min-width: 0;
-      border-radius: 10px;
-    }
-    .nav-item span:last-child {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-    .nav-item .ico { font-size: 21px; line-height: 1.1; }
-    .nav-item.active {
-      color: var(--primary-dark);
-      background: #ecfdf5;
-    }
-
-    /* Centered Modals */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(2px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      z-index: 9999;
-    }
-    .overlay.show { display: flex; }
-    .sheet {
-      background: #ffffff;
-      width: 100%;
-      border-radius: 20px;
-      padding: 16px;
-      max-height: 86vh;
-      overflow-y: auto;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.3);
-      animation: sheetPop 0.18s ease-out;
-    }
-    @keyframes sheetPop {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    .sheet-head {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
-      position: sticky; top: -16px; background: #ffffff; padding: 2px 0 10px; z-index: 2;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .sheet-head h3 { font-size: 17.5px; font-weight: 800; }
-    .close-x { width: 40px; height: 40px; border-radius: 50%; border: none; background: #f1f5f9; font-size: 18px; cursor: pointer; font-weight: 800; }
-
-    .f-group { margin-bottom: 12px; }
-    .f-group label { display: block; font-size: 13.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-    .f-group input, .f-group select, .f-group textarea {
-      width: 100%; padding: 12px 13px; border-radius: 11px; border: 1.5px solid var(--border);
-      font-size: 15.5px; background: #ffffff; font-family: inherit;
-    }
-
-    .logo-upload-box {
-      display: flex; align-items: center; gap: 12px; background: #f8fafc;
-      padding: 12px; border-radius: 14px; border: 1px solid #e2e8f0;
-    }
-
-    .crop-stage-wrap { display: flex; justify-content: center; margin: 10px 0 12px; }
-    #cropCanvas {
-      width: 220px; height: 220px; border-radius: 50%; border: 3px solid var(--primary);
-      background: #0f172a; touch-action: none; cursor: grab;
-    }
-    .zoom-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 14px; font-weight: 700; }
-    .zoom-row input[type="range"] { flex: 1; accent-color: var(--primary); height: 28px; }
-
-    .item-builder { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 13px; padding: 12px; margin-bottom: 12px; }
-    .builder-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-
-    /* Bill Cart Item Row with clear Delete button */
-    .added-chip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1.5px solid #cbd5e1;
-      margin-top: 8px;
-      font-size: 13.5px;
-    }
-    .cart-del-btn {
-      background: var(--danger-light);
-      color: var(--danger);
-      border: 1px solid #fecdd3;
-      border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      min-height: 38px;
-      flex-shrink: 0;
-    }
-
-    .save-btn {
-      width: 100%; padding: 15px; border-radius: 13px; border: none; background: var(--primary);
-      color: #ffffff; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 6px;
-      min-height: 52px;
-    }
-
-    .passbook-item {
-      background: #ffffff; border-radius: 14px; padding: 13px; margin-bottom: 10px;
-      border: 1px solid #e2e8f0;
-    }
-    .pb-items-list {
-      margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1;
-      font-size: 13px; color: #334155;
-    }
-    .pb-line { display: flex; justify-content: space-between; padding: 3px 0; }
-
-    .cust-profile-box {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;
-      padding: 12px; margin-bottom: 12px; font-size: 13.5px;
-    }
-    .cust-profile-box p { margin-bottom: 4px; color: #1e293b; }
-
-    .hidden { display: none !important; }
-    .empty { text-align: center; padding: 26px 14px; color: var(--muted); font-size: 14.5px; }
-    .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; margin-right: 5px; }
+    :root { --primary:#059669; --primary-dark:#047857; --primary-light:#d1fae5; --danger:#e11d48; --danger-light:#ffe4e6; --bg:#eef2f6; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#cbd5e1; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,-apple-system,"Noto Sans Devanagari",sans-serif; -webkit-tap-highlight-color:transparent; }
+    html, body { width:100%; max-width:100vw; min-height:100vh; overflow-x:hidden; background-color:var(--bg); color:var(--text); padding-bottom:96px; line-height:1.45; }
+    body.modal-open { overflow:hidden; }
+    .app-header { background:linear-gradient(135deg,#059669 0%,#047857 100%); color:#fff; padding:14px; border-radius:0 0 18px 18px; box-shadow:0 4px 12px rgba(5,150,105,.22); position:sticky; top:0; z-index:30; width:100%; }
+    .header-inner { width:100%; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .brand-box { display:flex; align-items:center; gap:11px; min-width:0; flex:1; }
+    .brand-logo { width:46px; height:46px; border-radius:50%; background:#fff; color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:22px; border:2.5px solid #a7f3d0; overflow:hidden; flex-shrink:0; }
+    .brand-logo img { width:100%; height:100%; object-fit:cover; }
+    .brand-text { min-width:0; }
+    .brand-text h1 { font-size:18px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .brand-text p { font-size:12px; color:#d1fae5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .header-btn { background:rgba(255,255,255,.22); border:1.5px solid rgba(255,255,255,.45); color:#fff; padding:10px 14px; border-radius:12px; font-size:13.5px; font-weight:800; cursor:pointer; flex-shrink:0; min-height:42px; }
+    .container { width:100%; margin:0 auto; padding:12px; }
+    .login-card { background:#fff; border-radius:16px; padding:16px 14px; margin-bottom:12px; box-shadow:0 3px 12px rgba(15,23,42,.06); border:1px solid var(--border); }
+    .role-tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; background:#f1f5f9; padding:5px; border-radius:12px; }
+    .role-tab { border:none; padding:12px 10px; border-radius:9px; font-size:14.5px; font-weight:800; cursor:pointer; background:transparent; color:var(--muted); min-height:46px; }
+    .role-tab.active { background:#fff; color:var(--primary); box-shadow:0 2px 6px rgba(0,0,0,.08); }
+    .compact-showcase { background:#fff; border-radius:16px; padding:12px; margin-bottom:12px; border:1px solid var(--border); box-shadow:0 2px 10px rgba(15,23,42,.05); }
+    .cat-pills { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-bottom:10px; }
+    .cat-pill { border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; padding:9px 4px; border-radius:999px; font-size:12.5px; font-weight:800; cursor:pointer; text-align:center; min-height:38px; }
+    .cat-pill.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .pill-scroll { display:flex; gap:7px; overflow-x:auto; margin-bottom:10px; padding-bottom:4px; }
+    .pill-scroll .cat-pill { flex-shrink:0; padding:9px 14px; white-space:nowrap; }
+    .seg { display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#f1f5f9; padding:5px; border-radius:12px; margin-bottom:12px; }
+    .seg button { border:none; padding:11px 6px; border-radius:9px; font-size:13.5px; font-weight:800; cursor:pointer; background:transparent; color:var(--muted); min-height:42px; }
+    .seg button.on { background:#fff; color:var(--primary); box-shadow:0 2px 6px rgba(0,0,0,.08); }
+    .sample-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .sample-card { border:1px solid #e2e8f0; border-radius:13px; overflow:hidden; background:#f8fafc; cursor:pointer; }
+    .sample-img { width:100%; height:92px; object-fit:cover; display:block; background:#e2e8f0; }
+    .sample-info { padding:8px 10px; background:#fff; }
+    .sample-title { font-size:13.5px; font-weight:800; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .sample-meta { display:flex; justify-content:space-between; align-items:center; margin-top:3px; font-size:12px; color:var(--muted); }
+    .sample-rate { font-size:13.5px; font-weight:800; color:var(--primary-dark); }
+    .ledger-preview-panel { background:#fff; border-radius:16px; padding:12px; border:1px solid var(--border); box-shadow:0 2px 10px rgba(15,23,42,.05); }
+    .ledger-preview-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:14px; font-weight:800; color:var(--primary-dark); }
+    .quick-mini-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .quick-tile { border:1.5px solid #cbd5e1; background:#f8fafc; border-radius:13px; padding:13px 11px; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:4px; min-height:64px; }
+    .quick-tile strong { font-size:13.5px; color:var(--text); }
+    .quick-tile span { font-size:11.5px; color:var(--muted); }
+    .summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .sum-card { background:var(--card); border-radius:14px; padding:14px; border:1px solid var(--border); box-shadow:0 2px 8px rgba(15,23,42,.05); position:relative; overflow:hidden; }
+    .sum-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:5px; }
+    .sum-red::before { background:var(--danger); } .sum-green::before { background:var(--primary); } .sum-blue::before { background:#0284c7; } .sum-amber::before { background:#d97706; }
+    .sum-label { font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    .sum-val { font-size:20px; font-weight:800; }
+    .txt-red { color:var(--danger); } .txt-green { color:var(--primary); } .txt-blue { color:#0284c7; } .txt-amber { color:#b45309; }
+    .quick-bar { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+    .q-btn { border:none; border-radius:14px; padding:15px 12px; font-size:15px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; color:#fff; min-height:52px; box-shadow:0 3px 10px rgba(0,0,0,.12); }
+    .btn-red { background:linear-gradient(135deg,#e11d48,#be123c); } .btn-green { background:linear-gradient(135deg,#059669,#047857); }
+    .btn-blue { background:linear-gradient(135deg,#0284c7,#0369a1); } .btn-slate { background:linear-gradient(135deg,#475569,#334155); }
+    .sec-title { font-size:16px; font-weight:800; margin:6px 0 8px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .search-input { width:100%; padding:13px 14px; border-radius:12px; border:1.5px solid var(--border); background:#fff; font-size:15px; margin-bottom:12px; outline:none; }
+    .search-input:focus { border-color:var(--primary); }
+    .card { background:var(--card); border-radius:15px; padding:14px; margin-bottom:12px; border:1px solid var(--border); box-shadow:0 2px 6px rgba(15,23,42,.04); }
+    .clickable-name { cursor:pointer; color:var(--primary-dark); text-decoration:underline; text-underline-offset:3px; }
+    .card-row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .c-title { font-size:16.5px; font-weight:800; }
+    .c-sub { font-size:13px; color:var(--muted); margin-top:2px; }
+    .shop-banner { background:#fff; border-radius:15px; padding:13px; margin-bottom:12px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .shop-banner-left { display:flex; align-items:center; gap:11px; min-width:0; flex:1; }
+    .shop-avatar { width:48px; height:48px; border-radius:50%; background:var(--primary-light); color:var(--primary-dark); border:2px solid var(--primary); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; overflow:hidden; flex-shrink:0; }
+    .shop-avatar img { width:100%; height:100%; object-fit:cover; }
+    .shop-meta { min-width:0; }
+    .shop-meta-name { font-size:15.5px; font-weight:800; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .shop-meta-sub { font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .shop-meta-addr { font-size:12px; color:#334155; margin-top:2px; }
+    .avatar-edit-wrap { position:relative; width:76px; height:76px; border-radius:50%; flex-shrink:0; cursor:pointer; }
+    .avatar-edit-circle { width:100%; height:100%; border-radius:50%; border:2.5px solid var(--primary); background:var(--primary-light); color:var(--primary-dark); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:800; overflow:hidden; }
+    .avatar-edit-circle img { width:100%; height:100%; object-fit:cover; }
+    .svg-camera-badge { position:absolute; right:-2px; bottom:-2px; width:28px; height:28px; border-radius:50%; background:var(--primary-dark); color:#fff; border:2px solid #fff; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+    .badge { display:inline-block; padding:4px 10px; border-radius:8px; font-size:12px; font-weight:800; }
+    .b-red { background:var(--danger-light); color:var(--danger); } .b-green { background:var(--primary-light); color:var(--primary-dark); }
+    .btn-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; padding-top:11px; border-top:1px solid #e2e8f0; }
+    .mini-btn { padding:11px 12px; border-radius:11px; border:none; font-size:13.5px; font-weight:800; cursor:pointer; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:4px; }
+    .m-red { background:var(--danger-light); color:var(--danger); } .m-green { background:var(--primary-light); color:var(--primary-dark); } .m-blue { background:#e0f2fe; color:#0369a1; } .m-gray { background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; }
+    .bottom-nav { position:fixed; bottom:0; left:0; right:0; width:100%; height:74px; background:#fff; border-top:2px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 2px 8px; z-index:45; box-shadow:0 -4px 14px rgba(0,0,0,.1); }
+    .nav-item { background:none; border:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:var(--muted); font-size:12px; font-weight:800; cursor:pointer; padding:4px 2px; min-width:0; border-radius:10px; }
+    .nav-item span:last-child { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+    .nav-item .ico { font-size:21px; line-height:1.1; }
+    .nav-item.active { color:var(--primary-dark); background:#ecfdf5; }
+    .overlay { position:fixed; inset:0; background:rgba(15,23,42,.68); backdrop-filter:blur(2px); display:none; align-items:center; justify-content:center; padding:12px; z-index:9999; }
+    .overlay.show { display:flex; }
+    .sheet { background:#fff; width:100%; border-radius:20px; padding:16px; max-height:86vh; overflow-y:auto; box-shadow:0 22px 48px rgba(0,0,0,.3); animation:sheetPop .18s ease-out; }
+    @keyframes sheetPop { from { opacity:0; transform:scale(.96); } to { opacity:1; transform:scale(1); } }
+    .sheet-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; position:sticky; top:-16px; background:#fff; padding:2px 0 10px; z-index:2; border-bottom:1px solid #e2e8f0; }
+    .sheet-head h3 { font-size:17.5px; font-weight:800; }
+    .close-x { width:40px; height:40px; border-radius:50%; border:none; background:#f1f5f9; font-size:18px; cursor:pointer; font-weight:800; }
+    .f-group { margin-bottom:12px; }
+    .f-group label { display:block; font-size:13.5px; font-weight:700; color:#334155; margin-bottom:5px; }
+    .f-group input, .f-group select, .f-group textarea { width:100%; padding:12px 13px; border-radius:11px; border:1.5px solid var(--border); font-size:15.5px; background:#fff; font-family:inherit; }
+    .logo-upload-box { display:flex; align-items:center; gap:12px; background:#f8fafc; padding:12px; border-radius:14px; border:1px solid #e2e8f0; }
+    .crop-stage-wrap { display:flex; justify-content:center; margin:10px 0 12px; }
+    #cropCanvas { width:220px; height:220px; border-radius:50%; border:3px solid var(--primary); background:#0f172a; touch-action:none; cursor:grab; }
+    .zoom-row { display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:14px; font-weight:700; }
+    .zoom-row input[type="range"] { flex:1; accent-color:var(--primary); height:28px; }
+    .item-builder { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:13px; padding:12px; margin-bottom:12px; }
+    .builder-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+    .added-chip { display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; padding:10px 12px; border-radius:11px; border:1.5px solid #cbd5e1; margin-top:8px; font-size:13.5px; }
+    .cart-del-btn { background:var(--danger-light); color:var(--danger); border:1px solid #fecdd3; border-radius:9px; padding:8px 12px; font-size:13px; font-weight:800; cursor:pointer; min-height:38px; flex-shrink:0; }
+    .save-btn { width:100%; padding:15px; border-radius:13px; border:none; background:var(--primary); color:#fff; font-size:16px; font-weight:800; cursor:pointer; margin-top:6px; min-height:52px; }
+    .passbook-item { background:#fff; border-radius:14px; padding:13px; margin-bottom:10px; border:1px solid #e2e8f0; }
+    .pb-items-list { margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1; font-size:13px; color:#334155; }
+    .pb-line { display:flex; justify-content:space-between; padding:3px 0; }
+    .cust-profile-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px; margin-bottom:12px; font-size:13.5px; }
+    .cust-profile-box p { margin-bottom:4px; color:#1e293b; }
+    .rank-row { display:flex; justify-content:space-between; gap:8px; padding:9px 0; border-bottom:1px dashed #cbd5e1; font-size:14px; }
+    .rank-row:last-child { border-bottom:none; }
+    .hidden { display:none !important; }
+    .empty { text-align:center; padding:26px 14px; color:var(--muted); font-size:14.5px; }
+    .sync-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#4ade80; margin-right:5px; }
   </style>
 </head>
 <body>
@@ -524,7 +128,6 @@
     </symbol>
   </svg>
 
-  <!-- Header -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-box">
@@ -538,38 +141,25 @@
     </div>
   </header>
 
-  <!-- SCREEN 1: LOGIN + SAMPLE SHOWCASE + QUICK LEDGER ACTIONS -->
+  <!-- SCREEN 1: LOGIN -->
   <main class="container" id="screen-login">
     <div class="login-card">
       <div class="role-tabs">
         <button class="role-tab active" id="tabRoleCust" onclick="switchLoginRole('customer')">👤 ग्राहक पासबुक</button>
         <button class="role-tab" id="tabRoleShop" onclick="switchLoginRole('shop')">🏪 दुकानदार लॉगिन</button>
       </div>
-
       <div id="formCustLogin">
-        <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
-          अपना रजिस्टर्ड मोबाइल नंबर डालें और अपना पूरा उधार खाता, सामान की लिस्ट, रेट और जमा भुगतान दिनांक देखें:
-        </p>
-        <div class="f-group">
-          <label>आपका मोबाइल नंबर (10 अंक) *</label>
-          <input type="tel" id="loginCustPhone" placeholder="जैसे: 9876543210" maxlength="10" />
-        </div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">अपना रजिस्टर्ड मोबाइल नंबर डालें और अपना पूरा उधार खाता, सामान की लिस्ट, रेट और जमा भुगतान दिनांक देखें:</p>
+        <div class="f-group"><label>आपका मोबाइल नंबर (10 अंक) *</label><input type="tel" id="loginCustPhone" placeholder="जैसे: 9876543210" maxlength="10" /></div>
         <button class="save-btn" onclick="loginAsCustomer()">मेरा खाता देखें (पासबुक)</button>
       </div>
-
       <div id="formShopLogin" class="hidden">
-        <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
-          दुकानदार डैशबोर्ड खोलने के लिए अपना पिन डालें (डिफ़ॉल्ट पिन: <strong>1234</strong>):
-        </p>
-        <div class="f-group">
-          <label>दुकानदार सुरक्षा पिन (PIN) *</label>
-          <input type="password" id="loginShopPin" placeholder="****" maxlength="6" />
-        </div>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">दुकानदार डैशबोर्ड खोलने के लिए अपना पिन डालें (डिफ़ॉल्ट पिन: <strong>1234</strong>):</p>
+        <div class="f-group"><label>दुकानदार सुरक्षा पिन (PIN) *</label><input type="password" id="loginShopPin" placeholder="****" maxlength="6" /></div>
         <button class="save-btn" onclick="loginAsShopkeeper()">दुकानदार खाता खोलें</button>
       </div>
     </div>
 
-    <!-- उदाहरण सामान कार्ड्स -->
     <div class="compact-showcase">
       <div class="cat-pills" id="sampleCatPills">
         <button class="cat-pill active" onclick="setSampleCat('all', this)">सभी</button>
@@ -580,34 +170,20 @@
       <div class="sample-grid" id="sampleShowcaseGrid"></div>
     </div>
 
-    <!-- खाता व प्रोफाइल त्वरित विकल्प -->
     <div class="ledger-preview-panel">
-      <div class="ledger-preview-head">
-        <span>खाता व प्रोफाइल सुविधाएं</span>
-        <span style="font-size:11.5px; color:var(--muted);">लॉगिन / पिन से खुलें</span>
-      </div>
+      <div class="ledger-preview-head"><span>खाता व प्रोफाइल सुविधाएं</span><span style="font-size:11.5px; color:var(--muted);">लॉगिन / पिन से खुलें</span></div>
       <div class="quick-mini-grid">
-        <button class="quick-tile" onclick="promptShopSection('profiles')">
-          <strong>👥 ग्राहक प्रोफाइल</strong>
-          <span>प्रोफाइल एडिट, फोटो व बकाया</span>
-        </button>
-        <button class="quick-tile" onclick="promptShopSection('given')">
-          <strong>🛒 खरीदे / दिए सामान</strong>
-          <span>उधार सामान व बिल सूची</span>
-        </button>
-        <button class="quick-tile" onclick="promptShopSection('payments')">
-          <strong>💳 नगद व ऑनलाइन जमा</strong>
-          <span>भुगतान दिनांक व रसीद</span>
-        </button>
-        <button class="quick-tile" onclick="promptShopSection('rates')">
-          <strong>🏷️ रेट लिस्ट व प्रोफाइल</strong>
-          <span>सामान रेट व दुकान सेटिंग</span>
-        </button>
+        <button class="quick-tile" onclick="promptShopSection('profiles')"><strong>👥 ग्राहक प्रोफाइल</strong><span>प्रोफाइल एडिट, फोटो व बकाया</span></button>
+        <button class="quick-tile" onclick="promptShopSection('given')"><strong>🛒 खरीदे / दिए सामान</strong><span>उधार सामान व बिल सूची</span></button>
+        <button class="quick-tile" onclick="promptShopSection('payments')"><strong>💳 नगद व ऑनलाइन जमा</strong><span>भुगतान दिनांक व रसीद</span></button>
+        <button class="quick-tile" onclick="promptShopSection('rates')"><strong>🏷️ रेट लिस्ट व प्रोफाइल</strong><span>सामान रेट व दुकान सेटिंग</span></button>
+        <button class="quick-tile" onclick="promptShopSection('reports')"><strong>📊 रिपोर्ट</strong><span>बिक्री, बकायेदार, एक्सपोर्ट</span></button>
+        <button class="quick-tile" onclick="promptShopSection('settings')"><strong>⚙️ सेटिंग व बैकअप</strong><span>दुकान जानकारी, पिन, बैकअप</span></button>
       </div>
     </div>
   </main>
 
-  <!-- SCREEN 2: CUSTOMER VIEW-ONLY PASSBOOK -->
+  <!-- SCREEN 2: CUSTOMER PASSBOOK -->
   <main class="container hidden" id="screen-customer">
     <div class="shop-banner" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5); border-color:#a7f3d0;">
       <div class="shop-banner-left">
@@ -620,7 +196,6 @@
       </div>
       <span class="badge b-green">🔒 Read-Only</span>
     </div>
-
     <div class="card">
       <div class="card-row" style="justify-content:flex-start; gap:12px;">
         <div class="shop-avatar" id="pbCustPhotoBox" style="width:54px; height:54px;">👤</div>
@@ -633,27 +208,16 @@
         </div>
       </div>
     </div>
-
-    <div class="summary-grid" style="grid-template-columns: repeat(3, 1fr); gap:8px;">
-      <div class="sum-card sum-blue" style="padding:11px;">
-        <div class="sum-label">दिया गया समान</div>
-        <div class="sum-val txt-blue" style="font-size:17px;" id="pbTotalBought">₹0</div>
-      </div>
-      <div class="sum-card sum-green" style="padding:11px;">
-        <div class="sum-label">कुल जमा</div>
-        <div class="sum-val txt-green" style="font-size:17px;" id="pbTotalPaid">₹0</div>
-      </div>
-      <div class="sum-card sum-red" style="padding:11px;">
-        <div class="sum-label">शेष बकाया</div>
-        <div class="sum-val txt-red" style="font-size:17px;" id="pbTotalDue">₹0</div>
-      </div>
+    <div class="summary-grid" style="grid-template-columns:repeat(3,1fr); gap:8px;">
+      <div class="sum-card sum-blue" style="padding:11px;"><div class="sum-label">दिया गया समान</div><div class="sum-val txt-blue" style="font-size:17px;" id="pbTotalBought">₹0</div></div>
+      <div class="sum-card sum-green" style="padding:11px;"><div class="sum-label">कुल जमा</div><div class="sum-val txt-green" style="font-size:17px;" id="pbTotalPaid">₹0</div></div>
+      <div class="sum-card sum-red" style="padding:11px;"><div class="sum-label">शेष बकाया</div><div class="sum-val txt-red" style="font-size:17px;" id="pbTotalDue">₹0</div></div>
     </div>
-
     <h3 style="font-size:16px; font-weight:800; margin:12px 0 8px;">🧾 दिया गया सामान और नगद/ऑनलाइन भुगतान विवरण</h3>
     <div id="pbTransactionsList"></div>
   </main>
 
-  <!-- SCREEN 3: SHOPKEEPER ADMIN PANEL -->
+  <!-- SCREEN 3: SHOPKEEPER PANEL -->
   <main class="container hidden" id="screen-shop">
     <section id="shop-tab-home">
       <div class="shop-banner">
@@ -669,26 +233,35 @@
       </div>
 
       <div class="summary-grid">
-        <div class="sum-card sum-red">
-          <div class="sum-label">कुल उधार बकाया</div>
-          <div class="sum-val txt-red" id="adminTotalDue">₹0</div>
-        </div>
-        <div class="sum-card sum-green">
-          <div class="sum-label">कुल जमा राशि</div>
-          <div class="sum-val txt-green" id="adminTotalPaid">₹0</div>
-        </div>
+        <div class="sum-card sum-red"><div class="sum-label">कुल उधार बकाया</div><div class="sum-val txt-red" id="adminTotalDue">₹0</div></div>
+        <div class="sum-card sum-green"><div class="sum-label">कुल जमा राशि</div><div class="sum-val txt-green" id="adminTotalPaid">₹0</div></div>
+      </div>
+
+      <div class="summary-grid" style="grid-template-columns:repeat(3,1fr); gap:8px;">
+        <div class="sum-card sum-blue" style="padding:11px;"><div class="sum-label">आज की बिक्री</div><div class="sum-val txt-blue" style="font-size:16px;" id="homeTodaySales">₹0</div></div>
+        <div class="sum-card sum-green" style="padding:11px;"><div class="sum-label">आज वसूली (नगद)</div><div class="sum-val txt-green" style="font-size:16px;" id="homeTodayCash">₹0</div></div>
+        <div class="sum-card sum-amber" style="padding:11px;"><div class="sum-label">आज वसूली (ऑनलाइन)</div><div class="sum-val txt-amber" style="font-size:16px;" id="homeTodayOnline">₹0</div></div>
       </div>
 
       <div class="quick-bar">
         <button class="q-btn btn-red" onclick="openUdharModal()">➕ उधार सामान</button>
         <button class="q-btn btn-green" onclick="openJamaModal()">✅ जमा राशि</button>
       </div>
+      <div class="quick-bar">
+        <button class="q-btn btn-blue" onclick="openNewCustomerModal()">👤 नया ग्राहक</button>
+        <button class="q-btn btn-slate" onclick="switchShopTab('rates')">📦 सामान</button>
+      </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+      <div class="sec-title"><span>🔔 आज के रिमाइंडर</span></div>
+      <div id="homeReminders"></div>
+
+      <div class="sec-title"><span>🕘 हाल की एंट्री</span><button class="mini-btn m-gray" onclick="switchShopTab('payments')">सब देखें</button></div>
+      <div id="homeRecent"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 10px; gap:8px;">
         <h2 style="font-size:17px; font-weight:800;">ग्राहक सूची (<span id="adminCustCount">0</span>)</h2>
         <button class="mini-btn m-green" onclick="openNewCustomerModal()">+ नया ग्राहक</button>
       </div>
-
       <input type="text" class="search-input" id="adminSearchCust" placeholder="ग्राहक का नाम, पिता का नाम या मोबाइल खोजें..." oninput="renderAdminCustomers()" />
       <div id="adminCustomersList"></div>
     </section>
@@ -698,95 +271,107 @@
         <h2 style="font-size:17px; font-weight:800;">👥 ग्राहक प्रोफाइल</h2>
         <button class="mini-btn m-green" onclick="openNewCustomerModal()">+ नया ग्राहक</button>
       </div>
+      <div class="pill-scroll" id="custFilterPills"></div>
       <input type="text" class="search-input" id="searchCustProfiles" placeholder="नाम, पिता का नाम, पता या नंबर खोजें..." oninput="renderCustomerProfilesTab()" />
       <div id="customerProfilesList"></div>
     </section>
 
     <section id="shop-tab-given" class="hidden">
+      <div class="seg"><button onclick="switchShopTab('rates')">🏷️ रेट लिस्ट</button><button class="on" onclick="switchShopTab('given')">🛒 दिया गया सामान</button></div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
         <h2 style="font-size:17px; font-weight:800;">🛒 दिया गया सामान</h2>
         <button class="mini-btn m-red" onclick="openUdharModal()">+ सामान दें</button>
       </div>
-      <div class="sum-card sum-blue" style="margin-bottom:10px;">
-        <div class="sum-label">कुल दिया गया उधार सामान</div>
-        <div class="sum-val txt-blue" id="totalGivenGoodsVal">₹0</div>
-      </div>
+      <div class="sum-card sum-blue" style="margin-bottom:10px;"><div class="sum-label">कुल दिया गया उधार सामान</div><div class="sum-val txt-blue" id="totalGivenGoodsVal">₹0</div></div>
       <input type="text" class="search-input" id="searchGivenItems" placeholder="ग्राहक या सामान का नाम खोजें..." oninput="renderGivenItemsTab()" />
       <div id="givenItemsList"></div>
     </section>
 
     <section id="shop-tab-payments" class="hidden">
+      <div class="seg"><button onclick="switchShopTab('reports')">📊 रिपोर्ट</button><button class="on" onclick="switchShopTab('payments')">💳 नगद / ऑनलाइन</button></div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
         <h2 style="font-size:17px; font-weight:800;">💳 नगद / ऑनलाइन</h2>
         <button class="mini-btn m-green" onclick="openJamaModal()">+ भुगतान</button>
       </div>
       <div class="summary-grid" style="margin-bottom:10px;">
-        <div class="sum-card sum-green">
-          <div class="sum-label">नगद पैसे (Cash)</div>
-          <div class="sum-val txt-green" id="totalCashPaid">₹0</div>
-        </div>
-        <div class="sum-card sum-blue">
-          <div class="sum-label">ऑनलाइन भुगतान</div>
-          <div class="sum-val txt-blue" id="totalOnlinePaid">₹0</div>
-        </div>
+        <div class="sum-card sum-green"><div class="sum-label">नगद पैसे (Cash)</div><div class="sum-val txt-green" id="totalCashPaid">₹0</div></div>
+        <div class="sum-card sum-blue"><div class="sum-label">ऑनलाइन भुगतान</div><div class="sum-val txt-blue" id="totalOnlinePaid">₹0</div></div>
       </div>
       <input type="text" class="search-input" id="searchPayments" placeholder="ग्राहक, माध्यम या तारीख खोजें..." oninput="renderPaymentsTab()" />
       <div id="paymentsList"></div>
     </section>
 
     <section id="shop-tab-rates" class="hidden">
+      <div class="seg"><button class="on" onclick="switchShopTab('rates')">🏷️ रेट लिस्ट</button><button onclick="switchShopTab('given')">🛒 दिया गया सामान</button></div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
         <h2 style="font-size:17px; font-weight:800;">🏷️ रेट लिस्ट</h2>
         <button class="mini-btn m-green" onclick="openProductModal()">+ नया रेट</button>
       </div>
+      <div class="pill-scroll" id="prodCatPills"></div>
       <input type="text" class="search-input" id="adminSearchProd" placeholder="सामान का नाम खोजें..." oninput="renderAdminProducts()" />
       <div id="adminProductsList"></div>
     </section>
+
+    <section id="shop-tab-reports" class="hidden">
+      <div class="seg"><button class="on" onclick="switchShopTab('reports')">📊 रिपोर्ट</button><button onclick="switchShopTab('payments')">💳 नगद / ऑनलाइन</button></div>
+      <h2 style="font-size:17px; font-weight:800; margin-bottom:10px;">📊 रिपोर्ट</h2>
+      <div class="pill-scroll" id="reportPeriodPills"></div>
+      <div class="summary-grid">
+        <div class="sum-card sum-blue"><div class="sum-label">कुल बिक्री</div><div class="sum-val txt-blue" id="repSales">₹0</div></div>
+        <div class="sum-card sum-red"><div class="sum-label">उधार (शेष बकाया)</div><div class="sum-val txt-red" id="repDue">₹0</div></div>
+        <div class="sum-card sum-green"><div class="sum-label">नगद वसूली</div><div class="sum-val txt-green" id="repCash">₹0</div></div>
+        <div class="sum-card sum-amber"><div class="sum-label">ऑनलाइन वसूली</div><div class="sum-val txt-amber" id="repOnline">₹0</div></div>
+      </div>
+      <div class="card"><div class="c-title" style="font-size:15px; margin-bottom:6px;">🔴 टॉप बकायेदार</div><div id="repDefaulters"></div></div>
+      <div class="card"><div class="c-title" style="font-size:15px; margin-bottom:6px;">⭐ ज़्यादा बिकने वाला सामान</div><div id="repTopItems"></div></div>
+      <div class="btn-row" style="grid-template-columns:1fr 1fr;">
+        <button class="mini-btn m-green" onclick="exportCSV()">📥 Excel (CSV) एक्सपोर्ट</button>
+        <button class="mini-btn m-blue" onclick="shareReportWhatsApp()">💬 WhatsApp रिपोर्ट</button>
+      </div>
+    </section>
+
+    <section id="shop-tab-settings" class="hidden">
+      <h2 style="font-size:17px; font-weight:800; margin-bottom:10px;">⚙️ सेटिंग</h2>
+      <div class="card">
+        <div class="c-title" style="font-size:15px;">🏪 दुकान की जानकारी</div>
+        <div class="c-sub">दुकान का नाम, लोगो, मोबाइल, पता और सुरक्षा पिन (PIN लॉक)</div>
+        <button class="save-btn" style="margin-top:10px;" onclick="openShopProfileModal()">✏️ प्रोफाइल व पिन बदलें</button>
+      </div>
+      <div class="card">
+        <div class="c-title" style="font-size:15px;">💾 बैकअप और रिस्टोर</div>
+        <div class="c-sub">डेटा अपने आप क्लाउड (Firebase) में सेव होता है। अलग से फ़ाइल बैकअप भी रख सकते हैं।</div>
+        <div class="btn-row" style="grid-template-columns:1fr 1fr;">
+          <button class="mini-btn m-green" onclick="backupData()">⬇️ बैकअप डाउनलोड</button>
+          <button class="mini-btn m-gray" onclick="document.getElementById('restoreFileInput').click()">♻️ रिस्टोर</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="c-title" style="font-size:15px;">🎨 रंगों का मतलब</div>
+        <div class="c-sub">🔴 लाल = उधार / बकाया &nbsp; 🟢 हरा = जमा / क्लियर</div>
+      </div>
+    </section>
   </main>
 
-  <!-- Large Footer Bottom Navigation -->
   <nav class="bottom-nav" id="mainFooterNav">
-    <button class="nav-item active" id="fnav-home" onclick="handleFooterNav('home', this)">
-      <span class="ico">🏠</span><span>होम</span>
-    </button>
-    <button class="nav-item" id="fnav-profiles" onclick="handleFooterNav('profiles', this)">
-      <span class="ico">👥</span><span>ग्राहक</span>
-    </button>
-    <button class="nav-item" id="fnav-given" onclick="handleFooterNav('given', this)">
-      <span class="ico">🛒</span><span>सामान</span>
-    </button>
-    <button class="nav-item" id="fnav-payments" onclick="handleFooterNav('payments', this)">
-      <span class="ico">💳</span><span>भुगतान</span>
-    </button>
-    <button class="nav-item" id="fnav-rates" onclick="handleFooterNav('rates', this)">
-      <span class="ico">🏷️</span><span>रेट लिस्ट</span>
-    </button>
+    <button class="nav-item active" id="fnav-home" onclick="handleFooterNav('home', this)"><span class="ico">🏠</span><span>होम</span></button>
+    <button class="nav-item" id="fnav-profiles" onclick="handleFooterNav('profiles', this)"><span class="ico">👥</span><span>ग्राहक</span></button>
+    <button class="nav-item" id="fnav-rates" onclick="handleFooterNav('rates', this)"><span class="ico">📦</span><span>सामान</span></button>
+    <button class="nav-item" id="fnav-reports" onclick="handleFooterNav('reports', this)"><span class="ico">📊</span><span>रिपोर्ट</span></button>
+    <button class="nav-item" id="fnav-settings" onclick="handleFooterNav('settings', this)"><span class="ico">⚙️</span><span>सेटिंग</span></button>
   </nav>
 
   <!-- MODALS -->
   <div class="overlay" id="modalSampleDetail" onclick="handleOverlayClick(event, 'modalSampleDetail')">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3 id="sampleDetailTitle">सामान विवरण</h3>
-        <button class="close-x" onclick="closeSheet('modalSampleDetail')">✕</button>
-      </div>
-      <div id="sampleDetailBody"></div>
-    </div>
+    <div class="sheet"><div class="sheet-head"><h3 id="sampleDetailTitle">सामान विवरण</h3><button class="close-x" onclick="closeSheet('modalSampleDetail')">✕</button></div><div id="sampleDetailBody"></div></div>
   </div>
 
   <div class="overlay" id="modalShopProfile" onclick="handleOverlayClick(event, 'modalShopProfile')">
     <div class="sheet">
-      <div class="sheet-head">
-        <h3>✏️ दुकानदार प्रोफ़ाइल एडिट</h3>
-        <button class="close-x" onclick="closeSheet('modalShopProfile')">✕</button>
-      </div>
+      <div class="sheet-head"><h3>✏️ दुकानदार प्रोफ़ाइल एडिट</h3><button class="close-x" onclick="closeSheet('modalShopProfile')">✕</button></div>
       <div class="f-group">
         <label>दुकान या खुद का लोगो</label>
         <div class="logo-upload-box">
-          <div class="avatar-edit-wrap" onclick="triggerCropFilePicker('shop')">
-            <div class="avatar-edit-circle" id="profileLogoPreview">📒</div>
-            <div class="svg-camera-badge"><svg width="15" height="15"><use href="#svg-camera-icon"></use></svg></div>
-          </div>
+          <div class="avatar-edit-wrap" onclick="triggerCropFilePicker('shop')"><div class="avatar-edit-circle" id="profileLogoPreview">📒</div><div class="svg-camera-badge"><svg width="15" height="15"><use href="#svg-camera-icon"></use></svg></div></div>
           <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
             <button type="button" class="mini-btn m-green" onclick="triggerCropFilePicker('shop')">📷 फोटो चुनें व क्रॉप करें</button>
             <button type="button" class="mini-btn m-gray" onclick="clearProfileLogo()">हटाएं</button>
@@ -804,18 +389,12 @@
 
   <div class="overlay" id="modalNewCust" onclick="handleOverlayClick(event, 'modalNewCust')">
     <div class="sheet">
-      <div class="sheet-head">
-        <h3 id="custModalTitle">नया ग्राहक जोड़ें</h3>
-        <button class="close-x" onclick="closeSheet('modalNewCust')">✕</button>
-      </div>
+      <div class="sheet-head"><h3 id="custModalTitle">नया ग्राहक जोड़ें</h3><button class="close-x" onclick="closeSheet('modalNewCust')">✕</button></div>
       <input type="hidden" id="editCustOriginalPhone" />
       <div class="f-group">
         <label>ग्राहक की फोटो</label>
         <div class="logo-upload-box">
-          <div class="avatar-edit-wrap" onclick="triggerCropFilePicker('customer')">
-            <div class="avatar-edit-circle" id="custPhotoPreview">👤</div>
-            <div class="svg-camera-badge"><svg width="15" height="15"><use href="#svg-camera-icon"></use></svg></div>
-          </div>
+          <div class="avatar-edit-wrap" onclick="triggerCropFilePicker('customer')"><div class="avatar-edit-circle" id="custPhotoPreview">👤</div><div class="svg-camera-badge"><svg width="15" height="15"><use href="#svg-camera-icon"></use></svg></div></div>
           <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
             <button type="button" class="mini-btn m-green" onclick="triggerCropFilePicker('customer')">📷 फोटो चुनें व क्रॉप करें</button>
             <button type="button" class="mini-btn m-gray" onclick="clearCustomerPhoto()">हटाएं</button>
@@ -826,67 +405,62 @@
       <div class="f-group"><label>पिता का नाम *</label><input type="text" id="newCustFather" /></div>
       <div class="f-group"><label>मोबाइल नंबर *</label><input type="tel" id="newCustPhone" maxlength="10" /></div>
       <div class="f-group"><label>पता *</label><textarea id="newCustAddress" rows="2"></textarea></div>
+      <div class="f-group"><label>क्रेडिट लिमिट (₹) — उधार की अधिकतम सीमा</label><input type="number" id="newCustLimit" placeholder="0 = कोई सीमा नहीं" /></div>
+      <div class="f-group"><label>भुगतान की वादा तारीख</label><input type="date" id="newCustPromise" /></div>
       <div class="f-group" id="openingDueGroup"><label>पुराना बकाया (₹)</label><input type="number" id="newCustOpening" placeholder="0" /></div>
       <button class="save-btn" onclick="saveNewCustomer()">ग्राहक प्रोफ़ाइल सेव करें</button>
     </div>
   </div>
 
   <input type="file" id="sharedCropFileInput" accept="image/*" class="hidden" onchange="onCropFileSelected(event)" />
+  <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden" onchange="restoreData(event)" />
 
-  <div class="overlay" id="modalPhotoCrop" style="z-index: 10001;">
+  <div class="overlay" id="modalPhotoCrop" style="z-index:10001;">
     <div class="sheet">
-      <div class="sheet-head">
-        <h3>✂️ फोटो क्रॉप करें</h3>
-        <button class="close-x" onclick="closeSheet('modalPhotoCrop')">✕</button>
-      </div>
+      <div class="sheet-head"><h3>✂️ फोटो क्रॉप करें</h3><button class="close-x" onclick="closeSheet('modalPhotoCrop')">✕</button></div>
       <div class="crop-stage-wrap"><canvas id="cropCanvas" width="220" height="220"></canvas></div>
       <div class="zoom-row"><span>🔍 ज़ूम</span><input type="range" id="cropZoomSlider" min="1" max="3" step="0.05" value="1" oninput="onCropZoomChange()" /></div>
       <button class="save-btn" onclick="applyCroppedPhoto()">क्रॉप करके सेव करें</button>
     </div>
   </div>
 
-  <!-- MODAL: ADD UDHAR (SELECT PRODUCT = AUTO ADD TO BILL, NO EXTRA ADD BUTTON, WITH DELETE) -->
   <div class="overlay" id="modalUdhar" onclick="handleOverlayClick(event, 'modalUdhar')">
     <div class="sheet">
-      <div class="sheet-head">
-        <h3>➕ उधार दिया गया सामान लिखें</h3>
-        <button class="close-x" onclick="closeSheet('modalUdhar')">✕</button>
-      </div>
+      <div class="sheet-head"><h3>➕ उधार दिया गया सामान लिखें</h3><button class="close-x" onclick="closeSheet('modalUdhar')">✕</button></div>
       <div class="f-group"><label>ग्राहक चुनें *</label><select id="udharCustSelect"></select></div>
-
       <div class="item-builder">
         <label style="font-size:13.5px; font-weight:800; color:#047857;">प्रोडक्ट चुनें (चुनते ही बिल में जुड़ जाएगा)</label>
         <select id="udharProdSelect" style="width:100%; padding:12px; border-radius:10px; border:1.5px solid #059669; margin-top:6px; font-size:15px; font-weight:700;" onchange="onSelectProductAutoAdd()">
           <option value="">-- सामान चुनने के लिए टैप करें --</option>
         </select>
-
         <div class="builder-row">
-          <div>
-            <label style="font-size:12px; font-weight:700;">आखिरी आइटम रेट (₹)</label>
-            <input type="number" id="billItemRate" style="width:100%; padding:10px; border-radius:9px; border:1px solid #cbd5e1; font-size:15px;" oninput="updateLastCartItemFromInputs()" />
-          </div>
-          <div>
-            <label style="font-size:12px; font-weight:700;" id="billQtyLabel">आखिरी आइटम मात्रा</label>
-            <input type="number" id="billItemQty" value="1" step="0.25" style="width:100%; padding:10px; border-radius:9px; border:1px solid #cbd5e1; font-size:15px;" oninput="updateLastCartItemFromInputs()" />
-          </div>
+          <div><label style="font-size:12px; font-weight:700;">आखिरी आइटम रेट (₹)</label><input type="number" id="billItemRate" style="width:100%; padding:10px; border-radius:9px; border:1px solid #cbd5e1; font-size:15px;" oninput="updateLastCartItemFromInputs()" /></div>
+          <div><label style="font-size:12px; font-weight:700;" id="billQtyLabel">आखिरी आइटम मात्रा</label><input type="number" id="billItemQty" value="1" step="0.25" style="width:100%; padding:10px; border-radius:9px; border:1px solid #cbd5e1; font-size:15px;" oninput="updateLastCartItemFromInputs()" /></div>
         </div>
-
         <div id="billCartList"></div>
       </div>
-
       <div class="f-group"><label>कुल उधार राशि (₹) *</label><input type="number" id="udharTotalAmt" /></div>
       <div class="f-group"><label>दिनांक *</label><input type="date" id="udharDate" /></div>
       <div class="f-group"><label>विवरण / नोट</label><input type="text" id="udharNote" /></div>
+      <div class="f-group">
+        <label>भुगतान का प्रकार *</label>
+        <select id="udharPayType" onchange="onUdharPayTypeChange()">
+          <option value="udhar">पूरा उधार</option>
+          <option value="partial">कुछ नगद/ऑनलाइन + बाकी उधार</option>
+          <option value="cash">पूरा नगद/ऑनलाइन (अभी भुगतान)</option>
+        </select>
+      </div>
+      <div id="udharPaidGroup" class="hidden">
+        <div class="f-group" id="udharPaidAmtWrap"><label>अभी दिए गए पैसे (₹)</label><input type="number" id="udharPaidAmt" /></div>
+        <div class="f-group"><label>पैसे किस माध्यम से</label><select id="udharPaidMode"><option value="नगद">नगद पैसे (Cash)</option><option value="ऑनलाइन">ऑनलाइन (GPay / PhonePe / UPI)</option></select></div>
+      </div>
       <button class="save-btn" style="background:#e11d48;" onclick="saveUdharEntry()">उधार खाते में सेव करें</button>
     </div>
   </div>
 
   <div class="overlay" id="modalJama" onclick="handleOverlayClick(event, 'modalJama')">
     <div class="sheet">
-      <div class="sheet-head">
-        <h3>✅ जमा राशि लिखें (नगद / ऑनलाइन)</h3>
-        <button class="close-x" onclick="closeSheet('modalJama')">✕</button>
-      </div>
+      <div class="sheet-head"><h3>✅ जमा राशि लिखें (नगद / ऑनलाइन)</h3><button class="close-x" onclick="closeSheet('modalJama')">✕</button></div>
       <div class="f-group"><label>ग्राहक चुनें *</label><select id="jamaCustSelect"></select></div>
       <div class="f-group"><label>जमा राशि (₹) *</label><input type="number" id="jamaAmt" /></div>
       <div class="f-group">
@@ -899,32 +473,24 @@
       <div class="f-group hidden" id="onlinePlatformGroup">
         <label>ऑनलाइन प्लेटफ़ॉर्म / माध्यम</label>
         <input type="text" id="jamaPlatform" list="platformSuggestions" placeholder="जैसे: GPay, PhonePe, Paytm, UPI" />
-        <datalist id="platformSuggestions">
-          <option value="GPay"></option><option value="PhonePe"></option><option value="Paytm"></option><option value="UPI"></option><option value="Bank Transfer"></option>
-        </datalist>
+        <datalist id="platformSuggestions"><option value="GPay"></option><option value="PhonePe"></option><option value="Paytm"></option><option value="UPI"></option><option value="Bank Transfer"></option></datalist>
       </div>
       <div class="f-group"><label>भुगतान दिनांक *</label><input type="date" id="jamaDate" /></div>
       <div class="f-group"><label>नोट (वैकल्पिक)</label><input type="text" id="jamaNote" /></div>
+      <div class="f-group"><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="jamaSendReceipt" style="width:22px; height:22px;" /> सेव के बाद रसीद WhatsApp पर भेजें</label></div>
       <button class="save-btn" onclick="saveJamaEntry()">जमा राशि सेव करें</button>
     </div>
   </div>
 
   <div class="overlay" id="modalProd" onclick="handleOverlayClick(event, 'modalProd')">
     <div class="sheet">
-      <div class="sheet-head">
-        <h3 id="prodModalTitle">नया किरयाणा प्रोडक्ट जोड़ें</h3>
-        <button class="close-x" onclick="closeSheet('modalProd')">✕</button>
-      </div>
+      <div class="sheet-head"><h3 id="prodModalTitle">नया किरयाणा प्रोडक्ट जोड़ें</h3><button class="close-x" onclick="closeSheet('modalProd')">✕</button></div>
       <input type="hidden" id="editProdId" />
       <div class="f-group"><label>सामान का नाम *</label><input type="text" id="prodName" /></div>
+      <div class="f-group"><label>कैटेगरी</label><select id="prodCat"></select></div>
       <div class="f-group">
         <label>इकाई (Unit)</label>
-        <select id="prodUnit">
-          <option value="किग्रा">किग्रा (Kg)</option>
-          <option value="लीटर">लीटर (Ltr)</option>
-          <option value="पैकेट">पैकेट (Pkt)</option>
-          <option value="पीस">पीस (Pcs)</option>
-        </select>
+        <select id="prodUnit"><option value="किग्रा">किग्रा (Kg)</option><option value="लीटर">लीटर (Ltr)</option><option value="पैकेट">पैकेट (Pkt)</option><option value="पीस">पीस (Pcs)</option></select>
       </div>
       <div class="f-group"><label>रेट (₹ प्रति इकाई) *</label><input type="number" id="prodRate" /></div>
       <button class="save-btn" onclick="saveProduct()">प्रोडक्ट सेव करें</button>
@@ -933,12 +499,9 @@
 
   <div class="overlay" id="modalShopHist" onclick="handleOverlayClick(event, 'modalShopHist')">
     <div class="sheet">
-      <div class="sheet-head">
-        <h3 id="shopHistTitle">ग्राहक प्रोफ़ाइल व पूरा हिसाब</h3>
-        <button class="close-x" onclick="closeSheet('modalShopHist')">✕</button>
-      </div>
+      <div class="sheet-head"><h3 id="shopHistTitle">ग्राहक प्रोफ़ाइल व पूरा हिसाब</h3><button class="close-x" onclick="closeSheet('modalShopHist')">✕</button></div>
       <div class="cust-profile-box" id="shopCustProfileCard"></div>
-      <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr); gap:8px; margin-bottom:12px;" id="shopHistSummaryCards"></div>
+      <div class="summary-grid" style="grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:12px;" id="shopHistSummaryCards"></div>
       <h4 style="font-size:14px; font-weight:800; margin-bottom:8px;">🧾 लिया गया सामान, उधार व नगद/ऑनलाइन जमा विवरण</h4>
       <div id="shopHistBody"></div>
     </div>
@@ -960,6 +523,8 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
+    // ऑफलाइन भी चले: इंटरनेट न होने पर भी डेटा दिखे व सेव हो, नेट आने पर अपने आप सिंक हो
+    db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
 
     let shopConfig = { name: 'किरयाणा मित्र', ownerName: '', phone: '', address: '', logoUrl: '', pin: '1234' };
     let tempLogoUrl = '';
@@ -976,6 +541,22 @@
     let isShopLoggedIn = false;
     let selectedSampleCat = 'all';
     let pendingShopTab = 'home';
+    let custFilter = 'all';
+    let prodCat = 'all';
+    let reportPeriod = 'today';
+
+    const PRODUCT_CATS = ['दाल', 'चावल-आटा', 'तेल-घी', 'मसाले-नमक', 'चाय-चीनी', 'साबुन-सफ़ाई', 'अन्य'];
+    function guessCat(p) {
+      if (p.cat) return p.cat;
+      const n = p.name || '';
+      if (/साबुन|डिटर्जेंट|सर्फ/.test(n)) return 'साबुन-सफ़ाई';
+      if (/दाल/.test(n)) return 'दाल';
+      if (/चावल|आटा/.test(n)) return 'चावल-आटा';
+      if (/तेल|घी/.test(n)) return 'तेल-घी';
+      if (/चाय|चीनी|Sugar/i.test(n)) return 'चाय-चीनी';
+      if (/पाउडर|नमक|मसाला|मिर्च|हल्दी|धनिया/.test(n)) return 'मसाले-नमक';
+      return 'अन्य';
+    }
 
     const sampleShowcaseItems = [
       { id: 'ex1', cat: 'ration', label: 'राशन', name: 'गेहूँ का आटा', unit: '1 किग्रा', price: 36, img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=75' },
@@ -994,19 +575,13 @@
     function renderSampleShowcase() {
       const grid = document.getElementById('sampleShowcaseGrid');
       if (!grid) return;
-      const list = selectedSampleCat === 'all'
-        ? sampleShowcaseItems.slice(0, 4)
-        : sampleShowcaseItems.filter(i => i.cat === selectedSampleCat);
-
+      const list = selectedSampleCat === 'all' ? sampleShowcaseItems.slice(0, 4) : sampleShowcaseItems.filter(i => i.cat === selectedSampleCat);
       grid.innerHTML = list.map(item => `
         <div class="sample-card" onclick="openSampleDetail('${item.id}')">
           <img src="${item.img}" alt="${item.name}" class="sample-img" loading="lazy" />
           <div class="sample-info">
             <div class="sample-title">${item.name}</div>
-            <div class="sample-meta">
-              <span>${item.unit}</span>
-              <span class="sample-rate">₹${item.price}</span>
-            </div>
+            <div class="sample-meta"><span>${item.unit}</span><span class="sample-rate">₹${item.price}</span></div>
           </div>
         </div>
       `).join('');
@@ -1031,9 +606,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    const NAV_OF = { home: 'home', profiles: 'profiles', rates: 'rates', given: 'rates', reports: 'reports', payments: 'reports', settings: 'settings' };
     function setActiveFooterButton(tabName) {
       document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => btn.classList.remove('active'));
-      const activeBtn = document.getElementById('fnav-' + tabName);
+      const activeBtn = document.getElementById('fnav-' + (NAV_OF[tabName] || tabName));
       if (activeBtn) activeBtn.classList.add('active');
     }
 
@@ -1054,41 +630,35 @@
         return;
       }
       pendingShopTab = tabName;
-      if (tabName === 'home') {
-        switchLoginRole('customer');
-      } else {
-        switchLoginRole('shop');
-      }
+      if (tabName === 'home') { switchLoginRole('customer'); } else { switchLoginRole('shop'); }
       setActiveFooterButton(tabName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     const defaultKiranaItems = [
-      { id: 'p1', name: 'चीनी (Sugar)', unit: 'किग्रा', rate: 44 },
-      { id: 'p2', name: 'चाय पत्ती', unit: 'पैकेट', rate: 110 },
-      { id: 'p3', name: 'नमक (Tata Salt)', unit: 'पैकेट', rate: 28 },
-      { id: 'p4', name: 'गेहूँ का आटा', unit: 'किग्रा', rate: 36 },
-      { id: 'p5', name: 'चावल (बासमती)', unit: 'किग्रा', rate: 95 },
-      { id: 'p6', name: 'तूर / अरहर दाल', unit: 'किग्रा', rate: 150 },
-      { id: 'p7', name: 'मूंग दाल', unit: 'किग्रा', rate: 115 },
-      { id: 'p8', name: 'सरसों तेल', unit: 'लीटर', rate: 145 },
-      { id: 'p9', name: 'रिफाइंड तेल', unit: 'लीटर', rate: 130 },
-      { id: 'p10', name: 'देसी घी', unit: 'लीटर', rate: 620 },
-      { id: 'p11', name: 'हल्दी पाउडर', unit: 'पैकेट', rate: 45 },
-      { id: 'p12', name: 'लाल मिर्च पाउडर', unit: 'पैकेट', rate: 55 },
-      { id: 'p13', name: 'धनिया पाउडर', unit: 'पैकेट', rate: 40 },
-      { id: 'p14', name: 'नहाने का साबुन', unit: 'पीस', rate: 35 },
-      { id: 'p15', name: 'डिटर्जेंट पाउडर (सर्फ)', unit: 'पैकेट', rate: 75 }
+      { id: 'p1', name: 'चीनी (Sugar)', unit: 'किग्रा', rate: 44, cat: 'चाय-चीनी' },
+      { id: 'p2', name: 'चाय पत्ती', unit: 'पैकेट', rate: 110, cat: 'चाय-चीनी' },
+      { id: 'p3', name: 'नमक (Tata Salt)', unit: 'पैकेट', rate: 28, cat: 'मसाले-नमक' },
+      { id: 'p4', name: 'गेहूँ का आटा', unit: 'किग्रा', rate: 36, cat: 'चावल-आटा' },
+      { id: 'p5', name: 'चावल (बासमती)', unit: 'किग्रा', rate: 95, cat: 'चावल-आटा' },
+      { id: 'p6', name: 'तूर / अरहर दाल', unit: 'किग्रा', rate: 150, cat: 'दाल' },
+      { id: 'p7', name: 'मूंग दाल', unit: 'किग्रा', rate: 115, cat: 'दाल' },
+      { id: 'p8', name: 'सरसों तेल', unit: 'लीटर', rate: 145, cat: 'तेल-घी' },
+      { id: 'p9', name: 'रिफाइंड तेल', unit: 'लीटर', rate: 130, cat: 'तेल-घी' },
+      { id: 'p10', name: 'देसी घी', unit: 'लीटर', rate: 620, cat: 'तेल-घी' },
+      { id: 'p11', name: 'हल्दी पाउडर', unit: 'पैकेट', rate: 45, cat: 'मसाले-नमक' },
+      { id: 'p12', name: 'लाल मिर्च पाउडर', unit: 'पैकेट', rate: 55, cat: 'मसाले-नमक' },
+      { id: 'p13', name: 'धनिया पाउडर', unit: 'पैकेट', rate: 40, cat: 'मसाले-नमक' },
+      { id: 'p14', name: 'नहाने का साबुन', unit: 'पीस', rate: 35, cat: 'साबुन-सफ़ाई' },
+      { id: 'p15', name: 'डिटर्जेंट पाउडर (सर्फ)', unit: 'पैकेट', rate: 75, cat: 'साबुन-सफ़ाई' }
     ];
 
     function todayISO() { return new Date().toISOString().split('T')[0]; }
+    function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
 
     function formatDisplayDate(dateStr) {
       if (!dateStr) return new Date().toLocaleDateString('hi-IN');
-      if (dateStr.includes('-')) {
-        const [y, m, d] = dateStr.split('-');
-        return `${d}/${m}/${y}`;
-      }
+      if (dateStr.includes('-')) { const [y, m, d] = dateStr.split('-'); return `${d}/${m}/${y}`; }
       return dateStr;
     }
 
@@ -1103,13 +673,11 @@
       document.getElementById('headerLogoBox').innerHTML = renderAvatarHtml(shopConfig.logoUrl, '📒');
       document.getElementById('bannerShopName').textContent = sName;
       document.getElementById('bannerShopLogo').innerHTML = renderAvatarHtml(shopConfig.logoUrl, '🏪');
-
       const ownerPhoneParts = [];
       if (shopConfig.ownerName) ownerPhoneParts.push(`👤 ${shopConfig.ownerName}`);
       if (shopConfig.phone) ownerPhoneParts.push(`📞 ${shopConfig.phone}`);
       document.getElementById('bannerOwnerPhone').textContent = ownerPhoneParts.length ? ownerPhoneParts.join(' • ') : 'दुकानदार नाम व मोबाइल जोड़ें';
       document.getElementById('bannerShopAddress').textContent = shopConfig.address ? `📍 ${shopConfig.address}` : '';
-
       document.getElementById('pbShopName').textContent = sName;
       document.getElementById('pbShopLogoBox').innerHTML = renderAvatarHtml(shopConfig.logoUrl, '🏪');
       document.getElementById('pbShopOwnerPhone').textContent = ownerPhoneParts.length ? ownerPhoneParts.join(' • ') : 'दुकानदार पासबुक';
@@ -1117,21 +685,13 @@
     }
 
     db.collection('settings').doc('shop').onSnapshot(doc => {
-      if (doc.exists) {
-        shopConfig = { ...shopConfig, ...doc.data() };
-        applyShopProfileUI();
-      } else {
-        db.collection('settings').doc('shop').set(shopConfig);
-      }
+      if (doc.exists) { shopConfig = { ...shopConfig, ...doc.data() }; applyShopProfileUI(); }
+      else { db.collection('settings').doc('shop').set(shopConfig); }
     });
 
     db.collection('products').onSnapshot(snap => {
-      if (snap.empty) {
-        defaultKiranaItems.forEach(item => db.collection('products').doc(item.id).set(item));
-      } else {
-        products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderAdminProducts();
-      }
+      if (snap.empty) { defaultKiranaItems.forEach(item => db.collection('products').doc(item.id).set(item)); }
+      else { products = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminProducts(); }
     });
 
     db.collection('customers').onSnapshot(snap => {
@@ -1140,6 +700,8 @@
       renderCustomerProfilesTab();
       renderGivenItemsTab();
       renderPaymentsTab();
+      renderHomeExtras();
+      renderReports();
       if (activeCustomerPhone) renderCustomerPassbook(activeCustomerPhone);
     });
 
@@ -1162,7 +724,6 @@
       if (phone.length < 10) return alert('कृपया 10 अंकों का सही मोबाइल नंबर डालें');
       const cust = customers.find(c => c.phone === phone);
       if (!cust) return alert('इस मोबाइल नंबर से कोई खाता नहीं मिला। कृपया दुकानदार से अपना नंबर जुड़वाएं।');
-
       activeCustomerPhone = phone;
       isShopLoggedIn = false;
       document.getElementById('screen-login').classList.add('hidden');
@@ -1174,7 +735,6 @@
     function loginAsShopkeeper() {
       const pin = document.getElementById('loginShopPin').value.trim();
       if (pin !== (shopConfig.pin || '1234')) return alert('गलत पिन! कृपया सही दुकानदार पिन डालें।');
-
       isShopLoggedIn = true;
       activeCustomerPhone = null;
       document.getElementById('screen-login').classList.add('hidden');
@@ -1199,9 +759,7 @@
     function openSheet(id) {
       document.getElementById(id).classList.add('show');
       document.body.classList.add('modal-open');
-      if (window.location.hash !== '#sheet') {
-        history.pushState({ sheetOpen: true }, '', '#sheet');
-      }
+      if (window.location.hash !== '#sheet') { history.pushState({ sheetOpen: true }, '', '#sheet'); }
     }
 
     function closeSheet(id, fromPopState = false) {
@@ -1211,27 +769,19 @@
       const anyOpen = Array.from(document.querySelectorAll('.overlay')).some(ov => ov.classList.contains('show'));
       if (!anyOpen) {
         document.body.classList.remove('modal-open');
-        if (!fromPopState && window.location.hash === '#sheet') {
-          history.back();
-        }
+        if (!fromPopState && window.location.hash === '#sheet') { history.back(); }
       }
     }
 
     function closeTopOpenSheet(fromPopState = false) {
       const openSheets = Array.from(document.querySelectorAll('.overlay.show'));
       if (!openSheets.length) return false;
-      const topSheet = openSheets[openSheets.length - 1];
-      closeSheet(topSheet.id, fromPopState);
+      closeSheet(openSheets[openSheets.length - 1].id, fromPopState);
       return true;
     }
 
-    function handleOverlayClick(e, id) {
-      if (e.target.id === id) closeSheet(id);
-    }
-
-    window.addEventListener('popstate', () => {
-      closeTopOpenSheet(true);
-    });
+    function handleOverlayClick(e, id) { if (e.target.id === id) closeSheet(id); }
+    window.addEventListener('popstate', () => { closeTopOpenSheet(true); });
 
     function triggerCropFilePicker(target) {
       cropTargetType = target;
@@ -1390,6 +940,13 @@
         </div>
         <p><strong>📞 मोबाइल नंबर:</strong> ${c.phone}</p>
         <p><strong>📍 पता:</strong> ${c.address || '-'}</p>
+        <p><strong>💳 क्रेडिट लिमिट:</strong> ${Number(c.creditLimit) > 0 ? money(c.creditLimit) : 'कोई सीमा नहीं'}</p>
+        <p><strong>📅 भुगतान की वादा तारीख:</strong> ${c.promiseDate ? formatDisplayDate(c.promiseDate) : '-'}</p>
+        <div class="btn-row">
+          <button class="mini-btn m-green" onclick="location.href='tel:${c.phone}'">📞 कॉल</button>
+          <button class="mini-btn m-blue" onclick="remindCustomer('${c.phone}')">💬 रिमाइंडर</button>
+          <button class="mini-btn m-gray" onclick="statementCustomer('${c.phone}')">📄 स्टेटमेंट</button>
+        </div>
       `;
       document.getElementById('shopHistSummaryCards').innerHTML = `
         <div class="sum-card sum-blue" style="padding:10px; margin-bottom:0;"><div class="sum-label">कुल उधार / सामान</div><div class="sum-val txt-blue" style="font-size:16.5px;">₹${totalUdhar.toLocaleString('en-IN')}</div></div>
@@ -1403,10 +960,12 @@
 
     function switchShopTab(tab) {
       pendingShopTab = tab;
-      ['home', 'profiles', 'given', 'payments', 'rates'].forEach(t => {
+      ['home', 'profiles', 'given', 'payments', 'rates', 'reports', 'settings'].forEach(t => {
         document.getElementById('shop-tab-' + t).classList.toggle('hidden', tab !== t);
       });
       setActiveFooterButton(tab);
+      if (tab === 'reports') renderReports();
+      window.scrollTo({ top: 0 });
     }
 
     function openNewCustomerModal(editPhone = null) {
@@ -1421,6 +980,8 @@
         document.getElementById('newCustFather').value = c.fatherName || '';
         document.getElementById('newCustPhone').value = c.phone || '';
         document.getElementById('newCustAddress').value = c.address || '';
+        document.getElementById('newCustLimit').value = c.creditLimit || '';
+        document.getElementById('newCustPromise').value = c.promiseDate || '';
         document.getElementById('newCustOpening').value = '';
         document.getElementById('openingDueGroup').classList.add('hidden');
       } else {
@@ -1428,7 +989,7 @@
         document.getElementById('custPhotoPreview').innerHTML = '👤';
         document.getElementById('custModalTitle').textContent = 'नया ग्राहक जोड़ें';
         document.getElementById('editCustOriginalPhone').value = '';
-        ['newCustName', 'newCustFather', 'newCustPhone', 'newCustAddress', 'newCustOpening'].forEach(id => document.getElementById(id).value = '');
+        ['newCustName', 'newCustFather', 'newCustPhone', 'newCustAddress', 'newCustLimit', 'newCustPromise', 'newCustOpening'].forEach(id => document.getElementById(id).value = '');
         document.getElementById('openingDueGroup').classList.remove('hidden');
       }
       openSheet('modalNewCust');
@@ -1440,19 +1001,21 @@
       const fatherName = document.getElementById('newCustFather').value.trim();
       const phone = document.getElementById('newCustPhone').value.replace(/\D/g, '').slice(-10);
       const address = document.getElementById('newCustAddress').value.trim();
+      const creditLimit = parseFloat(document.getElementById('newCustLimit').value) || 0;
+      const promiseDate = document.getElementById('newCustPromise').value || '';
       const opening = parseFloat(document.getElementById('newCustOpening').value) || 0;
       if (!name || phone.length < 10) return alert('कृपया ग्राहक का नाम और 10 अंकों का मोबाइल नंबर भरें');
       if (editOrigPhone) {
         const existing = customers.find(c => c.phone === editOrigPhone);
         if (!existing) return;
-        const updatedData = { ...existing, name, fatherName, phone, address, photoUrl: tempCustPhotoUrl };
+        const updatedData = { ...existing, name, fatherName, phone, address, photoUrl: tempCustPhotoUrl, creditLimit, promiseDate };
         delete updatedData.id;
         await db.collection('customers').doc(phone).set(updatedData);
         if (editOrigPhone !== phone) await db.collection('customers').doc(editOrigPhone).delete();
       } else {
         if (customers.some(c => c.phone === phone)) return alert('यह मोबाइल नंबर पहले से जुड़ा हुआ है');
         await db.collection('customers').doc(phone).set({
-          name, fatherName, phone, address, photoUrl: tempCustPhotoUrl, due: opening, paid: 0,
+          name, fatherName, phone, address, photoUrl: tempCustPhotoUrl, creditLimit, promiseDate, due: opening, paid: 0,
           entries: opening > 0 ? [{ type: 'udhar', amount: opening, note: 'पुराना बकाया', items: [], date: todayISO() }] : []
         });
       }
@@ -1465,46 +1028,45 @@
       const cSel = document.getElementById('udharCustSelect');
       cSel.innerHTML = customers.map(c => `<option value="${c.phone}">${c.name} (${c.phone})</option>`).join('');
       if (prePhone) cSel.value = prePhone;
-
       const pSel = document.getElementById('udharProdSelect');
       pSel.innerHTML = `<option value="">-- सामान चुनें (सीधा बिल में जुड़ेगा) --</option>` +
         products.map(p => `<option value="${p.id}">${p.name} — ₹${p.rate}/${p.unit}</option>`).join('');
-
       currentBillItems = [];
       document.getElementById('billItemRate').value = '';
       document.getElementById('billItemQty').value = '1';
       document.getElementById('udharTotalAmt').value = '';
       document.getElementById('udharDate').value = todayISO();
       document.getElementById('udharNote').value = '';
+      document.getElementById('udharPayType').value = 'udhar';
+      document.getElementById('udharPaidAmt').value = '';
+      document.getElementById('udharPaidMode').value = 'नगद';
+      onUdharPayTypeChange();
       renderBillCart();
       openSheet('modalUdhar');
+    }
+
+    function onUdharPayTypeChange() {
+      const t = document.getElementById('udharPayType').value;
+      document.getElementById('udharPaidGroup').classList.toggle('hidden', t === 'udhar');
+      document.getElementById('udharPaidAmtWrap').classList.toggle('hidden', t !== 'partial');
     }
 
     function onSelectProductAutoAdd() {
       const sel = document.getElementById('udharProdSelect');
       const prod = products.find(p => p.id === sel.value);
       if (!prod) return;
-
       const rate = Number(prod.rate) || 0;
       const qty = 1;
       document.getElementById('billItemRate').value = rate;
       document.getElementById('billItemQty').value = qty;
       document.getElementById('billQtyLabel').textContent = `${prod.name} मात्रा (${prod.unit})`;
-
       const existing = currentBillItems.find(it => it.name === prod.name && Number(it.rate) === rate);
       if (existing) {
         existing.qty = Math.round((Number(existing.qty) + qty) * 100) / 100;
         existing.total = Math.round(existing.qty * rate * 100) / 100;
       } else {
-        currentBillItems.push({
-          name: prod.name,
-          unit: prod.unit,
-          rate,
-          qty,
-          total: Math.round(rate * qty * 100) / 100
-        });
+        currentBillItems.push({ name: prod.name, unit: prod.unit, rate, qty, total: Math.round(rate * qty * 100) / 100 });
       }
-
       sel.value = '';
       renderBillCart();
     }
@@ -1539,10 +1101,7 @@
 
     function renderBillCart() {
       const box = document.getElementById('billCartList');
-      if (!currentBillItems.length) {
-        box.innerHTML = '';
-        return;
-      }
+      if (!currentBillItems.length) { box.innerHTML = ''; return; }
       box.innerHTML = currentBillItems.map((it, i) => `
         <div class="added-chip">
           <div>
@@ -1565,8 +1124,22 @@
       if (amt <= 0) return alert('कृपया उधार राशि भरें');
       const cust = customers.find(c => c.phone === phone);
       if (!cust) return;
-      const updatedEntries = [{ type: 'udhar', amount: amt, note, items: currentBillItems, date }, ...(cust.entries || [])];
-      await db.collection('customers').doc(phone).update({ due: Number(cust.due || 0) + amt, entries: updatedEntries });
+      const payType = document.getElementById('udharPayType').value;
+      const payMode = document.getElementById('udharPaidMode').value;
+      let paidNow = 0;
+      if (payType === 'cash') paidNow = amt;
+      if (payType === 'partial') {
+        paidNow = Math.min(parseFloat(document.getElementById('udharPaidAmt').value) || 0, amt);
+        if (paidNow <= 0) return alert('अभी दिए गए पैसे भरें');
+      }
+      const newDue = Number(cust.due || 0) + amt - paidNow;
+      const limit = Number(cust.creditLimit) || 0;
+      if (limit > 0 && newDue > limit && !confirm(`⚠️ इस उधार के बाद बकाया ${money(newDue)} होगा, जो क्रेडिट लिमिट ${money(limit)} से ज़्यादा है। फिर भी सेव करें?`)) return;
+      let updatedEntries = [{ type: 'udhar', amount: amt, note, items: currentBillItems, date }, ...(cust.entries || [])];
+      if (paidNow > 0) {
+        updatedEntries = [{ type: 'jama', amount: paidNow, modeType: payMode, platform: payMode === 'ऑनलाइन' ? 'ऑनलाइन' : 'नगद', note: 'बिल के समय भुगतान', items: [], date }, ...updatedEntries];
+      }
+      await db.collection('customers').doc(phone).update({ due: newDue, paid: Number(cust.paid || 0) + paidNow, entries: updatedEntries });
       closeSheet('modalUdhar');
     }
 
@@ -1584,6 +1157,7 @@
       document.getElementById('jamaPlatform').value = '';
       document.getElementById('jamaDate').value = todayISO();
       document.getElementById('jamaNote').value = '';
+      document.getElementById('jamaSendReceipt').checked = false;
       toggleOnlinePlatformInput();
       openSheet('modalJama');
     }
@@ -1595,16 +1169,18 @@
       const platform = modeType === 'ऑनलाइन' ? (document.getElementById('jamaPlatform').value.trim() || 'ऑनलाइन (UPI/GPay/PhonePe)') : 'नगद';
       const date = document.getElementById('jamaDate').value || todayISO();
       const note = document.getElementById('jamaNote').value.trim() || (modeType === 'ऑनलाइन' ? `${platform} भुगतान` : 'नगद जमा');
+      const sendReceipt = document.getElementById('jamaSendReceipt').checked;
       if (amt <= 0) return alert('सही जमा राशि लिखें');
       const cust = customers.find(c => c.phone === phone);
       if (!cust) return;
+      const newDue = Math.max(0, Number(cust.due || 0) - amt);
       const updatedEntries = [{ type: 'jama', amount: amt, modeType, platform, note, items: [], date }, ...(cust.entries || [])];
-      await db.collection('customers').doc(phone).update({
-        paid: Number(cust.paid || 0) + amt,
-        due: Math.max(0, Number(cust.due || 0) - amt),
-        entries: updatedEntries
-      });
+      await db.collection('customers').doc(phone).update({ paid: Number(cust.paid || 0) + amt, due: newDue, entries: updatedEntries });
       closeSheet('modalJama');
+      if (sendReceipt) {
+        const msg = `*${shopConfig.name}* — जमा रसीद\n\n${cust.name} जी, आपके ${money(amt)} (${modeType === 'ऑनलाइन' ? platform : 'नगद'}) दिनांक ${formatDisplayDate(date)} को जमा हुए।\nशेष बकाया: ${money(newDue)}\n\nधन्यवाद 🙏`;
+        window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+      }
     }
 
     function shareCustomerLink(phone, name) {
@@ -1614,23 +1190,43 @@
       window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
+    function remindCustomer(phone) {
+      const c = customers.find(x => x.phone === phone);
+      if (!c) return;
+      const msg = `नमस्ते ${c.name} जी,\n*${shopConfig.name}* की ओर से याद दिला रहे हैं कि आपका ${money(c.due)} बकाया है।${c.promiseDate ? `\nआपकी वादा तारीख: ${formatDisplayDate(c.promiseDate)}` : ''}\nकृपया सुविधा अनुसार जमा करें। धन्यवाद 🙏`;
+      window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function statementCustomer(phone) {
+      const c = customers.find(x => x.phone === phone);
+      if (!c) return;
+      const lines = (c.entries || []).slice(0, 25).map(e => e.type === 'udhar'
+        ? `🔴 ${formatDisplayDate(e.date)} उधार ${money(e.amount)} — ${e.note || ''}`
+        : `🟢 ${formatDisplayDate(e.date)} जमा ${money(e.amount)} (${e.modeType || 'नगद'})`);
+      const msg = `*${shopConfig.name}* — खाता स्टेटमेंट\n👤 ${c.name} (${c.phone})\n\n${lines.join('\n')}\n\nकुल जमा: ${money(c.paid)}\n*शेष बकाया: ${money(c.due)}*`;
+      window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
     async function deleteCustomer(phone) {
       if (confirm('क्या आप इस ग्राहक का खाता हटाना चाहते हैं?')) await db.collection('customers').doc(phone).delete();
     }
 
     function openProductModal(prodId = null) {
+      document.getElementById('prodCat').innerHTML = PRODUCT_CATS.map(c => `<option value="${c}">${c}</option>`).join('');
       if (prodId) {
         const p = products.find(x => x.id === prodId);
         if (!p) return;
         document.getElementById('prodModalTitle').textContent = 'प्रोडक्ट रेट बदलें';
         document.getElementById('editProdId').value = p.id;
         document.getElementById('prodName').value = p.name;
+        document.getElementById('prodCat').value = guessCat(p);
         document.getElementById('prodUnit').value = p.unit;
         document.getElementById('prodRate').value = p.rate;
       } else {
         document.getElementById('prodModalTitle').textContent = 'नया किरयाणा प्रोडक्ट जोड़ें';
         document.getElementById('editProdId').value = '';
         document.getElementById('prodName').value = '';
+        document.getElementById('prodCat').value = prodCat !== 'all' ? prodCat : 'अन्य';
         document.getElementById('prodUnit').value = 'किग्रा';
         document.getElementById('prodRate').value = '';
       }
@@ -1641,9 +1237,10 @@
       const editId = document.getElementById('editProdId').value;
       const name = document.getElementById('prodName').value.trim();
       const unit = document.getElementById('prodUnit').value;
+      const cat = document.getElementById('prodCat').value;
       const rate = parseFloat(document.getElementById('prodRate').value) || 0;
       if (!name || rate <= 0) return alert('सामान का नाम और सही रेट लिखें');
-      await db.collection('products').doc(editId || ('prod_' + Date.now())).set({ name, unit, rate });
+      await db.collection('products').doc(editId || ('prod_' + Date.now())).set({ name, unit, rate, cat });
       closeSheet('modalProd');
     }
 
@@ -1687,9 +1284,21 @@
       `).join('');
     }
 
+    function oldestDueDate(c) {
+      const ds = (c.entries || []).filter(e => e.type === 'udhar').map(e => e.date || '9999');
+      return ds.length ? ds.sort()[0] : '9999';
+    }
+
+    function setCustFilter(f) { custFilter = f; renderCustomerProfilesTab(); }
+
     function renderCustomerProfilesTab() {
+      const pills = [['all', 'सभी'], ['most', 'सबसे ज़्यादा बकाया'], ['old', 'पुराना बकाया'], ['none', 'बकाया नहीं']];
+      document.getElementById('custFilterPills').innerHTML = pills.map(([k, l]) => `<button class="cat-pill ${custFilter === k ? 'active' : ''}" onclick="setCustFilter('${k}')">${l}</button>`).join('');
       const q = (document.getElementById('searchCustProfiles').value || '').toLowerCase();
-      const filtered = customers.filter(c => c.name.toLowerCase().includes(q) || (c.fatherName || '').toLowerCase().includes(q) || (c.address || '').toLowerCase().includes(q) || c.phone.includes(q));
+      let filtered = customers.filter(c => c.name.toLowerCase().includes(q) || (c.fatherName || '').toLowerCase().includes(q) || (c.address || '').toLowerCase().includes(q) || c.phone.includes(q));
+      if (custFilter === 'most') filtered = filtered.filter(c => Number(c.due) > 0).sort((a, b) => b.due - a.due);
+      if (custFilter === 'old') filtered = filtered.filter(c => Number(c.due) > 0).sort((a, b) => oldestDueDate(a).localeCompare(oldestDueDate(b)));
+      if (custFilter === 'none') filtered = filtered.filter(c => !(Number(c.due) > 0));
       const box = document.getElementById('customerProfilesList');
       if (!filtered.length) { box.innerHTML = `<div class="empty">कोई ग्राहक प्रोफ़ाइल नहीं मिली।</div>`; return; }
       box.innerHTML = filtered.map(c => {
@@ -1704,6 +1313,8 @@
                   <div class="c-sub">👨 पिता का नाम: <strong>${c.fatherName || '-'}</strong></div>
                   <div class="c-sub">📞 मोबाइल: <strong>${c.phone}</strong></div>
                   <div class="c-sub">📍 पता: ${c.address || '-'}</div>
+                  ${Number(c.creditLimit) > 0 ? `<div class="c-sub">💳 लिमिट: ${money(c.creditLimit)}</div>` : ''}
+                  ${c.promiseDate ? `<div class="c-sub">📅 वादा तारीख: ${formatDisplayDate(c.promiseDate)}</div>` : ''}
                 </div>
               </div>
               <div style="text-align:right;">
@@ -1716,6 +1327,9 @@
               <button class="mini-btn m-green" onclick="openShopCustomerDetails('${c.phone}')">📋 हिसाब देखें</button>
               <button class="mini-btn m-gray" onclick="openNewCustomerModal('${c.phone}')">✏️ एडिट</button>
               <button class="mini-btn m-blue" onclick="shareCustomerLink('${c.phone}', '${c.name}')">🔗 लिंक</button>
+              <button class="mini-btn m-green" onclick="location.href='tel:${c.phone}'">📞 कॉल</button>
+              <button class="mini-btn m-blue" onclick="remindCustomer('${c.phone}')">💬 रिमाइंडर</button>
+              <button class="mini-btn m-gray" onclick="statementCustomer('${c.phone}')">📄 स्टेटमेंट</button>
             </div>
           </div>
         `;
@@ -1752,14 +1366,18 @@
       document.getElementById('paymentsList').innerHTML = buildEntriesHtml(filtered, true);
     }
 
+    function setProdCat(c) { prodCat = c; renderAdminProducts(); }
+
     function renderAdminProducts() {
+      const cats = ['all', ...PRODUCT_CATS];
+      document.getElementById('prodCatPills').innerHTML = cats.map(c => `<button class="cat-pill ${prodCat === c ? 'active' : ''}" onclick="setProdCat('${c}')">${c === 'all' ? 'सभी' : c}</button>`).join('');
       const q = (document.getElementById('adminSearchProd').value || '').toLowerCase();
-      const filtered = products.filter(p => p.name.toLowerCase().includes(q));
+      const filtered = products.filter(p => p.name.toLowerCase().includes(q) && (prodCat === 'all' || guessCat(p) === prodCat));
       const box = document.getElementById('adminProductsList');
       if (!filtered.length) { box.innerHTML = `<div class="empty">कोई प्रोडक्ट नहीं मिला।</div>`; return; }
       box.innerHTML = filtered.map(p => `
         <div class="card card-row">
-          <div><div class="c-title">${p.name}</div><div class="c-sub">प्रति ${p.unit}</div></div>
+          <div><div class="c-title">${p.name}</div><div class="c-sub">${guessCat(p)} • प्रति ${p.unit}</div></div>
           <div style="display:flex; align-items:center; gap:8px;">
             <span class="badge b-green" style="font-size:14px;">₹${p.rate} / ${p.unit}</span>
             <button class="mini-btn m-gray" onclick="openProductModal('${p.id}')">✏️</button>
@@ -1767,6 +1385,130 @@
           </div>
         </div>
       `).join('');
+    }
+
+    /* ===== होम: आज का हिसाब, रिमाइंडर, हाल की एंट्री ===== */
+    function allEntries() {
+      const a = [];
+      customers.forEach(c => (c.entries || []).forEach(e => a.push({ ...e, custName: c.name, custPhone: c.phone })));
+      return a;
+    }
+    const isSale = e => e.type === 'udhar' && e.note !== 'पुराना बकाया';
+    const isCash = e => e.type === 'jama' && e.modeType !== 'ऑनलाइन';
+    const isOnline = e => e.type === 'jama' && e.modeType === 'ऑनलाइन';
+    const sumOf = (list, fn) => list.filter(fn).reduce((s, e) => s + Number(e.amount || 0), 0);
+
+    function renderHomeExtras() {
+      const t = todayISO(), es = allEntries(), today = es.filter(e => e.date === t);
+      document.getElementById('homeTodaySales').textContent = money(sumOf(today, isSale));
+      document.getElementById('homeTodayCash').textContent = money(sumOf(today, isCash));
+      document.getElementById('homeTodayOnline').textContent = money(sumOf(today, isOnline));
+
+      const overdue = c => (c.promiseDate && c.promiseDate <= t) ? 1 : 0;
+      const rem = customers.filter(c => Number(c.due) > 0).sort((a, b) => overdue(b) - overdue(a) || b.due - a.due).slice(0, 5);
+      document.getElementById('homeReminders').innerHTML = rem.length ? rem.map(c => `
+        <div class="card">
+          <div class="card-row">
+            <div>
+              <div class="c-title clickable-name" onclick="openShopCustomerDetails('${c.phone}')">${c.name}</div>
+              <div class="c-sub">📞 ${c.phone}${c.promiseDate ? ` • 📅 वादा: ${formatDisplayDate(c.promiseDate)}${overdue(c) ? ' ⏰' : ''}` : ''}</div>
+            </div>
+            <div style="font-size:18px; font-weight:800; color:#e11d48;">₹${c.due}</div>
+          </div>
+          <div class="btn-row" style="grid-template-columns:1fr 1fr;">
+            <button class="mini-btn m-blue" onclick="remindCustomer('${c.phone}')">💬 WhatsApp रिमाइंडर</button>
+            <button class="mini-btn m-green" onclick="openJamaModal('${c.phone}')">✓ जमा लिखें</button>
+          </div>
+        </div>`).join('') : `<div class="empty">🎉 अभी किसी से वसूली बाकी नहीं है।</div>`;
+
+      const recent = es.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 10);
+      document.getElementById('homeRecent').innerHTML = buildEntriesHtml(recent, true);
+    }
+
+    /* ===== रिपोर्ट ===== */
+    function inPeriod(d, p) {
+      if (p === 'all') return true;
+      const t = todayISO();
+      return p === 'today' ? d === t : (d || '').slice(0, 7) === t.slice(0, 7);
+    }
+    function setReportPeriod(p) { reportPeriod = p; renderReports(); }
+    const PERIOD_LABEL = { today: 'आज', month: 'इस महीने', all: 'सभी' };
+
+    function reportData() {
+      const es = allEntries().filter(e => inPeriod(e.date, reportPeriod));
+      const itemMap = {};
+      es.filter(isSale).forEach(e => (e.items || []).forEach(it => {
+        const k = it.name + '|' + it.unit;
+        itemMap[k] = itemMap[k] || { name: it.name, unit: it.unit, qty: 0, total: 0 };
+        itemMap[k].qty += Number(it.qty); itemMap[k].total += Number(it.total);
+      }));
+      return {
+        sales: sumOf(es, isSale), cash: sumOf(es, isCash), online: sumOf(es, isOnline),
+        due: customers.reduce((s, c) => s + Number(c.due || 0), 0),
+        defaulters: customers.filter(c => Number(c.due) > 0).sort((a, b) => b.due - a.due).slice(0, 5),
+        topItems: Object.values(itemMap).sort((a, b) => b.total - a.total).slice(0, 5)
+      };
+    }
+
+    function renderReports() {
+      const el = document.getElementById('repSales');
+      if (!el) return;
+      document.getElementById('reportPeriodPills').innerHTML = Object.keys(PERIOD_LABEL).map(k => `<button class="cat-pill ${reportPeriod === k ? 'active' : ''}" onclick="setReportPeriod('${k}')">${PERIOD_LABEL[k]}</button>`).join('');
+      const r = reportData();
+      el.textContent = money(r.sales);
+      document.getElementById('repDue').textContent = money(r.due);
+      document.getElementById('repCash').textContent = money(r.cash);
+      document.getElementById('repOnline').textContent = money(r.online);
+      document.getElementById('repDefaulters').innerHTML = r.defaulters.length
+        ? r.defaulters.map((c, i) => `<div class="rank-row"><span>${i + 1}. ${c.name}</span><strong style="color:#e11d48;">${money(c.due)}</strong></div>`).join('')
+        : `<div class="empty">कोई बकायेदार नहीं</div>`;
+      document.getElementById('repTopItems').innerHTML = r.topItems.length
+        ? r.topItems.map((it, i) => `<div class="rank-row"><span>${i + 1}. ${it.name} (${Math.round(it.qty * 100) / 100} ${it.unit})</span><strong>${money(it.total)}</strong></div>`).join('')
+        : `<div class="empty">इस अवधि में कोई बिक्री नहीं</div>`;
+    }
+
+    function downloadFile(name, text, mime) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type: mime }));
+      a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    function exportCSV() {
+      const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const rows = [['दिनांक', 'ग्राहक', 'मोबाइल', 'प्रकार', 'माध्यम', 'राशि', 'विवरण']];
+      allEntries().filter(e => inPeriod(e.date, reportPeriod)).forEach(e => rows.push([e.date, e.custName, e.custPhone, e.type === 'udhar' ? 'उधार' : 'जमा', e.type === 'jama' ? (e.modeType || 'नगद') : '', e.amount, e.note || '']));
+      downloadFile(`kirana-report-${todayISO()}.csv`, '\uFEFF' + rows.map(r => r.map(q).join(',')).join('\n'), 'text/csv;charset=utf-8');
+    }
+
+    function shareReportWhatsApp() {
+      const r = reportData();
+      const msg = `*${shopConfig.name}* — रिपोर्ट (${PERIOD_LABEL[reportPeriod]})\n\nकुल बिक्री: ${money(r.sales)}\nनगद वसूली: ${money(r.cash)}\nऑनलाइन वसूली: ${money(r.online)}\nकुल बकाया: ${money(r.due)}\n\nटॉप बकायेदार:\n${r.defaulters.map((c, i) => `${i + 1}. ${c.name} — ${money(c.due)}`).join('\n') || '-'}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    /* ===== बैकअप / रिस्टोर ===== */
+    function backupData() {
+      const data = { app: 'kiryana-mitra', date: todayISO(), shop: shopConfig, products, customers: customers.map(c => { const x = { ...c }; delete x.id; return x; }) };
+      downloadFile(`kirana-backup-${todayISO()}.json`, JSON.stringify(data), 'application/json');
+    }
+
+    function restoreData(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async e => {
+        try {
+          const d = JSON.parse(e.target.result);
+          if (d.app !== 'kiryana-mitra') return alert('यह किरयाणा मित्र की बैकअप फ़ाइल नहीं है');
+          if (!confirm(`बैकअप (${d.date || ''}) से ${d.customers.length} ग्राहक व ${d.products.length} सामान रिस्टोर करें? इसी नंबर के पुराने खाते बदल जाएंगे।`)) return;
+          for (const c of d.customers) await db.collection('customers').doc(c.phone).set(c);
+          for (const p of d.products) { const x = { ...p }; const id = x.id; delete x.id; await db.collection('products').doc(id).set(x); }
+          if (d.shop) await db.collection('settings').doc('shop').set(d.shop);
+          alert('रिस्टोर पूरा हुआ ✅');
+        } catch (err) { alert('फ़ाइल पढ़ने में दिक्कत: ' + err.message); }
+      };
+      reader.readAsText(file);
     }
 
     renderSampleShowcase();
