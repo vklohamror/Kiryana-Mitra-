@@ -12,11 +12,11 @@
       --primary-light: #d1fae5;
       --danger: #e11d48;
       --danger-light: #ffe4e6;
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
     }
 
     * {
@@ -30,10 +30,11 @@
     html, body {
       width: 100%;
       max-width: 100vw;
+      min-height: 100vh;
       overflow-x: hidden;
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 86px;
       line-height: 1.4;
     }
 
@@ -41,12 +42,12 @@
       overflow: hidden;
     }
 
-    /* Header */
+    /* Full-width Header */
     .app-header {
       background: linear-gradient(135deg, #059669 0%, #047857 100%);
       color: #ffffff;
-      padding: 13px 14px;
-      border-radius: 0 0 20px 20px;
+      padding: 13px 12px;
+      border-radius: 0 0 18px 18px;
       box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
       position: sticky;
       top: 0;
@@ -55,7 +56,7 @@
     }
 
     .header-inner {
-      max-width: 640px;
+      width: 100%;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -79,20 +80,20 @@
       color: #ffffff; padding: 7px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
 
+    /* Full-width responsive container */
     .container {
       width: 100%;
-      max-width: 640px;
       margin: 0 auto;
-      padding: 12px 14px;
+      padding: 10px;
     }
 
-    /* Login Screen (Right below header) */
+    /* Login Card directly below Header */
     .login-card {
       background: #ffffff;
-      border-radius: 18px;
-      padding: 16px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      border-radius: 16px;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
     }
 
@@ -100,17 +101,17 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       background: #f1f5f9;
       padding: 4px;
-      border-radius: 11px;
+      border-radius: 10px;
     }
 
     .role-tab {
       border: none;
-      padding: 10px 8px;
+      padding: 9px 6px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       background: transparent;
@@ -123,19 +124,20 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
 
-    /* Compact Sample Showcase below Login */
+    /* Compact 4-item Sample Showcase */
     .compact-showcase {
       background: #ffffff;
-      border-radius: 18px;
-      padding: 12px;
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 10px;
       border: 1px solid var(--border);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
     .cat-pills {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      flex-wrap: wrap;
       margin-bottom: 10px;
     }
 
@@ -143,11 +145,15 @@
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #334155;
-      padding: 5px 10px;
+      padding: 6px 4px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .cat-pill.active {
@@ -159,27 +165,28 @@
     .sample-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
 
     .sample-card {
-      border: 1px solid var(--border);
-      border-radius: 13px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
       overflow: hidden;
-      background: #ffffff;
+      background: #f8fafc;
       cursor: pointer;
     }
 
     .sample-img {
       width: 100%;
-      height: 82px;
+      height: 88px;
       object-fit: cover;
       display: block;
       background: #e2e8f0;
     }
 
     .sample-info {
-      padding: 7px 9px;
+      padding: 7px 8px;
+      background: #ffffff;
     }
 
     .sample-title {
@@ -206,10 +213,57 @@
       color: var(--primary-dark);
     }
 
+    /* Quick Ledger Preview Card to fill lower page area cleanly */
+    .ledger-preview-panel {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .ledger-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .quick-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .quick-tile {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .quick-tile strong {
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .quick-tile span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
     /* Summary Cards */
-    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .sum-card {
-      background: var(--card); border-radius: 15px; padding: 13px; border: 1px solid var(--border);
+      background: var(--card); border-radius: 14px; padding: 12px; border: 1px solid var(--border);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); position: relative; overflow: hidden;
     }
     .sum-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
@@ -218,14 +272,14 @@
     .sum-blue::before { background: #0284c7; }
     .sum-amber::before { background: #d97706; }
     .sum-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
-    .sum-val { font-size: 19px; font-weight: 800; }
+    .sum-val { font-size: 18px; font-weight: 800; }
     .txt-red { color: var(--danger); }
     .txt-green { color: var(--primary); }
     .txt-blue { color: #0284c7; }
     .txt-amber { color: #b45309; }
 
     /* Quick Bar */
-    .quick-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .quick-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .q-btn {
       border: none; border-radius: 12px; padding: 12px 10px; font-size: 13.5px; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; color: #fff;
@@ -235,13 +289,13 @@
 
     /* Inputs & Cards */
     .search-input {
-      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--border);
-      background: #ffffff; font-size: 14px; margin-bottom: 12px; outline: none;
+      width: 100%; padding: 11px 12px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: #ffffff; font-size: 14px; margin-bottom: 10px; outline: none;
     }
     .search-input:focus { border-color: var(--primary); }
 
     .card {
-      background: var(--card); border-radius: 15px; padding: 13px; margin-bottom: 11px;
+      background: var(--card); border-radius: 14px; padding: 12px; margin-bottom: 10px;
       border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
     .clickable-name { cursor: pointer; color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; }
@@ -251,7 +305,7 @@
 
     /* Shop & Customer Avatars */
     .shop-banner {
-      background: #ffffff; border-radius: 15px; padding: 12px; margin-bottom: 12px;
+      background: #ffffff; border-radius: 14px; padding: 11px; margin-bottom: 10px;
       border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .shop-banner-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
@@ -285,14 +339,14 @@
     .b-red { background: var(--danger-light); color: var(--danger); }
     .b-green { background: var(--primary-light); color: var(--primary-dark); }
 
-    .btn-row { display: flex; gap: 6px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .btn-row { display: flex; gap: 6px; margin-top: 10px; padding-top: 9px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
     .mini-btn { padding: 7px 9px; border-radius: 9px; border: none; font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .m-red { background: var(--danger-light); color: var(--danger); }
     .m-green { background: var(--primary-light); color: var(--primary-dark); }
     .m-blue { background: #e0f2fe; color: #0369a1; }
     .m-gray { background: #f1f5f9; color: #475569; }
 
-    /* Footer Bottom Navigation (All 5 menus cleanly fitted) */
+    /* Always-available Footer Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -304,8 +358,8 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       padding: 6px 2px 8px;
-      z-index: 40;
-      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+      z-index: 45;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
     }
     .nav-item {
       background: none;
@@ -340,17 +394,16 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       z-index: 9999;
     }
     .overlay.show { display: flex; }
     .sheet {
       background: #ffffff;
       width: 100%;
-      max-width: 540px;
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 16px;
-      max-height: 84vh;
+      max-height: 85vh;
       overflow-y: auto;
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
       animation: sheetPop 0.18s ease-out;
@@ -362,7 +415,7 @@
     .sheet-head {
       display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
       position: sticky; top: -16px; background: #ffffff; padding: 2px 0 10px; z-index: 2;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e8f0;
     }
     .sheet-head h3 { font-size: 16.5px; font-weight: 800; }
     .close-x { width: 32px; height: 32px; border-radius: 50%; border: none; background: #f1f5f9; font-size: 16px; cursor: pointer; font-weight: 700; }
@@ -376,7 +429,7 @@
 
     .logo-upload-box {
       display: flex; align-items: center; gap: 12px; background: #f8fafc;
-      padding: 10px; border-radius: 14px; border: 1px solid var(--border);
+      padding: 10px; border-radius: 14px; border: 1px solid #e2e8f0;
     }
 
     .crop-stage-wrap { display: flex; justify-content: center; margin: 10px 0 12px; }
@@ -387,11 +440,11 @@
     .zoom-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
     .zoom-row input[type="range"] { flex: 1; accent-color: var(--primary); }
 
-    .item-builder { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 12px; }
+    .item-builder { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px; margin-bottom: 12px; }
     .builder-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .added-chip {
       display: flex; justify-content: space-between; align-items: center; background: #ffffff;
-      padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; font-size: 12.5px;
+      padding: 7px 10px; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 6px; font-size: 12.5px;
     }
 
     .save-btn {
@@ -401,16 +454,16 @@
 
     .passbook-item {
       background: #ffffff; border-radius: 14px; padding: 12px; margin-bottom: 10px;
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
     }
     .pb-items-list {
-      margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1;
       font-size: 12.5px; color: #334155;
     }
     .pb-line { display: flex; justify-content: space-between; padding: 2px 0; }
 
     .cust-profile-box {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 14px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;
       padding: 12px; margin-bottom: 12px; font-size: 13px;
     }
     .cust-profile-box p { margin-bottom: 4px; color: #1e293b; }
@@ -443,7 +496,7 @@
     </div>
   </header>
 
-  <!-- SCREEN 1: LOGIN RIGHT BELOW HEADER + COMPACT SAMPLE SHOWCASE -->
+  <!-- SCREEN 1: LOGIN + SAMPLE SHOWCASE + QUICK LEDGER ACTIONS -->
   <main class="container" id="screen-login">
     <div class="login-card">
       <div class="role-tabs">
@@ -474,7 +527,7 @@
       </div>
     </div>
 
-    <!-- केवल 4 उदाहरण कार्ड्स (कैटेगरी अनुसार, बिना अतिरिक्त पेज लंबा किए) -->
+    <!-- केवल 4 उदाहरण कार्ड्स -->
     <div class="compact-showcase">
       <div class="cat-pills" id="sampleCatPills">
         <button class="cat-pill active" onclick="setSampleCat('all', this)">सभी</button>
@@ -483,6 +536,32 @@
         <button class="cat-pill" onclick="setSampleCat('care', this)">चाय-सफ़ाई</button>
       </div>
       <div class="sample-grid" id="sampleShowcaseGrid"></div>
+    </div>
+
+    <!-- खाता व प्रोफाइल त्वरित विकल्प -->
+    <div class="ledger-preview-panel">
+      <div class="ledger-preview-head">
+        <span>खाता व प्रोफाइल सुविधाएं</span>
+        <span style="font-size:11px; color:var(--muted);">लॉगिन / पिन से खुलें</span>
+      </div>
+      <div class="quick-mini-grid">
+        <button class="quick-tile" onclick="promptShopSection('profiles')">
+          <strong>👥 ग्राहक प्रोफाइल</strong>
+          <span>प्रोफाइल एडिट, फोटो व बकाया</span>
+        </button>
+        <button class="quick-tile" onclick="promptShopSection('given')">
+          <strong>🛒 खरीदे / दिए सामान</strong>
+          <span>उधार सामान व बिल सूची</span>
+        </button>
+        <button class="quick-tile" onclick="promptShopSection('payments')">
+          <strong>💳 नगद व ऑनलाइन जमा</strong>
+          <span>भुगतान दिनांक व रसीद</span>
+        </button>
+        <button class="quick-tile" onclick="promptShopSection('rates')">
+          <strong>🏷️ रेट लिस्ट व प्रोफाइल</strong>
+          <span>सामान रेट व दुकान सेटिंग</span>
+        </button>
+      </div>
     </div>
   </main>
 
@@ -544,7 +623,7 @@
             <div class="shop-meta-addr" id="bannerShopAddress"></div>
           </div>
         </div>
-        <button class="mini-btn m-green" onclick="openShopProfileModal()">✏️ एडिट</button>
+        <button class="mini-btn m-green" onclick="openShopProfileModal()">✏️ प्रोफाइल एडिट</button>
       </div>
 
       <div class="summary-grid">
@@ -621,26 +700,26 @@
       <input type="text" class="search-input" id="adminSearchProd" placeholder="सामान का नाम खोजें..." oninput="renderAdminProducts()" />
       <div id="adminProductsList"></div>
     </section>
-
-    <!-- Footer Bottom Navigation (All 5 menus) -->
-    <nav class="bottom-nav">
-      <button class="nav-item active" onclick="switchShopTab('home', this)">
-        <span class="ico">🏠</span><span>होम</span>
-      </button>
-      <button class="nav-item" onclick="switchShopTab('profiles', this)">
-        <span class="ico">👥</span><span>ग्राहक</span>
-      </button>
-      <button class="nav-item" onclick="switchShopTab('given', this)">
-        <span class="ico">🛒</span><span>सामान</span>
-      </button>
-      <button class="nav-item" onclick="switchShopTab('payments', this)">
-        <span class="ico">💳</span><span>भुगतान</span>
-      </button>
-      <button class="nav-item" onclick="switchShopTab('rates', this)">
-        <span class="ico">🏷️</span><span>रेट लिस्ट</span>
-      </button>
-    </nav>
   </main>
+
+  <!-- Always-visible Footer Bottom Navigation -->
+  <nav class="bottom-nav" id="mainFooterNav">
+    <button class="nav-item active" id="fnav-home" onclick="handleFooterNav('home', this)">
+      <span class="ico">🏠</span><span>होम</span>
+    </button>
+    <button class="nav-item" id="fnav-profiles" onclick="handleFooterNav('profiles', this)">
+      <span class="ico">👥</span><span>ग्राहक</span>
+    </button>
+    <button class="nav-item" id="fnav-given" onclick="handleFooterNav('given', this)">
+      <span class="ico">🛒</span><span>सामान</span>
+    </button>
+    <button class="nav-item" id="fnav-payments" onclick="handleFooterNav('payments', this)">
+      <span class="ico">💳</span><span>भुगतान</span>
+    </button>
+    <button class="nav-item" id="fnav-rates" onclick="handleFooterNav('rates', this)">
+      <span class="ico">🏷️</span><span>रेट लिस्ट</span>
+    </button>
+  </nav>
 
   <!-- MODALS -->
   <div class="overlay" id="modalSampleDetail" onclick="handleOverlayClick(event, 'modalSampleDetail')">
@@ -842,9 +921,10 @@
     let products = [];
     let currentBillItems = [];
     let activeCustomerPhone = null;
+    let isShopLoggedIn = false;
     let selectedSampleCat = 'all';
+    let pendingShopTab = 'home';
 
-    // केवल 4 उदाहरण आइटम ताकि पेज बिना अतिरिक्त स्क्रॉल के कॉम्पैक्ट दिखे
     const sampleShowcaseItems = [
       { id: 'ex1', cat: 'ration', label: 'राशन', name: 'गेहूँ का आटा', unit: '1 किग्रा', price: 36, img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=75' },
       { id: 'ex2', cat: 'oil', label: 'तेल-मसाले', name: 'सरसों तेल', unit: '1 लीटर', price: 145, img: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=75' },
@@ -885,11 +965,50 @@
       if (!item) return;
       document.getElementById('sampleDetailTitle').textContent = item.name;
       document.getElementById('sampleDetailBody').innerHTML = `
-        <img src="${item.img}" alt="${item.name}" style="width:100%;height:160px;object-fit:cover;border-radius:12px;margin-bottom:10px;" />
+        <img src="${item.img}" alt="${item.name}" style="width:100%;height:165px;object-fit:cover;border-radius:12px;margin-bottom:10px;" />
         <p style="font-size:13px;color:var(--muted);">उदाहरण श्रेणी: <strong>${item.label}</strong> • पैकिंग: <strong>${item.unit}</strong></p>
         <p style="font-size:18px;font-weight:800;color:var(--primary-dark);margin-top:6px;">उदाहरण दर: ₹${item.price}</p>
       `;
       openSheet('modalSampleDetail');
+    }
+
+    function promptShopSection(tabName) {
+      pendingShopTab = tabName;
+      switchLoginRole('shop');
+      document.getElementById('loginShopPin').focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setActiveFooterButton(tabName) {
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('fnav-' + tabName);
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function handleFooterNav(tabName, btnEl) {
+      if (isShopLoggedIn) {
+        document.getElementById('screen-login').classList.add('hidden');
+        document.getElementById('screen-customer').classList.add('hidden');
+        document.getElementById('screen-shop').classList.remove('hidden');
+        switchShopTab(tabName);
+        return;
+      }
+      if (activeCustomerPhone) {
+        if (tabName === 'home') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          alert('ग्राहक पासबुक में आपका पूरा खाता, सामान और भुगतान नीचे दिख रहा है।');
+        }
+        return;
+      }
+      pendingShopTab = tabName;
+      if (tabName === 'home') {
+        switchLoginRole('customer');
+      } else {
+        switchLoginRole('shop');
+      }
+      setActiveFooterButton(tabName);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     const defaultKiranaItems = [
@@ -993,6 +1112,7 @@
       if (!cust) return alert('इस मोबाइल नंबर से कोई खाता नहीं मिला। कृपया दुकानदार से अपना नंबर जुड़वाएं।');
 
       activeCustomerPhone = phone;
+      isShopLoggedIn = false;
       document.getElementById('screen-login').classList.add('hidden');
       document.getElementById('screen-customer').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
@@ -1003,17 +1123,24 @@
       const pin = document.getElementById('loginShopPin').value.trim();
       if (pin !== (shopConfig.pin || '1234')) return alert('गलत पिन! कृपया सही दुकानदार पिन डालें।');
 
+      isShopLoggedIn = true;
+      activeCustomerPhone = null;
       document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-customer').classList.add('hidden');
       document.getElementById('screen-shop').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
+      switchShopTab(pendingShopTab || 'home');
     }
 
     function logout() {
       activeCustomerPhone = null;
+      isShopLoggedIn = false;
+      pendingShopTab = 'home';
       document.getElementById('screen-customer').classList.add('hidden');
       document.getElementById('screen-shop').classList.add('hidden');
       document.getElementById('logoutBtn').classList.add('hidden');
       document.getElementById('screen-login').classList.remove('hidden');
+      setActiveFooterButton('home');
       renderSampleShowcase();
     }
 
@@ -1222,12 +1349,12 @@
       openSheet('modalShopHist');
     }
 
-    function switchShopTab(tab, btn) {
+    function switchShopTab(tab) {
+      pendingShopTab = tab;
       ['home', 'profiles', 'given', 'payments', 'rates'].forEach(t => {
         document.getElementById('shop-tab-' + t).classList.toggle('hidden', tab !== t);
       });
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      btn.classList.add('active');
+      setActiveFooterButton(tab);
     }
 
     function openNewCustomerModal(editPhone = null) {
