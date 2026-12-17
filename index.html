@@ -136,6 +136,9 @@
     .row .amt{font-size:15px;font-weight:800;text-align:right;flex-shrink:0}
     .ico-btn{width:40px;height:40px;border-radius:11px;border:none;font-size:17px;font-weight:800;cursor:pointer;flex-shrink:0}
     .tx-ico{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+    .menu-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:none;border-bottom:1px solid #eef2f6;background:#fff;font-size:15.5px;font-weight:800;text-align:left;cursor:pointer;color:var(--text)}
+    .menu-item:last-child{border-bottom:none}
+    .menu-item i{font-style:normal;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
   </style>
 </head>
 <body>
@@ -169,13 +172,34 @@
       </div>
       <div id="formCustLogin">
         <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">अपना रजिस्टर्ड मोबाइल नंबर डालें और अपना पूरा उधार खाता, सामान की लिस्ट, रेट और जमा भुगतान दिनांक देखें:</p>
+        <div class="f-group"><label>दुकानदार का मोबाइल नंबर (10 अंक) *</label><input type="tel" id="loginCustShop" placeholder="दुकान का नंबर" maxlength="10" inputmode="numeric" /></div>
         <div class="f-group"><label>आपका मोबाइल नंबर (10 अंक) *</label><input type="tel" id="loginCustPhone" placeholder="जैसे: 9876543210" maxlength="10" /></div>
         <button class="save-btn" onclick="loginAsCustomer()">मेरा खाता देखें (पासबुक)</button>
       </div>
       <div id="formShopLogin" class="hidden">
-        <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">दुकानदार डैशबोर्ड खोलने के लिए अपना पिन डालें (डिफ़ॉल्ट पिन: <strong>1234</strong>):</p>
-        <div class="f-group"><label>दुकानदार सुरक्षा पिन (PIN) *</label><input type="password" id="loginShopPin" placeholder="****" maxlength="6" /></div>
-        <button class="save-btn" onclick="loginAsShopkeeper()">दुकानदार खाता खोलें</button>
+        <div class="seg">
+          <button id="segLogin" class="on" onclick="setShopAuthMode('login')">🔑 लॉगिन</button>
+          <button id="segSignup" onclick="setShopAuthMode('signup')">➕ नया अकाउंट</button>
+        </div>
+
+        <div id="shopLoginBox">
+          <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">अपने रजिस्टर्ड मोबाइल नंबर और सुरक्षा पिन से दुकानदार खाता खोलें:</p>
+          <div class="f-group"><label>दुकानदार मोबाइल नंबर (10 अंक) *</label><input type="tel" id="loginShopPhone" placeholder="जैसे: 9876543210" maxlength="10" inputmode="numeric" /></div>
+          <div class="f-group"><label>सुरक्षा पिन (PIN) *</label><input type="password" id="loginShopPin" placeholder="4 से 6 अंक" maxlength="6" inputmode="numeric" /></div>
+          <button class="save-btn" onclick="loginAsShopkeeper()">🔓 दुकानदार खाता खोलें</button>
+          <p style="font-size:12px; color:var(--muted); margin-top:10px; text-align:center;">खाता नहीं है? ऊपर "नया अकाउंट" दबाएं।</p>
+        </div>
+
+        <div id="shopSignupBox" class="hidden">
+          <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">अपने मोबाइल नंबर से अपनी दुकान का नया अकाउंट बनाएं। यही नंबर आपकी लॉगिन आईडी होगा।</p>
+          <div class="f-group"><label>दुकान का नाम *</label><input type="text" id="signShopName" /></div>
+          <div class="f-group"><label>दुकानदार का नाम *</label><input type="text" id="signOwner" /></div>
+          <div class="f-group"><label>मोबाइल नंबर (10 अंक) *</label><input type="tel" id="signPhone" maxlength="10" inputmode="numeric" /></div>
+          <div class="f-group"><label>सुरक्षा पिन बनाएं (4 से 6 अंक) *</label><input type="password" id="signPin" maxlength="6" inputmode="numeric" /></div>
+          <div class="f-group"><label>पिन दोबारा लिखें *</label><input type="password" id="signPin2" maxlength="6" inputmode="numeric" /></div>
+          <div class="f-group hidden" id="legacyRow"><label style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" id="signLegacy" style="width:22px; height:22px; flex-shrink:0;" /> पुराना डेटा (मौजूदा ग्राहक, सामान और रेट) इसी अकाउंट में लाएं — अगर यह मेरी पुरानी दुकान है</label></div>
+          <button class="save-btn" onclick="createShopAccount()">✅ अकाउंट बनाएं</button>
+        </div>
       </div>
     </div>
 
@@ -393,9 +417,9 @@
       </div>
       <div class="f-group"><label>दुकान का नाम *</label><input type="text" id="profShopName" /></div>
       <div class="f-group"><label>दुकानदार का नाम *</label><input type="text" id="profOwnerName" /></div>
-      <div class="f-group"><label>मोबाइल नंबर *</label><input type="tel" id="profPhone" maxlength="10" /></div>
+      <div class="f-group"><label>मोबाइल नंबर (अकाउंट आईडी)</label><input type="tel" id="profPhone" maxlength="10" disabled /></div>
       <div class="f-group"><label>पता *</label><textarea id="profAddress" rows="2"></textarea></div>
-      <div class="f-group"><label>दुकानदार सुरक्षा पिन (PIN)</label><input type="text" id="profPin" maxlength="6" /></div>
+      <div class="f-group"><label>नया सुरक्षा पिन (बदलना हो तभी भरें, 4 से 6 अंक)</label><input type="password" id="profPin" maxlength="6" inputmode="numeric" placeholder="खाली = पिन वही रहेगा" /></div>
       <button class="save-btn" onclick="saveShopProfile()">प्रोफ़ाइल सेव करें</button>
     </div>
   </div>
@@ -510,6 +534,13 @@
     </div>
   </div>
 
+  <div class="overlay" id="modalCustMenu" onclick="handleOverlayClick(event, 'modalCustMenu')">
+    <div class="sheet">
+      <div class="sheet-head"><h3 id="custMenuTitle">ग्राहक विकल्प</h3><button class="close-x" onclick="closeSheet('modalCustMenu')">✕</button></div>
+      <div id="custMenuBody"></div>
+    </div>
+  </div>
+
   <div class="overlay" id="modalShopHist" onclick="handleOverlayClick(event, 'modalShopHist')">
     <div class="sheet">
       <div class="sheet-head"><h3 id="shopHistTitle">ग्राहक प्रोफ़ाइल व पूरा हिसाब</h3><button class="close-x" onclick="closeSheet('modalShopHist')">✕</button></div>
@@ -539,7 +570,7 @@
     // ऑफलाइन भी चले: इंटरनेट न होने पर भी डेटा दिखे व सेव हो, नेट आने पर अपने आप सिंक हो
     db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
 
-    let shopConfig = { name: 'किरयाणा मित्र', ownerName: '', phone: '', address: '', logoUrl: '', pin: '1234' };
+    let shopConfig = { name: 'किरयाणा मित्र', ownerName: '', phone: '', address: '', logoUrl: '' };
     let tempLogoUrl = '';
     let tempCustPhotoUrl = '';
     let cropTargetType = 'shop';
@@ -615,7 +646,7 @@
     function promptShopSection(tabName) {
       pendingShopTab = tabName;
       switchLoginRole('shop');
-      document.getElementById('loginShopPin').focus();
+      document.getElementById('loginShopPhone').focus();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -697,18 +728,26 @@
       document.getElementById('pbShopAddress').textContent = shopConfig.address ? `📍 ${shopConfig.address}` : '';
     }
 
-    db.collection('settings').doc('shop').onSnapshot(doc => {
-      if (doc.exists) { shopConfig = { ...shopConfig, ...doc.data() }; applyShopProfileUI(); }
-      else { db.collection('settings').doc('shop').set(shopConfig); }
-    });
+    /* ===== अकाउंट व डेटा: हर दुकान का डेटा shops/{मोबाइल}/... में ===== */
+    let currentShop = null;
+    let unsubs = [];
+    let pinFails = 0, lockUntil = 0;
+    const shopDoc = () => db.collection('shops').doc(currentShop);
+    const C = name => shopDoc().collection(name);
+    const authDoc = () => shopDoc().collection('private').doc('auth');
+    const cleanPhone = v => (v || '').replace(/\D/g, '').slice(-10);
+    const DEFAULT_SHOP = { name: 'किरयाणा मित्र', ownerName: '', phone: '', address: '', logoUrl: '' };
 
-    db.collection('products').onSnapshot(snap => {
-      if (snap.empty) { defaultKiranaItems.forEach(item => db.collection('products').doc(item.id).set(item)); }
-      else { products = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminProducts(); }
-    });
+    async function hashPin(phone, pin) {
+      try {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('km|' + phone + '|' + pin));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (e) { return 'plain:' + pin; }
+    }
 
-    db.collection('customers').onSnapshot(snap => {
-      customers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    function detachListeners() { unsubs.forEach(f => { try { f(); } catch (e) {} }); unsubs = []; }
+
+    function onCustomersChanged() {
       renderAdminCustomers();
       renderCustomerProfilesTab();
       renderGivenItemsTab();
@@ -716,14 +755,119 @@
       renderHomeExtras();
       renderReports();
       if (activeCustomerPhone) renderCustomerPassbook(activeCustomerPhone);
-    });
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const sharedPhone = urlParams.get('phone');
-    if (sharedPhone) {
-      document.getElementById('loginCustPhone').value = sharedPhone;
-      setTimeout(() => loginAsCustomer(), 800);
     }
+
+    function listenShop(role) {
+      detachListeners();
+      unsubs.push(shopDoc().onSnapshot(doc => {
+        if (doc.exists) { shopConfig = { ...shopConfig, ...doc.data() }; applyShopProfileUI(); }
+      }));
+      if (role === 'shop') {
+        unsubs.push(C('products').onSnapshot(snap => {
+          if (snap.empty) {
+            if (!snap.metadata.fromCache) defaultKiranaItems.forEach(item => C('products').doc(item.id).set(item));
+          } else { products = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderAdminProducts(); }
+        }));
+        unsubs.push(C('customers').onSnapshot(snap => {
+          customers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          onCustomersChanged();
+        }));
+      } else {
+        unsubs.push(C('customers').doc(activeCustomerPhone).onSnapshot(d => {
+          customers = d.exists ? [{ id: d.id, ...d.data() }] : [];
+          onCustomersChanged();
+        }));
+      }
+    }
+
+    async function startShopSession(phone) {
+      currentShop = phone;
+      activeCustomerPhone = null;
+      isShopLoggedIn = true;
+      customers = []; products = [];
+      shopConfig = { ...DEFAULT_SHOP, phone };
+      listenShop('shop');
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-customer').classList.add('hidden');
+      document.getElementById('screen-shop').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      switchShopTab(pendingShopTab || 'home');
+    }
+
+    function setShopAuthMode(mode) {
+      document.getElementById('segLogin').classList.toggle('on', mode === 'login');
+      document.getElementById('segSignup').classList.toggle('on', mode === 'signup');
+      document.getElementById('shopLoginBox').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('shopSignupBox').classList.toggle('hidden', mode !== 'signup');
+      if (mode === 'signup') checkLegacyData();
+    }
+
+    async function checkLegacyData() {
+      const row = document.getElementById('legacyRow');
+      try {
+        const l = await db.collection('settings').doc('legacy').get();
+        if (l.exists && l.data().claimedBy) return;
+        const cs = await db.collection('customers').limit(1).get();
+        if (!cs.empty) row.classList.remove('hidden');
+      } catch (e) {}
+    }
+
+    async function migrateLegacy(phone) {
+      const target = db.collection('shops').doc(phone);
+      for (const name of ['customers', 'products']) {
+        const snap = await db.collection(name).get();
+        let batch = db.batch(), n = 0;
+        for (const d of snap.docs) {
+          batch.set(target.collection(name).doc(d.id), d.data());
+          if (++n % 400 === 0) { await batch.commit(); batch = db.batch(); }
+        }
+        await batch.commit();
+      }
+      const old = await db.collection('settings').doc('shop').get();
+      if (old.exists) await target.set({ logoUrl: old.data().logoUrl || '', address: old.data().address || '' }, { merge: true });
+      await db.collection('settings').doc('legacy').set({ claimedBy: phone, at: Date.now() });
+    }
+
+    async function createShopAccount() {
+      const name = document.getElementById('signShopName').value.trim();
+      const owner = document.getElementById('signOwner').value.trim();
+      const phone = cleanPhone(document.getElementById('signPhone').value);
+      const pin = document.getElementById('signPin').value.trim();
+      const pin2 = document.getElementById('signPin2').value.trim();
+      const wantLegacy = document.getElementById('signLegacy').checked && !document.getElementById('legacyRow').classList.contains('hidden');
+      if (!name || !owner) return alert('दुकान का नाम और दुकानदार का नाम लिखें');
+      if (phone.length < 10) return alert('कृपया 10 अंकों का सही मोबाइल नंबर डालें');
+      if (!/^\d{4,6}$/.test(pin)) return alert('पिन 4 से 6 अंकों का होना चाहिए');
+      if (pin !== pin2) return alert('दोनों पिन एक जैसे नहीं हैं');
+      try {
+        const ref = db.collection('shops').doc(phone);
+        const existing = await ref.get();
+        if (existing.exists) return alert('इस मोबाइल नंबर से अकाउंट पहले से बना है। कृपया "लॉगिन" करें।');
+        await ref.set({ name, ownerName: owner, phone, address: '', logoUrl: '', createdAt: Date.now() });
+        await ref.collection('private').doc('auth').set({ pinHash: await hashPin(phone, pin) });
+        if (wantLegacy) await migrateLegacy(phone);
+      } catch (e) { return alert('अकाउंट बनाने में दिक्कत: ' + e.message); }
+      try { localStorage.setItem('km_last_shop', phone); } catch (e) {}
+      ['signShopName', 'signOwner', 'signPhone', 'signPin', 'signPin2'].forEach(id => document.getElementById(id).value = '');
+      pendingShopTab = 'home';
+      await startShopSession(phone);
+      alert('आपका अकाउंट बन गया ✅');
+    }
+
+    try { const last = localStorage.getItem('km_last_shop'); if (last) document.getElementById('loginShopPhone').value = last; } catch (e) {}
+
+    /* ग्राहक लिंक: ?shop=दुकान_नंबर&phone=ग्राहक_नंबर (पुराने ?phone= लिंक भी चलेंगे अगर पुराना डेटा अकाउंट में लाया गया हो) */
+    (async function openSharedLink() {
+      const q = new URLSearchParams(window.location.search);
+      const sharedPhone = q.get('phone');
+      if (!sharedPhone) return;
+      let shop = q.get('shop');
+      if (!shop) {
+        try { const l = await db.collection('settings').doc('legacy').get(); shop = l.exists ? l.data().claimedBy : ''; } catch (e) {}
+      }
+      document.getElementById('loginCustPhone').value = sharedPhone;
+      if (shop) { document.getElementById('loginCustShop').value = shop; loginAsCustomer(); }
+    })();
 
     function switchLoginRole(role) {
       document.getElementById('tabRoleCust').classList.toggle('active', role === 'customer');
@@ -732,35 +876,57 @@
       document.getElementById('formShopLogin').classList.toggle('hidden', role !== 'shop');
     }
 
-    function loginAsCustomer() {
-      const phone = document.getElementById('loginCustPhone').value.replace(/\D/g, '').slice(-10);
+    async function loginAsCustomer() {
+      const shop = cleanPhone(document.getElementById('loginCustShop').value);
+      const phone = cleanPhone(document.getElementById('loginCustPhone').value);
+      if (shop.length < 10) return alert('कृपया दुकानदार का 10 अंकों का मोबाइल नंबर डालें');
       if (phone.length < 10) return alert('कृपया 10 अंकों का सही मोबाइल नंबर डालें');
-      const cust = customers.find(c => c.phone === phone);
-      if (!cust) return alert('इस मोबाइल नंबर से कोई खाता नहीं मिला। कृपया दुकानदार से अपना नंबर जुड़वाएं।');
+      try {
+        const sd = await db.collection('shops').doc(shop).get();
+        if (!sd.exists) return alert('इस दुकानदार नंबर से कोई दुकान नहीं मिली। कृपया दुकानदार से सही नंबर पूछें।');
+        const cd = await db.collection('shops').doc(shop).collection('customers').doc(phone).get();
+        if (!cd.exists) return alert('इस मोबाइल नंबर से कोई खाता नहीं मिला। कृपया दुकानदार से अपना नंबर जुड़वाएं।');
+      } catch (e) { return alert('इंटरनेट/सर्वर की दिक्कत। कुछ देर बाद कोशिश करें।'); }
+      currentShop = shop;
       activeCustomerPhone = phone;
       isShopLoggedIn = false;
+      customers = [];
+      shopConfig = { ...DEFAULT_SHOP, phone: shop };
+      listenShop('customer');
       document.getElementById('screen-login').classList.add('hidden');
       document.getElementById('screen-customer').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
-      renderCustomerPassbook(phone);
     }
 
-    function loginAsShopkeeper() {
+    async function loginAsShopkeeper() {
+      const phone = cleanPhone(document.getElementById('loginShopPhone').value);
       const pin = document.getElementById('loginShopPin').value.trim();
-      if (pin !== (shopConfig.pin || '1234')) return alert('गलत पिन! कृपया सही दुकानदार पिन डालें।');
-      isShopLoggedIn = true;
-      activeCustomerPhone = null;
-      document.getElementById('screen-login').classList.add('hidden');
-      document.getElementById('screen-customer').classList.add('hidden');
-      document.getElementById('screen-shop').classList.remove('hidden');
-      document.getElementById('logoutBtn').classList.remove('hidden');
-      switchShopTab(pendingShopTab || 'home');
+      if (phone.length < 10) return alert('कृपया 10 अंकों का मोबाइल नंबर डालें');
+      if (!/^\d{4,6}$/.test(pin)) return alert('पिन 4 से 6 अंकों का होना चाहिए');
+      if (Date.now() < lockUntil) return alert(`बहुत ज़्यादा गलत कोशिशें हुईं। ${Math.ceil((lockUntil - Date.now()) / 1000)} सेकंड बाद दोबारा कोशिश करें।`);
+      let a;
+      try { a = await db.collection('shops').doc(phone).collection('private').doc('auth').get(); }
+      catch (e) { return alert('इंटरनेट/सर्वर की दिक्कत। कुछ देर बाद कोशिश करें।'); }
+      if (!a.exists) return alert('इस मोबाइल नंबर से कोई अकाउंट नहीं मिला। "नया अकाउंट" दबाकर अकाउंट बनाएं।');
+      if (a.data().pinHash !== await hashPin(phone, pin)) {
+        if (++pinFails >= 5) { lockUntil = Date.now() + 30000; pinFails = 0; }
+        return alert('गलत पिन! कृपया सही दुकानदार पिन डालें।');
+      }
+      pinFails = 0;
+      try { localStorage.setItem('km_last_shop', phone); } catch (e) {}
+      document.getElementById('loginShopPin').value = '';
+      await startShopSession(phone);
     }
 
     function logout() {
+      detachListeners();
+      currentShop = null;
+      customers = []; products = [];
       activeCustomerPhone = null;
       isShopLoggedIn = false;
       pendingShopTab = 'home';
+      shopConfig = { ...DEFAULT_SHOP };
+      applyShopProfileUI();
       document.getElementById('screen-customer').classList.add('hidden');
       document.getElementById('screen-shop').classList.add('hidden');
       document.getElementById('logoutBtn').classList.add('hidden');
@@ -877,7 +1043,7 @@
       document.getElementById('profOwnerName').value = shopConfig.ownerName || '';
       document.getElementById('profPhone').value = shopConfig.phone || '';
       document.getElementById('profAddress').value = shopConfig.address || '';
-      document.getElementById('profPin').value = shopConfig.pin || '1234';
+      document.getElementById('profPin').value = '';
       openSheet('modalShopProfile');
     }
 
@@ -887,15 +1053,16 @@
     async function saveShopProfile() {
       const name = document.getElementById('profShopName').value.trim();
       const ownerName = document.getElementById('profOwnerName').value.trim();
-      const phone = document.getElementById('profPhone').value.replace(/\D/g, '').slice(-10);
       const address = document.getElementById('profAddress').value.trim();
-      const pin = document.getElementById('profPin').value.trim() || '1234';
+      const pin = document.getElementById('profPin').value.trim();
       if (!name) return alert('कृपया दुकान का नाम लिखें');
-      const updatedConfig = { name, ownerName, phone, address, logoUrl: tempLogoUrl, pin };
-      await db.collection('settings').doc('shop').set(updatedConfig);
-      shopConfig = updatedConfig;
+      if (pin && !/^\d{4,6}$/.test(pin)) return alert('पिन 4 से 6 अंकों का होना चाहिए');
+      await shopDoc().set({ name, ownerName, address, logoUrl: tempLogoUrl, phone: currentShop }, { merge: true });
+      if (pin) await authDoc().set({ pinHash: await hashPin(currentShop, pin) });
+      shopConfig = { ...shopConfig, name, ownerName, address, logoUrl: tempLogoUrl };
       applyShopProfileUI();
       closeSheet('modalShopProfile');
+      if (pin) alert('पिन बदल गया ✅');
     }
 
     function buildEntriesHtml(entries, showCustName = false) {
@@ -1023,11 +1190,11 @@
         if (!existing) return;
         const updatedData = { ...existing, name, fatherName, phone, address, photoUrl: tempCustPhotoUrl, creditLimit, promiseDate };
         delete updatedData.id;
-        await db.collection('customers').doc(phone).set(updatedData);
-        if (editOrigPhone !== phone) await db.collection('customers').doc(editOrigPhone).delete();
+        await C('customers').doc(phone).set(updatedData);
+        if (editOrigPhone !== phone) await C('customers').doc(editOrigPhone).delete();
       } else {
         if (customers.some(c => c.phone === phone)) return alert('यह मोबाइल नंबर पहले से जुड़ा हुआ है');
-        await db.collection('customers').doc(phone).set({
+        await C('customers').doc(phone).set({
           name, fatherName, phone, address, photoUrl: tempCustPhotoUrl, creditLimit, promiseDate, due: opening, paid: 0,
           entries: opening > 0 ? [{ type: 'udhar', amount: opening, note: 'पुराना बकाया', items: [], date: todayISO() }] : []
         });
@@ -1158,7 +1325,7 @@
       if (paidNow > 0) {
         updatedEntries = [{ type: 'jama', amount: paidNow, modeType: payMode, platform: payMode === 'ऑनलाइन' ? 'ऑनलाइन' : 'नगद', note: 'बिल के समय भुगतान', items: [], date }, ...updatedEntries];
       }
-      await db.collection('customers').doc(phone).update({ due: newDue, paid: Number(cust.paid || 0) + paidNow, entries: updatedEntries });
+      await C('customers').doc(phone).update({ due: newDue, paid: Number(cust.paid || 0) + paidNow, entries: updatedEntries });
       closeSheet('modalUdhar');
     }
 
@@ -1194,7 +1361,7 @@
       if (!cust) return;
       const newDue = Math.max(0, Number(cust.due || 0) - amt);
       const updatedEntries = [{ type: 'jama', amount: amt, modeType, platform, note, items: [], date }, ...(cust.entries || [])];
-      await db.collection('customers').doc(phone).update({ paid: Number(cust.paid || 0) + amt, due: newDue, entries: updatedEntries });
+      await C('customers').doc(phone).update({ paid: Number(cust.paid || 0) + amt, due: newDue, entries: updatedEntries });
       closeSheet('modalJama');
       if (sendReceipt) {
         const msg = `*${shopConfig.name}* — जमा रसीद\n\n${cust.name} जी, आपके ${money(amt)} (${modeType === 'ऑनलाइन' ? platform : 'नगद'}) दिनांक ${formatDisplayDate(date)} को जमा हुए।\nशेष बकाया: ${money(newDue)}\n\nधन्यवाद 🙏`;
@@ -1203,7 +1370,7 @@
     }
 
     function shareCustomerLink(phone, name) {
-      const passbookUrl = `${window.location.href.split('?')[0]}?phone=${phone}`;
+      const passbookUrl = `${window.location.href.split('?')[0]}?shop=${currentShop}&phone=${phone}`;
       const shopInfoLine = [`*${shopConfig.name}*`, shopConfig.ownerName ? `दुकानदार: ${shopConfig.ownerName}` : '', shopConfig.address ? `पता: ${shopConfig.address}` : ''].filter(Boolean).join('\n');
       const msg = `नमस्ते ${name} जी,\n${shopInfoLine}\n\nअपना पूरा उधार खाता, दिया गया सामान, रेट और नगद/ऑनलाइन भुगतान दिनांक देखने के लिए इस लिंक पर क्लिक करें:\n${passbookUrl}`;
       window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank');
@@ -1227,7 +1394,7 @@
     }
 
     async function deleteCustomer(phone) {
-      if (confirm('क्या आप इस ग्राहक का खाता हटाना चाहते हैं?')) await db.collection('customers').doc(phone).delete();
+      if (confirm('क्या आप इस ग्राहक का खाता हटाना चाहते हैं?')) await C('customers').doc(phone).delete();
     }
 
     function openProductModal(prodId = null) {
@@ -1259,18 +1426,57 @@
       const cat = document.getElementById('prodCat').value;
       const rate = parseFloat(document.getElementById('prodRate').value) || 0;
       if (!name || rate <= 0) return alert('सामान का नाम और सही रेट लिखें');
-      await db.collection('products').doc(editId || ('prod_' + Date.now())).set({ name, unit, rate, cat });
+      await C('products').doc(editId || ('prod_' + Date.now())).set({ name, unit, rate, cat });
       closeSheet('modalProd');
     }
 
     async function deleteProduct(id) {
-      if (confirm('क्या आप यह प्रोडक्ट हटाना चाहते हैं?')) await db.collection('products').doc(id).delete();
+      if (confirm('क्या आप यह प्रोडक्ट हटाना चाहते हैं?')) await C('products').doc(id).delete();
     }
 
     function renderAdminCustomers() {
       document.getElementById('adminTotalDue').textContent = money(customers.reduce((t, c) => t + Number(c.due || 0), 0));
       document.getElementById('adminTotalPaid').textContent = money(customers.reduce((t, c) => t + Number(c.paid || 0), 0));
       document.getElementById('adminCustCount').textContent = customers.length;
+    }
+
+    /* ===== ग्राहक कार्ड का ☰ मेन्यू ===== */
+    const CUST_MENU = [
+      ['udhar', '🛒', 'सामान लें (बिल बनाएं)', '#ffe4e6'],
+      ['jama', '✅', 'जमा राशि लिखें', '#d1fae5'],
+      ['hisab', '📋', 'पूरा हिसाब देखें', '#f1f5f9'],
+      ['edit', '✏️', 'प्रोफाइल एडिट', '#f1f5f9'],
+      ['link', '🔗', 'पासबुक लिंक भेजें', '#e0f2fe'],
+      ['call', '📞', 'कॉल करें', '#d1fae5'],
+      ['remind', '💬', 'WhatsApp रिमाइंडर', '#e0f2fe'],
+      ['stmt', '📄', 'स्टेटमेंट भेजें', '#f1f5f9'],
+      ['del', '🗑️', 'ग्राहक डिलीट करें', '#ffe4e6']
+    ];
+
+    function openCustMenu(phone) {
+      const c = customers.find(x => x.phone === phone);
+      if (!c) return;
+      document.getElementById('custMenuTitle').textContent = c.name;
+      document.getElementById('custMenuBody').innerHTML = CUST_MENU.map(([k, ic, label, bg]) =>
+        `<button class="menu-item" style="${k === 'del' ? 'color:#e11d48;' : ''}" onclick="custMenuDo('${k}', '${phone}')"><i style="background:${bg};">${ic}</i>${label}</button>`).join('');
+      openSheet('modalCustMenu');
+    }
+
+    function custMenuDo(action, phone) {
+      const c = customers.find(x => x.phone === phone);
+      if (!c) return;
+      const opensSheet = ['udhar', 'jama', 'hisab', 'edit'].includes(action);
+      if (opensSheet) document.getElementById('modalCustMenu').classList.remove('show');
+      else closeSheet('modalCustMenu');
+      if (action === 'udhar') openUdharModal(phone);
+      else if (action === 'jama') openJamaModal(phone);
+      else if (action === 'hisab') openShopCustomerDetails(phone);
+      else if (action === 'edit') openNewCustomerModal(phone);
+      else if (action === 'link') shareCustomerLink(phone, c.name);
+      else if (action === 'call') location.href = 'tel:' + phone;
+      else if (action === 'remind') remindCustomer(phone);
+      else if (action === 'stmt') statementCustomer(phone);
+      else if (action === 'del') deleteCustomer(phone);
     }
 
     function oldestDueDate(c) {
@@ -1295,10 +1501,10 @@
         return `
           <div class="card">
             <div class="card-row">
-              <div class="card-row" style="justify-content:flex-start; gap:10px;">
+              <div class="card-row" style="justify-content:flex-start; gap:10px; flex:1; min-width:0;">
                 <div class="shop-avatar" style="width:48px; height:48px;">${renderAvatarHtml(c.photoUrl, '👤')}</div>
                 <div>
-                  <div class="c-title clickable-name" onclick="openShopCustomerDetails('${c.phone}')">${c.name}</div>
+                  <div class="c-title clickable-name" onclick="openNewCustomerModal('${c.phone}')">${c.name}</div>
                   <div class="c-sub">👨 पिता का नाम: <strong>${c.fatherName || '-'}</strong></div>
                   <div class="c-sub">📞 मोबाइल: <strong>${c.phone}</strong></div>
                   <div class="c-sub">📍 पता: ${c.address || '-'}</div>
@@ -1311,17 +1517,7 @@
                 <div style="font-size:18px; font-weight:800; color:${c.due > 0 ? '#e11d48' : '#059669'};">₹${c.due || 0}</div>
                 <div style="font-size:11.5px; color:var(--muted);">सामान: ₹${totalBought} | जमा: ₹${c.paid || 0}</div>
               </div>
-            </div>
-            <div class="btn-row">
-              <button class="mini-btn m-red" onclick="openUdharModal('${c.phone}')">+ सामान</button>
-              <button class="mini-btn m-green" onclick="openJamaModal('${c.phone}')">✓ जमा</button>
-              <button class="mini-btn m-gray" onclick="openShopCustomerDetails('${c.phone}')">📋 हिसाब</button>
-              <button class="mini-btn m-gray" onclick="openNewCustomerModal('${c.phone}')">✏️ एडिट</button>
-              <button class="mini-btn m-blue" onclick="shareCustomerLink('${c.phone}', '${c.name}')">🔗 लिंक</button>
-              <button class="mini-btn m-gray" onclick="deleteCustomer('${c.phone}')">🗑️ डिलीट</button>
-              <button class="mini-btn m-green" onclick="location.href='tel:${c.phone}'">📞 कॉल</button>
-              <button class="mini-btn m-blue" onclick="remindCustomer('${c.phone}')">💬 रिमाइंडर</button>
-              <button class="mini-btn m-gray" onclick="statementCustomer('${c.phone}')">📄 स्टेटमेंट</button>
+              <button class="ico-btn m-gray" style="font-size:22px;" onclick="openCustMenu('${c.phone}')" aria-label="मेन्यू">☰</button>
             </div>
           </div>
         `;
@@ -1509,7 +1705,7 @@
 
     /* ===== बैकअप / रिस्टोर ===== */
     function backupData() {
-      const data = { app: 'kiryana-mitra', date: todayISO(), shop: shopConfig, products, customers: customers.map(c => { const x = { ...c }; delete x.id; return x; }) };
+      const data = { app: 'kiryana-mitra', date: todayISO(), shop: { name: shopConfig.name, ownerName: shopConfig.ownerName, address: shopConfig.address, logoUrl: shopConfig.logoUrl }, products, customers: customers.map(c => { const x = { ...c }; delete x.id; return x; }) };
       downloadFile(`kirana-backup-${todayISO()}.json`, JSON.stringify(data), 'application/json');
     }
 
@@ -1522,9 +1718,9 @@
           const d = JSON.parse(e.target.result);
           if (d.app !== 'kiryana-mitra') return alert('यह किरयाणा मित्र की बैकअप फ़ाइल नहीं है');
           if (!confirm(`बैकअप (${d.date || ''}) से ${d.customers.length} ग्राहक व ${d.products.length} सामान रिस्टोर करें? इसी नंबर के पुराने खाते बदल जाएंगे।`)) return;
-          for (const c of d.customers) await db.collection('customers').doc(c.phone).set(c);
-          for (const p of d.products) { const x = { ...p }; const id = x.id; delete x.id; await db.collection('products').doc(id).set(x); }
-          if (d.shop) await db.collection('settings').doc('shop').set(d.shop);
+          for (const c of d.customers) await C('customers').doc(c.phone).set(c);
+          for (const p of d.products) { const x = { ...p }; const id = x.id; delete x.id; await C('products').doc(id).set(x); }
+          if (d.shop) await shopDoc().set({ name: d.shop.name || shopConfig.name, ownerName: d.shop.ownerName || '', address: d.shop.address || '', logoUrl: d.shop.logoUrl || '' }, { merge: true });
           alert('रिस्टोर पूरा हुआ ✅');
         } catch (err) { alert('फ़ाइल पढ़ने में दिक्कत: ' + err.message); }
       };
