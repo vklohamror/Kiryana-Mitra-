@@ -266,7 +266,7 @@
       <div class="list-card hidden" id="homeSearchResults"></div>
 
       <div class="act-grid">
-        <button class="act" onclick="openUdharModal()"><i style="background:#ffe4e6;">🛒</i>उधार</button>
+        <button class="act" onclick="openUdharModal()"><i style="background:#ffe4e6;">🛒</i>सामान लें</button>
         <button class="act" onclick="openJamaModal()"><i style="background:#d1fae5;">✅</i>जमा</button>
         <button class="act" onclick="openNewCustomerModal()"><i style="background:#e0f2fe;">👤</i>नया ग्राहक</button>
         <button class="act" onclick="switchShopTab('rates')"><i style="background:#fef3c7;">📦</i>सामान</button>
@@ -439,7 +439,7 @@
 
   <div class="overlay" id="modalUdhar" onclick="handleOverlayClick(event, 'modalUdhar')">
     <div class="sheet">
-      <div class="sheet-head"><h3>➕ उधार दिया गया सामान लिखें</h3><button class="close-x" onclick="closeSheet('modalUdhar')">✕</button></div>
+      <div class="sheet-head"><h3>🛒 सामान लें (बिल बनाएं)</h3><button class="close-x" onclick="closeSheet('modalUdhar')">✕</button></div>
       <div class="f-group"><label>ग्राहक चुनें *</label><select id="udharCustSelect"></select></div>
       <div class="item-builder">
         <label style="font-size:13.5px; font-weight:800; color:#047857;">प्रोडक्ट चुनें (चुनते ही बिल में जुड़ जाएगा)</label>
@@ -452,22 +452,22 @@
         </div>
         <div id="billCartList"></div>
       </div>
-      <div class="f-group"><label>कुल उधार राशि (₹) *</label><input type="number" id="udharTotalAmt" /></div>
+      <div class="f-group"><label>कुल बिल राशि (₹) *</label><input type="number" id="udharTotalAmt" oninput="updateUdharSplit()" /></div>
       <div class="f-group"><label>दिनांक *</label><input type="date" id="udharDate" /></div>
       <div class="f-group"><label>विवरण / नोट</label><input type="text" id="udharNote" /></div>
-      <div class="f-group">
-        <label>भुगतान का प्रकार *</label>
-        <select id="udharPayType" onchange="onUdharPayTypeChange()">
-          <option value="udhar">पूरा उधार</option>
-          <option value="partial">कुछ नगद/ऑनलाइन + बाकी उधार</option>
-          <option value="cash">पूरा नगद/ऑनलाइन (अभी भुगतान)</option>
-        </select>
+      <div class="item-builder" style="background:#f0fdf4; border-color:#a7f3d0;">
+        <div style="font-size:13.5px; font-weight:800; color:#047857; margin-bottom:8px;">💰 भुगतान: उधार / नगद / ऑनलाइन</div>
+        <div class="f-group"><label>अभी ग्राहक ने कितने पैसे दिए (₹)</label><input type="number" id="udharPaidAmt" placeholder="0" oninput="updateUdharSplit()" /></div>
+        <div class="f-group"><label>पैसे किस माध्यम से दिए</label>
+          <select id="udharPaidMode" onchange="updateUdharSplit()"><option value="नगद">नगद पैसे (Cash)</option><option value="ऑनलाइन">ऑनलाइन (GPay / PhonePe / UPI)</option></select>
+        </div>
+        <div class="btn-row" style="grid-template-columns:1fr 1fr; margin-top:0; padding-top:0; border-top:none;">
+          <button type="button" class="mini-btn m-red" onclick="setUdharQuick('udhar')">पूरा उधार</button>
+          <button type="button" class="mini-btn m-green" onclick="setUdharQuick('cash')">पूरा नगद/ऑनलाइन</button>
+        </div>
+        <div id="udharSplitBox" style="margin-top:10px; background:#fff; border:1px solid #cbd5e1; border-radius:11px; padding:8px 12px; font-size:14px;"></div>
       </div>
-      <div id="udharPaidGroup" class="hidden">
-        <div class="f-group" id="udharPaidAmtWrap"><label>अभी दिए गए पैसे (₹)</label><input type="number" id="udharPaidAmt" /></div>
-        <div class="f-group"><label>पैसे किस माध्यम से</label><select id="udharPaidMode"><option value="नगद">नगद पैसे (Cash)</option><option value="ऑनलाइन">ऑनलाइन (GPay / PhonePe / UPI)</option></select></div>
-      </div>
-      <button class="save-btn" style="background:#e11d48;" onclick="saveUdharEntry()">उधार खाते में सेव करें</button>
+      <button class="save-btn" style="background:#e11d48;" onclick="saveUdharEntry()">बिल सेव करें</button>
     </div>
   </div>
 
@@ -1050,18 +1050,29 @@
       document.getElementById('udharTotalAmt').value = '';
       document.getElementById('udharDate').value = todayISO();
       document.getElementById('udharNote').value = '';
-      document.getElementById('udharPayType').value = 'udhar';
       document.getElementById('udharPaidAmt').value = '';
       document.getElementById('udharPaidMode').value = 'नगद';
-      onUdharPayTypeChange();
+      updateUdharSplit();
       renderBillCart();
       openSheet('modalUdhar');
     }
 
-    function onUdharPayTypeChange() {
-      const t = document.getElementById('udharPayType').value;
-      document.getElementById('udharPaidGroup').classList.toggle('hidden', t === 'udhar');
-      document.getElementById('udharPaidAmtWrap').classList.toggle('hidden', t !== 'partial');
+    function updateUdharSplit() {
+      const box = document.getElementById('udharSplitBox');
+      if (!box) return;
+      const total = parseFloat(document.getElementById('udharTotalAmt').value) || 0;
+      const paid = Math.min(parseFloat(document.getElementById('udharPaidAmt').value) || 0, total);
+      const mode = document.getElementById('udharPaidMode').value;
+      box.innerHTML = `
+        <div class="pb-line"><span>कुल बिल</span><strong>${money(total)}</strong></div>
+        <div class="pb-line"><span>🟢 अभी जमा (${mode})</span><strong style="color:#059669;">${money(paid)}</strong></div>
+        <div class="pb-line"><span>🔴 बाकी उधार</span><strong style="color:#e11d48;">${money(total - paid)}</strong></div>`;
+    }
+
+    function setUdharQuick(t) {
+      const total = parseFloat(document.getElementById('udharTotalAmt').value) || 0;
+      document.getElementById('udharPaidAmt').value = t === 'cash' ? total : '';
+      updateUdharSplit();
     }
 
     function onSelectProductAutoAdd() {
@@ -1114,7 +1125,7 @@
 
     function renderBillCart() {
       const box = document.getElementById('billCartList');
-      if (!currentBillItems.length) { box.innerHTML = ''; return; }
+      if (!currentBillItems.length) { box.innerHTML = ''; updateUdharSplit(); return; }
       box.innerHTML = currentBillItems.map((it, i) => `
         <div class="added-chip">
           <div>
@@ -1127,6 +1138,7 @@
       const sum = currentBillItems.reduce((s, it) => s + it.total, 0);
       document.getElementById('udharTotalAmt').value = Math.round(sum * 100) / 100;
       document.getElementById('udharNote').value = currentBillItems.map(it => `${it.name} (${it.qty} ${it.unit})`).join(', ');
+      updateUdharSplit();
     }
 
     async function saveUdharEntry() {
@@ -1134,17 +1146,11 @@
       const amt = parseFloat(document.getElementById('udharTotalAmt').value) || 0;
       const date = document.getElementById('udharDate').value || todayISO();
       const note = document.getElementById('udharNote').value.trim() || 'किरयाणा उधार सामान';
-      if (amt <= 0) return alert('कृपया उधार राशि भरें');
+      if (amt <= 0) return alert('कृपया बिल की राशि भरें');
       const cust = customers.find(c => c.phone === phone);
       if (!cust) return;
-      const payType = document.getElementById('udharPayType').value;
       const payMode = document.getElementById('udharPaidMode').value;
-      let paidNow = 0;
-      if (payType === 'cash') paidNow = amt;
-      if (payType === 'partial') {
-        paidNow = Math.min(parseFloat(document.getElementById('udharPaidAmt').value) || 0, amt);
-        if (paidNow <= 0) return alert('अभी दिए गए पैसे भरें');
-      }
+      const paidNow = Math.min(parseFloat(document.getElementById('udharPaidAmt').value) || 0, amt);
       const newDue = Number(cust.due || 0) + amt - paidNow;
       const limit = Number(cust.creditLimit) || 0;
       if (limit > 0 && newDue > limit && !confirm(`⚠️ इस उधार के बाद बकाया ${money(newDue)} होगा, जो क्रेडिट लिमिट ${money(limit)} से ज़्यादा है। फिर भी सेव करें?`)) return;
@@ -1307,7 +1313,7 @@
               </div>
             </div>
             <div class="btn-row">
-              <button class="mini-btn m-red" onclick="openUdharModal('${c.phone}')">+ उधार</button>
+              <button class="mini-btn m-red" onclick="openUdharModal('${c.phone}')">+ सामान</button>
               <button class="mini-btn m-green" onclick="openJamaModal('${c.phone}')">✓ जमा</button>
               <button class="mini-btn m-gray" onclick="openShopCustomerDetails('${c.phone}')">📋 हिसाब</button>
               <button class="mini-btn m-gray" onclick="openNewCustomerModal('${c.phone}')">✏️ एडिट</button>
@@ -1406,14 +1412,19 @@
           <button class="ico-btn m-green" onclick="openJamaModal('${c.phone}')">✓</button>
         </div>`).join('') : `<div class="empty">🎉 अभी किसी से वसूली बाकी नहीं है</div>`;
 
-      const recent = es.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 10);
-      document.getElementById('homeRecent').innerHTML = recent.length ? recent.map(e => {
-        const u = e.type === 'udhar';
-        const what = u ? ((e.items && e.items.length) ? e.items.map(i => i.name).join(', ') : (e.note || 'उधार')) : (e.modeType === 'ऑनलाइन' ? `ऑनलाइन (${e.platform || 'UPI'})` : 'नगद जमा');
-        return `<div class="row" onclick="openShopCustomerDetails('${e.custPhone}')">
-          <div class="tx-ico" style="background:${u ? '#ffe4e6' : '#d1fae5'};">${u ? '🛒' : '✅'}</div>
-          <div class="mid"><div class="nm">${e.custName}</div><div class="sb">${what} • ${formatDisplayDate(e.date)}</div></div>
-          <div class="amt" style="color:${u ? '#e11d48' : '#059669'};">${u ? '−' : '+'}₹${e.amount}</div>
+      const groups = {};
+      es.forEach(e => {
+        const g = groups[e.custPhone + '|' + e.date] = groups[e.custPhone + '|' + e.date] || { custName: e.custName, custPhone: e.custPhone, date: e.date, sale: 0, paid: 0 };
+        if (isSale(e)) g.sale += Number(e.amount || 0);
+        else if (e.type === 'jama') g.paid += Number(e.amount || 0);
+      });
+      const recent = Object.values(groups).filter(g => g.sale > 0 || g.paid > 0).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 10);
+      document.getElementById('homeRecent').innerHTML = recent.length ? recent.map(g => {
+        const sale = g.sale > 0;
+        return `<div class="row" onclick="openShopCustomerDetails('${g.custPhone}')">
+          <div class="tx-ico" style="background:${sale ? '#ffe4e6' : '#d1fae5'};">${sale ? '🛒' : '✅'}</div>
+          <div class="mid"><div class="nm">${g.custName}</div><div class="sb">${formatDisplayDate(g.date)}</div></div>
+          <div class="amt" style="color:${sale ? '#e11d48' : '#059669'};">${sale ? '−₹' + g.sale : '+₹' + g.paid}</div>
         </div>`;
       }).join('') : `<div class="empty">अभी कोई एंट्री नहीं है</div>`;
       renderHomeSearch();
